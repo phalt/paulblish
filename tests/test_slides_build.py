@@ -356,6 +356,15 @@ class TestRenderDeck:
         plain, _ = _render(tmp_path / "x", "# No diagrams\n")
         assert PELE_URL not in plain.html
 
+    def test_chart_series_take_theme_colours_and_a_matching_border(self, tmp_path):
+        deck, _ = _render(tmp_path, "```chart\ntype: line\nlabels: [a, b]\nseries:\n- title: x\n  data: [1, 2]\n```\n")
+        html = deck.html
+        assert 'data-chart="line"' in html
+        register = html.index('Chart.register({\n        id: "pbSeriesColours"')
+        assert html.index(CDN["chart"].url) < register < html.index("Reveal.initialize(options)")
+        assert "getPropertyValue(`--chart-color-${i + 1}`)" in html
+        assert "dataset.borderColor = dataset.backgroundColor" in html
+
     def test_title(self, tmp_path):
         deck, _ = _render(tmp_path, "# A\n")
         assert "<title>Case</title>" in deck.html

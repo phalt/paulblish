@@ -25,6 +25,23 @@
     
     
     
+    <style>
+      /* Pele draws ```mermaid blocks into div.diagram; follow the reveal.js theme colours. */
+      .reveal .diagram {
+        width: 100%;
+        --pele-bg: transparent;
+        --pele-fg: var(--r-main-color);
+        --pele-muted: var(--r-main-color);
+        --pele-line: var(--r-main-color);
+        --pele-surface: var(--r-background-color);
+        --pele-surface-alt: var(--r-background-color);
+        --pele-border: var(--r-link-color);
+        --pele-accent: var(--r-link-color);
+        --pele-font: var(--r-main-font);
+        --pele-font-mono: var(--r-code-font);
+      }
+    </style>
+    
 
     <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/js/all.min.js" integrity="sha384-rOA1PnstxnOBLzCLMcre8ybwbTmemjzdNlILg8O7z1lUkLXozs4DHonlDtnE7fpc" crossorigin="anonymous"></script>
 
@@ -99,7 +116,7 @@ _Six predictions about where software engineering is going_
 <li>This deck: dictated, then refined by keyboard</li>
 <li>Teaser for #1. Pause.</li>
 </ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # 1986
@@ -107,12 +124,17 @@ _Six predictions about where software engineering is going_
 Fred Brooks, [No Silver Bullet](https://www.cgl.ucsf.edu/Outreach/pc204/NoSilverBullet.html)
 
 > The secret is that it is grown, not built.
+
+<div class="" style="font-size: 40px; position: absolute; left: 88%; top: 80%; height: 12%; width: 8%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-id="seed">
+
+🌱
+</div>
 </div>
 
 <aside class="notes"><ul>
 <li>&quot;Grown&quot; is everywhere right now, but it's 40 years old</li>
 </ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # He also said this
@@ -122,13 +144,18 @@ Fred Brooks, [No Silver Bullet](https://www.cgl.ucsf.edu/Outreach/pc204/NoSilver
 The hard part was never typing the code.
 
 It's deciding what the code should be.
+
+<div class="" style="font-size: 48px; position: absolute; left: 88%; top: 80%; height: 12%; width: 8%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-id="seed">
+
+🌱
+</div>
 </div>
 
 <aside class="notes"><ul>
 <li>Essential vs accidental complexity</li>
 <li>AI took the typing, not the deciding</li>
 </ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # 1999
@@ -136,14 +163,21 @@ It's deciding what the code should be.
 _The Pragmatic Programmer_
 
 > Rather than construction, software is more like gardening — it is more organic than concrete.
+
+<div class="" style="font-size: 110px; position: absolute; left: 78%; top: 66%; height: 26%; width: 18%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-id="seed">
+
+🌿
+</div>
 </div>
 
 <aside class="notes"><ul>
 <li>Rediscovered 13 years later</li>
 <li>Tree: no change day to day, 6 months later it's grown</li>
 </ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 100%; width: 66%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
 
 # For forty years, that was a metaphor
 
@@ -151,7 +185,15 @@ We still built software. Line by line. By hand.
 
 **Now it's literal.** We describe what we want, and the code appears.
 
-**121 million** new repositories on GitHub last year. A new developer every second. ([Octoverse 2025](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/))
+**121 million** new repositories on GitHub last year. A new developer every second.
+
+<small>Source: [Octoverse 2025](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/)</small>
+</div>
+
+<div class="" style="font-size: 260px; position: absolute; left: 66%; top: 22%; height: 60%; width: 32%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-id="seed">
+
+🌳
+</div>
 </div>
 
 <aside class="notes"><ul>
@@ -179,15 +221,75 @@ Britain didn't burn less coal. It burned much more.
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
-# So where's the order-of-magnitude productivity gain?
+# None of this is new
 
-- Experienced developers were **19% slower** with AI, and believed they were 20% faster. ([METR, 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/))
-- With agents, commits went up **240%**. Releases went up **30%**. ([NBER, 2026](https://www.nber.org/papers/w35275))
-- More new apps, but no more app usage. ([NBER, 2026](https://www.nber.org/papers/w35275))
+
+<div class="mermaid">
+timeline
+  1865 : Jevons : Cheaper coal, more coal
+  1968 : Conway : Systems copy how we talk
+  1985 : Naur : The theory lives in people
+  1986 : Brooks : Grown, not built
+  1999 : The Pragmatic Programmer : Software is gardening
+  2026 : Now : It's literal
+
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Old ideas, suddenly urgent</li>
+<li>Conway and Naur: we'll meet them later</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# So where's the order-of-magnitude productivity gain?
+</div>
+
+<div class="" style="position: absolute; left: 15%; top: 24%; height: 50%; width: 70%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[20,-19],"label":"Change in speed with AI (%)","backgroundColor":"#4285f4"}],"labels":["Felt","Measured"]},"options":{"elements":{"bar":{}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 78%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+Experienced developers felt **20% faster** with AI. They were **19% slower**.
+
+<small>Source: [METR, 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)</small>
+</div>
 </div>
 
 <aside class="notes"><ul>
 <li>METR: felt faster, wasn't</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# More commits. Not many more releases.
+</div>
+
+<div class="" style="position: absolute; left: 15%; top: 24%; height: 50%; width: 70%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[240,80,30],"label":"Increase with agents (%)","backgroundColor":"#4285f4"}],"labels":["Commits","Projects","Releases"]},"options":{"elements":{"bar":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 78%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+More new apps, but no more app usage.
+
+<small>Source: [NBER, 2026](https://www.nber.org/papers/w35275)</small>
+</div>
+</div>
+
+<aside class="notes"><ul>
 <li>Commits ≠ releases</li>
 <li>Apps nobody uses: back to this in #2</li>
 </ul>
@@ -224,7 +326,18 @@ Britain didn't burn less coal. It burned much more.
 <aside class="notes"><ul>
 <li>Read the map, move on</li>
 </ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="fade" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Six predictions
+
+1. <strong style="color: var(--p-accent)">You and your computer</strong>
+2. <span style="opacity: 0.35">Your tools</span>
+3. <span style="opacity: 0.35">Your codebase</span>
+4. <span style="opacity: 0.35">You</span>
+5. <span style="opacity: 0.35">Your team</span>
+6. <span style="opacity: 0.35">Your choices</span>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # 1. We'll talk more to our computers
@@ -249,58 +362,95 @@ Siri, 2011. Alexa, 2014.
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
-# The quiet revolution
+# The error budget moved
 
-Speech recognition got good. ([Whisper](https://openai.com/index/whisper/), 2022)
+Speech recognition got good<sup id="fnref:1" role="doc-noteref">1</sup>, and LLMs got good at **making sense of messy input.**
 
-And LLMs got good at **making sense of messy input.**
+Dictation mistakes used to be **yours** to fix. Now the model absorbs them.
 
-Ums, false starts, changing your mind halfway through a sentence. It copes.
+So you can just keep talking. And talking is closer to how you think than typing is.
 </div>
 
 <aside class="notes"><ul>
 <li>My lisp, &quot;um&quot;, &quot;like&quot;: still transcribed well</li>
-<li>Accents, unclear speech</li>
+<li>Before: dictate, then fix everything → flow broken</li>
+<li>Now: just keep talking</li>
 </ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="footnotes" role="doc-endnotes">
+<ol>
+<li id="fn:1" role="doc-endnote" class="footnote"><p>
+<p><a href="https://openai.com/index/whisper/">Whisper</a>, 2022</p>
+</p></li></ol>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
-# The error budget moved
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
 
-Dictation mistakes used to be **yours** to fix.
+# Talking is three times faster than typing
+</div>
 
-Now the model absorbs most of them.
+<div class="" style="position: absolute; left: 15%; top: 24%; height: 50%; width: 70%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[153,52],"label":"Words per minute on a phone","backgroundColor":"#4285f4"}],"labels":["Speaking","Typing"]},"options":{"elements":{"bar":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
 
-So you can talk to it like a stream of consciousness. 
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 78%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
 
-And talking is closer to how you think than typing is.
+<small>Source: [Ruan et al., 2016](https://arxiv.org/abs/1608.07323)</small>
+</div>
 </div>
 
 <aside class="notes"><ul>
-<li>Before: dictate, then fix everything → flow broken</li>
-<li>Now: just keep talking</li>
-<li>Talking is closer to thinking than typing</li>
+<li>People copying phrases on phones</li>
+<li>Speech left slightly more errors, but the model absorbs those now</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # Voice for intent. Keyboard for precision.
 
-Most of the job now is describing what you want, and voice is the widest pipe we have for intent.
+Most of the job now is describing what you want. Voice is the widest pipe we have for intent.
 
-On a phone, speech is about **150 words a minute**. Typing is about **50**. ([Ruan et al.](https://arxiv.org/abs/1608.07323))
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
 
-**Get ready:** talk to your tools for a week. Notice how much more context you give.
+<i class="fas fa-fire-alt" ></i>
 
-Try [Handy](https://handy.computer) or [OpenWhispr](https://openwhispr.com).
+
+</div>
+<div class="callout-title-inner">
+
+Get ready
+
+</div>
+</div>
+<div class="callout-content">
+
+Talk to your tools for a week. Notice how much more context you give. Try [Handy](https://handy.computer) or [OpenWhispr](https://openwhispr.com).
+
+</div>
+</div>
 </div>
 
 <aside class="notes"><ul>
-<li>The job = describing what you want</li>
 <li>Open-plan? Headphones, quiet room</li>
 <li>Handy: what I use, works in any text box</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Six predictions
+
+1. <span style="opacity: 0.35">You and your computer</span>
+2. <strong style="color: var(--p-accent)">Your tools</strong>
+3. <span style="opacity: 0.35">Your codebase</span>
+4. <span style="opacity: 0.35">You</span>
+5. <span style="opacity: 0.35">Your team</span>
+6. <span style="opacity: 0.35">Your choices</span>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # 2. An explosion of hyper-personalised software
@@ -317,11 +467,14 @@ Try [Handy](https://handy.computer) or [OpenWhispr](https://openwhispr.com).
 People are running their own software now: software that isn't on any app store.
 
 I've built **8** projects this year. I still use **all** of them.
+
+<img src="https://ghchart.rshah.org/1f8a63/phalt" alt="My GitHub contributions over the last year" style="width: 100%; filter: invert(1) hue-rotate(180deg)">
 </div>
 
 <aside class="notes"><ul>
 <li>Apps nobody uses: they have one user. That's the point.</li>
 <li>Used to be ~1 project a year. Some of these took a day.</li>
+<li>The graph is live: my GitHub, the last 12 months</li>
 <li>This deck runs on my own software</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
@@ -333,7 +486,7 @@ I've built **8** projects this year. I still use **all** of them.
 - Dashboards for how long bugs take to fix
 - KTDB web
 
-**35%** of companies have already replaced a SaaS tool with something they built. ([Retool, 2026](https://retool.com/blog/ai-build-vs-buy-report-2026))
+**35%** of companies have already replaced a SaaS tool with something they built.<sup id="fnref:1" role="doc-noteref">1</sup>
 </div>
 
 <aside class="notes"><ul>
@@ -341,7 +494,12 @@ I've built **8** projects this year. I still use **all** of them.
 <li>SaaS whose only moat is &quot;we built it&quot;: in trouble</li>
 <li>Be ready: &quot;what about Kraken?&quot;</li>
 </ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="footnotes" role="doc-endnotes">
+<ol>
+<li id="fn:1" role="doc-endnote" class="footnote"><p>
+<p><a href="https://retool.com/blog/ai-build-vs-buy-report-2026">Retool, 2026</a></p>
+</p></li></ol>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # Throwaway tools and load-bearing tools
@@ -350,17 +508,43 @@ It's totally fine to use lots of our own little tools.
 
 **The danger is the throwaway tool that quietly becomes load-bearing.**
 
-Deterministic work belongs in code, not a skill.
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
 
-**Get ready:** build lots of little tools. When one becomes load-bearing, give it an owner and tests, or kill it.
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Get ready
+
+</div>
+</div>
+<div class="callout-content">
+
+Build lots of little tools. When one becomes load-bearing, give it an owner and tests, or kill it.
+
+</div>
+</div>
 </div>
 
 <aside class="notes"><ul>
 <li>Load-bearing? Give it an owner and tests, or kill it</li>
-<li>Post-skill: deterministic work → code, not a skill</li>
-<li>No tokens, no randomness, runs offline</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Six predictions
+
+1. <span style="opacity: 0.35">You and your computer</span>
+2. <span style="opacity: 0.35">Your tools</span>
+3. <strong style="color: var(--p-accent)">Your codebase</strong>
+4. <span style="opacity: 0.35">You</span>
+5. <span style="opacity: 0.35">Your team</span>
+6. <span style="opacity: 0.35">Your choices</span>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # 3. We'll stop reviewing code and start reviewing evidence
@@ -378,8 +562,6 @@ Deterministic work belongs in code, not a skill.
 Agents copy whatever looks like the established pattern.
 
 Workarounds, deprecated code, tech debt: they used to sit still. **Now they spread.**
-
-Refactored code: **25%** of changes in 2021. **Under 10%** in 2024. Copy-pasted code went up. ([GitClear](https://www.gitclear.com/ai_assistant_code_quality_2025_research))
 </div>
 
 <aside class="notes"><ul>
@@ -389,11 +571,55 @@ Refactored code: **25%** of changes in 2021. **Under 10%** in 2024. Copy-pasted 
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# Refactoring down. Copy-paste up.
+</div>
+
+<div class="" style="position: absolute; left: 15%; top: 24%; height: 50%; width: 70%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="line" >
+<!--
+{"data":{"datasets":[{"data":[25,10],"label":"Refactored (% of changed lines)","backgroundColor":"#4285f4"},{"data":[8.3,12.3],"label":"Copy-pasted (% of changed lines)","backgroundColor":"#ea4335"}],"labels":["2021","2024"]},"options":{"elements":{"line":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 78%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+Refactored code fell to **under 10%** of changes. Copy-paste overtook it.
+
+<small>Source: [GitClear, 2025](https://www.gitclear.com/ai_assistant_code_quality_2025_research)</small>
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>The weeds, measured</li>
+<li>Agents copy the pattern, so the copying compounds</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
 # Every correction becomes a check
 
-Architecture first. Then lint rules, types and tests. Then verification.
 
-Prose last: rules, skills, agents.md. Nothing fails when an agent ignores them.
+<div class="mermaid">
+flowchart TB
+  subgraph before [Before]
+    direction LR
+    m1[Agent makes a mistake] --> r1[You leave a review comment]
+    r1 --> n1[The next agent makes it again]
+    n1 --> r1
+  end
+  subgraph now [Now]
+    direction LR
+    m2[Agent makes a mistake] --> c2[You turn it into a lint rule]
+    c2 --> n2[The next agent gets an error that names the fix]
+  end
+  before ~~~ now
+  classDef check stroke:#34d399,stroke-width:2px
+  class c2,n2 check
+
+</div>
+
 
 At Kraken: [import-linter](https://import-linter.readthedocs.io) and custom lint rules.
 </div>
@@ -402,6 +628,45 @@ At Kraken: [import-linter](https://import-linter.readthedocs.io) and custom lint
 <li>Her examples: ban useEffect in product code, forbid main ↔ renderer imports</li>
 <li>&quot;Categorically eliminated&quot;: never caught in review again</li>
 <li>Comments are an escape hatch: agents write down why the workaround is fine</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# Where to put each lesson
+</div>
+
+<div class="has-dark-background fragment" style="background-color: #121418; border: 2px solid #34d399; box-sizing: border-box; position: absolute; left: 8%; top: 24%; height: 12%; width: 84%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-fragment-index="1">
+
+**Architecture and API design:** make the wrong thing impossible
+</div>
+
+<div class="has-dark-background fragment" style="background-color: #121418; border: 2px solid #34d399; box-sizing: border-box; position: absolute; left: 17%; top: 38%; height: 12%; width: 66%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-fragment-index="2">
+
+**Lint rules, types, tests:** make it fail loudly
+</div>
+
+<div class="has-dark-background fragment" style="background-color: #121418; border: 2px solid #6ea8ff; box-sizing: border-box; position: absolute; left: 26%; top: 52%; height: 12%; width: 48%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-fragment-index="3">
+
+**Verification:** run it and prove it
+</div>
+
+<div class="has-dark-background fragment" style="background-color: #121418; border: 2px solid #f5c451; box-sizing: border-box; position: absolute; left: 35%; top: 66%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-fragment-index="4">
+
+**Prose:** rules, skills, agents.md
+</div>
+
+<div class="fragment" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 84%; height: 12%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left" data-fragment-index="5">
+
+Spend most of your effort at the top. Nothing fails when an agent ignores prose.
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Her &quot;trust pyramid&quot;, upside down on purpose</li>
+<li>Deterministic first: it's reproducible, so you can trust it</li>
+<li>Prose only for judgment calls</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
@@ -429,7 +694,26 @@ Agents make them cheap.
 
 — [Lauren Tan](https://www.youtube.com/watch?v=O_zcc6Xl12g), 2026
 
-**Get ready:** next time you correct an agent, ask whether it could be a lint rule instead of another line in agents.md. Then clean up the old pattern too.
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Get ready
+
+</div>
+</div>
+<div class="callout-content">
+
+Next time you correct an agent, ask whether it could be a lint rule instead of another line in agents.md. Then clean up the old pattern too.
+
+</div>
+</div>
 </div>
 
 <aside class="notes"><ul>
@@ -437,6 +721,17 @@ Agents make them cheap.
 <li>Foundations before factories</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Six predictions
+
+1. <span style="opacity: 0.35">You and your computer</span>
+2. <span style="opacity: 0.35">Your tools</span>
+3. <span style="opacity: 0.35">Your codebase</span>
+4. <strong style="color: var(--p-accent)">You</strong>
+5. <span style="opacity: 0.35">Your team</span>
+6. <span style="opacity: 0.35">Your choices</span>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # 4. Value moves from writing code to understanding it
@@ -450,7 +745,7 @@ Agents make them cheap.
 
 # Ticket in, code out is solved
 
-Entry-level roles: **4.5%** of software job postings in early 2026. ([Indeed](https://hiringlab.indeed.com/2026/07/23/the-labor-market-is-tilting-toward-seniority/))
+Entry-level roles: **4.5%** of software job postings in early 2026.<sup id="fnref:1" role="doc-noteref">1</sup>
 
 The step between understanding a problem and the code that solves it is shrinking.
 </div>
@@ -458,6 +753,38 @@ The step between understanding a problem and the code that solves it is shrinkin
 <aside class="notes"><ul>
 <li>The ticket-taking part of the job is going away</li>
 <li>Juniors: the problem is onboarding, not their value</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<ol>
+<li id="fn:1" role="doc-endnote" class="footnote"><p>
+<p><a href="https://hiringlab.indeed.com/2026/07/23/the-labor-market-is-tilting-toward-seniority/">Indeed Hiring Lab, 2026</a></p>
+</p></li></ol>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Where the human sits
+
+
+<div class="mermaid">
+flowchart TB
+  subgraph before [Before]
+    direction LR
+    t1[Ticket] --> w1[You write the code] --> r1[Someone reviews it] --> s1[Ship]
+  end
+  subgraph now [Now]
+    direction LR
+    i2[You describe the intent] --> a2[Agent writes the code] --> c2[Checks run] --> e2[You review the evidence] --> s2[Ship]
+  end
+  before ~~~ now
+  classDef human stroke:#34d399,stroke-width:2px
+  class w1,r1,i2,e2 human
+
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Green boxes: where a person is</li>
+<li>Before: in the middle. Now: at both ends.</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
@@ -486,15 +813,18 @@ The step between understanding a problem and the code that solves it is shrinkin
 Peter Naur, _Programming as Theory Building_, 1985: the real product of programming isn't the code. It's the programmers' understanding of it.
 
 **Generating all this code without understanding it is a huge risk.**
-
-That's [cognitive debt](https://margaretstorey.com/blog/2026/02/09/cognitive-debt/): like tech debt, but in our heads.
 </div>
 
 <aside class="notes"><ul>
 <li>Naur: the theory lives in people's heads</li>
 <li>Cognitive debt: shipped faster than understood</li>
 </ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="footnotes" role="doc-endnotes">
+<ol>
+<li id="fn:1" role="doc-endnote" class="footnote"><p>
+<p>like tech debt, but in our heads.</p>
+</p></li></ol>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # Nothing left to review?
@@ -518,18 +848,64 @@ Maybe some of it moves into the structure: the boundaries, the checks, the evide
 There's still a place for them. Their job changes.
 
 Honestly: **we don't yet know how to grow them** in this world.
-
-One clue: learners using AI scored **50%** on mastery, against **67%** without it. Those who asked it to _explain_ kept their learning. ([Anthropic, 2026](https://www.anthropic.com/research/AI-assistance-coding-skills))
-
-**Get ready:** use AI as a tutor, not a ghostwriter. Learn the product and the people, not just the code. If you lead people, value that in your engineers, and start working out how you'll grow juniors here.
 </div>
 
 <aside class="notes"><ul>
 <li>Honest: I don't know</li>
 <li>No juniors today → no seniors in 10 years</li>
-<li>Tutor, not ghostwriter</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# One clue: ask it to explain
+
+Learners using AI scored **50%** on mastery, against **67%** without it.<sup id="fnref:1" role="doc-noteref">1</sup>
+
+Those who asked it to _explain_ kept their learning.
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Get ready
+
+</div>
+</div>
+<div class="callout-content">
+
+Use AI as a tutor, not a ghostwriter. Learn the product and the people, not just the code. If you lead people, start working out how you'll grow juniors here.
+
+</div>
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Biggest gap was in debugging</li>
+<li>Tutor, not ghostwriter</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<ol>
+<li id="fn:1" role="doc-endnote" class="footnote"><p>
+<p><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic, 2026</a></p>
+</p></li></ol>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Six predictions
+
+1. <span style="opacity: 0.35">You and your computer</span>
+2. <span style="opacity: 0.35">Your tools</span>
+3. <span style="opacity: 0.35">Your codebase</span>
+4. <span style="opacity: 0.35">You</span>
+5. <strong style="color: var(--p-accent)">Your team</strong>
+6. <span style="opacity: 0.35">Your choices</span>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # 5. We'll know more about other teams and less about the people on them
@@ -541,11 +917,24 @@ One clue: learners using AI scored **50%** on mastery, against **67%** without i
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
 # Where did the questions go?
+</div>
 
-Stack Overflow questions: **1.3 million** in 2022. **109,000** in 2025. ([it started with ChatGPT](https://academic.oup.com/pnasnexus/article/3/9/pgae400/7754871))
+<div class="" style="position: absolute; left: 18%; top: 22%; height: 46%; width: 64%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[1330,109],"label":"Stack Overflow questions (thousands)","backgroundColor":"#4285f4"}],"labels":["2022","2025"]},"options":{"elements":{"bar":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
 
-At Anthropic, of the questions that used to go to colleagues, "like 80–90% of them go to Claude." ([Anthropic, 2025](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic))
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 70%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+At Anthropic, of the questions that used to go to colleagues, "like 80–90% of them go to Claude."
+
+<small>Sources: [PNAS Nexus, 2024](https://academic.oup.com/pnasnexus/article/3/9/pgae400/7754871) · [Anthropic, 2025](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)</small>
+</div>
 </div>
 
 <aside class="notes"><ul>
@@ -559,7 +948,7 @@ At Anthropic, of the questions that used to go to colleagues, "like 80–90% of 
 
 If it's written down somewhere, in Slack or Notion, an agent can find it.
 
-With AI, R&D and commercial staff each came up with balanced, cross-functional ideas. ([P&G study, 2025](https://www.nber.org/papers/w33641))
+With AI, R&D and commercial staff each came up with balanced, cross-functional ideas.<sup id="fnref:1" role="doc-noteref">1</sup>
 
 **We'll know more about what other teams do.**
 </div>
@@ -568,7 +957,12 @@ With AI, R&D and commercial staff each came up with balanced, cross-functional i
 <li>Kraken: Claude + Slack, Notion, product docs</li>
 <li>&quot;How does X work?&quot; in minutes, not meetings</li>
 </ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="footnotes" role="doc-endnotes">
+<ol>
+<li id="fn:1" role="doc-endnote" class="footnote"><p>
+<p><a href="https://www.nber.org/papers/w33641">P&amp;G study, 2025</a></p>
+</p></li></ol>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # Relationships thin out
@@ -592,18 +986,81 @@ Those relationships are what we lean on for the hard ones.
 > Organizations which design systems ... are constrained to produce designs which are copies of the communication structures of these organizations.
 
 If our teams start talking through agents, what do our systems start to look like?
-
-_I genuinely don't know._
-
-**Get ready:** use the agent for the facts. But go and talk to a person for the context.
 </div>
 
 <aside class="notes"><ul>
 <li>Systems mirror how we communicate</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Teams talking through agents
+
+
+<div class="mermaid">
+flowchart LR
+  subgraph before [Before]
+    direction LR
+    a1[Team A] <--> b1[Team B]
+  end
+  subgraph now [Now]
+    direction LR
+    a2[Team A] --> g1[Agent] --> k[(Slack, Notion, docs)]
+    b2[Team B] --> g2[Agent] --> k
+  end
+  before ~~~ now
+
+</div>
+</div>
+
+<aside class="notes"><ul>
 <li>Agents in the middle → ?</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# What does that do to our systems?
+
+_I genuinely don't know._
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Get ready
+
+</div>
+</div>
+<div class="callout-content">
+
+Use the agent for the facts. But go and talk to a person for the context.
+
+</div>
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Pause on &quot;I don't know&quot;</li>
 <li>Book time with people on purpose</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Six predictions
+
+1. <span style="opacity: 0.35">You and your computer</span>
+2. <span style="opacity: 0.35">Your tools</span>
+3. <span style="opacity: 0.35">Your codebase</span>
+4. <span style="opacity: 0.35">You</span>
+5. <span style="opacity: 0.35">Your team</span>
+6. <strong style="color: var(--p-accent)">Your choices</strong>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # 6. The cost filter is gone
@@ -633,7 +1090,7 @@ And that was useful. It made us ask whether an idea was worth the effort.
 
 The filter used to be the cost of writing code. Now it's gone.
 
-At Anthropic, **27%** of AI-assisted work wouldn't have been done at all otherwise. ([Anthropic, 2025](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic))
+At Anthropic, **27%** of AI-assisted work wouldn't have been done at all otherwise.<sup id="fnref:1" role="doc-noteref">1</sup>
 
 _Was that 27% more value? We don't know how to measure it yet._
 </div>
@@ -642,12 +1099,42 @@ _Was that 27% more value? We don't know how to measure it yet._
 <li>Anthropic called the 27% a win</li>
 <li>More work ≠ more value</li>
 </ul>
+<div class="footnotes" role="doc-endnotes">
+<ol>
+<li id="fn:1" role="doc-endnote" class="footnote"><p>
+<p><a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">Anthropic, 2025</a></p>
+</p></li></ol>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# Coding is about 11% of the job
+</div>
+
+<div class="" style="position: absolute; left: 30%; top: 22%; height: 50%; width: 40%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[11],"label":"Coding (%)","backgroundColor":"#4285f4"},{"data":[89],"label":"Everything else (%)","backgroundColor":"#ea4335"}],"labels":["An engineer's time"]},"options":{"elements":{"bar":{}},"plugins":{"legend":{"position":"bottom"}},"scales":{"y":{"stacked":true},"x":{"stacked":true}}}}-->
+</canvas>
+</div>
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 76%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+Even infinitely fast coding only makes the whole job about **1.1×** faster.
+
+<small>Source: [Microsoft, 2025](https://arxiv.org/html/2502.15287)</small>
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Amdahl's law: 1 / 0.89 ≈ 1.12</li>
+<li>Atlassian puts coding at 16%: same story</li>
+</ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
 # We need to ask why more
-
-Coding is about **11%** of an engineer's time. ([Microsoft, 2025](https://arxiv.org/html/2502.15287))
 
 Faster code doesn't make planning go away. It makes intent matter more.
 
@@ -664,13 +1151,61 @@ Faster code doesn't make planning go away. It makes intent matter more.
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
+# The filter moved
+
+
+<div class="mermaid">
+flowchart TB
+  subgraph before [Before]
+    direction LR
+    i1[Idea] --> f1{Three sprints?}
+    f1 -->|no| x1[Not built]
+    f1 -->|yes| b1[Built]
+  end
+  subgraph now [Now]
+    direction LR
+    i2[Idea] --> b2[Built in an afternoon] --> o2[Cost to own]
+  end
+  before ~~~ now
+  classDef own stroke:#f5c451,stroke-width:2px
+  class o2 own
+
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Before: the cost to build said no for us</li>
+<li>Now: nothing says no until you're paying to own it</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
 # What value are we delivering?
 
 Review, maintenance, stability: none of that got cheaper.
 
 **The cost filter didn't disappear. It moved: from cost to build, to cost to own.**
 
-**Get ready:** Understand the value before you write the prompt.
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Get ready
+
+</div>
+</div>
+<div class="callout-content">
+
+Understand the value before you write the prompt.
+
+</div>
+</div>
 </div>
 
 <aside class="notes"><ul>
@@ -729,6 +1264,25 @@ Paul Hallett, Lead Software Engineer
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/math/math.js" integrity="sha384-ti1anDVQBFpzxuyrLCUHbO929g/q/AzlUfE/n+fwLn39aZCfcVFOCnjZ3seFTGJs" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js" integrity="sha384-7NrRHqlWUj2hJl3a/dZj/a1GxuQc56mJ3aYsEnydBYrY1jR+RSt6SBvK3sHfj+mJ" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4.1.5/chart/plugin.js" integrity="sha384-uPShWZL/xzPg2ZT4kaLmA2xl8aUqq278hUk5BtBMGbfy4e8gx+8dub03NL/t53Om" crossorigin="anonymous"></script>
+    <script>
+      // Advanced Slides hard-codes series fills and never sets a border, so line charts fall back to
+      // Chart.js's near-transparent border. A theme can override fills with --chart-color-N.
+      Chart.register({
+        id: "pbSeriesColours",
+        beforeInit(chart) {
+          const style = getComputedStyle(document.documentElement);
+          for (const [i, dataset] of chart.data.datasets.entries()) {
+            const themed = style.getPropertyValue(`--chart-color-${i + 1}`).trim();
+            if (themed) {
+              dataset.backgroundColor = themed;
+            }
+            if (dataset.borderColor === undefined && dataset.backgroundColor !== undefined) {
+              dataset.borderColor = dataset.backgroundColor;
+            }
+          }
+        },
+      });
+    </script>
     
     <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4.1.5/customcontrols/plugin.js" integrity="sha384-/BHXMNEnWcV6WbnkM+1vJwk6P95Qpm6NmzSbHW9uOB1LjA7nlFZ8KqWq4N8d8VH+" crossorigin="anonymous"></script>
     
@@ -816,6 +1370,23 @@ Paul Hallett, Lead Software Engineer
 
     <script>
       Reveal.initialize(options);
+    </script>
+    
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/pele@1.7.0/dist/pele.js";
+      // Advanced Slides turns ```mermaid into <div class="mermaid">; draw each one with Pele once
+      // reveal.js has rendered the markdown. mount() re-lays the diagram out when its slide is shown.
+      function drawDiagrams() {
+        for (const source of document.querySelectorAll(".reveal .mermaid")) {
+          const diagram = document.createElement("div");
+          diagram.className = "diagram";
+          const text = source.textContent;
+          source.replaceWith(diagram);
+          mount(diagram, text);
+        }
+      }
+      if (Reveal.isReady()) drawDiagrams();
+      else Reveal.on("ready", drawDiagrams);
     </script>
     
   </body>

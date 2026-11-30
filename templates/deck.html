@@ -111,6 +111,25 @@
     {{ js(cdn.math) }}
     {{ js(cdn.chartjs) }}
     {{ js(cdn.chart) }}
+    <script>
+      // Advanced Slides hard-codes series fills and never sets a border, so line charts fall back to
+      // Chart.js's near-transparent border. A theme can override fills with --chart-color-N.
+      Chart.register({
+        id: "pbSeriesColours",
+        beforeInit(chart) {
+          const style = getComputedStyle(document.documentElement);
+          for (const [i, dataset] of chart.data.datasets.entries()) {
+            const themed = style.getPropertyValue(`--chart-color-${i + 1}`).trim();
+            if (themed) {
+              dataset.backgroundColor = themed;
+            }
+            if (dataset.borderColor === undefined && dataset.backgroundColor !== undefined) {
+              dataset.borderColor = dataset.backgroundColor;
+            }
+          }
+        },
+      });
+    </script>
     {% if enable_custom_controls %}
     {{ js(cdn.customcontrols_js) }}
     {% endif %}

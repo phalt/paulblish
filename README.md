@@ -285,6 +285,7 @@ vault/
 - Write decks exactly as for Advanced Slides: `---` and `--` separators, `note:` speaker notes (press <kbd>S</kbd>), `<!-- slide bg="..." -->` and `<!-- element class="..." -->` annotations, `<grid drag="..." drop="...">`, `+` fragment lists, templates, callouts, maths, ` ```chart `, and any reveal.js option or `theme` / `highlightTheme` / `css` in frontmatter.
 - Images and stylesheets follow the article asset rules (found anywhere in the vault, copied to `/assets/`). `[[Wikilinks]]` link to the published article or deck.
 - Mermaid diagrams are drawn with [Pele](https://pele.run), like on article pages.
+- Chart series use the plugin's colours unless the deck's CSS sets `--chart-color-1`, `--chart-color-2` and so on (one per series, in order). Line charts draw their lines in the series colour.
 - Speaker notes are part of the published page.
 - Decks are in `sitemap.xml`, but not in the RSS feed or article listings.
 

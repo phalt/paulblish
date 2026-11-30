@@ -13,6 +13,8 @@
   --p-accent-2: #6ee7b7;
   --p-blue: #6ea8ff;
   --p-amber: #f5c451;
+  --chart-color-1: var(--p-accent-2);
+  --chart-color-2: var(--p-amber);
   --p-sans: Geist, Inter, system-ui, -apple-system, sans-serif;
   --p-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
   --p-serif: "Instrument Serif", Georgia, serif;
@@ -325,6 +327,40 @@
   color: var(--p-fg-3);
   font-family: var(--p-mono);
   font-size: 13px;
+}
+
+/* Callouts: a ruled label, not the plugin's filled panel, so they don't crowd the slide */
+.reveal .callout {
+  margin: 0.8em 0 0;
+  padding: 0.3em 0 0.3em 0.9em;
+  border-left: 3px solid var(--p-accent);
+  border-radius: 0;
+  background: transparent;
+}
+.reveal .callout-title {
+  padding: 0;
+  background: transparent;
+  color: var(--p-accent);
+  font-family: var(--p-mono);
+  font-size: 0.55em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.reveal .callout-icon {
+  display: none;
+}
+.reveal .callout-title-inner {
+  font-weight: 500;
+}
+.reveal .callout-title p {
+  margin: 0;
+}
+.reveal .callout-content {
+  padding: 0;
+  color: var(--p-fg);
+}
+.reveal .callout-content p {
+  margin: 0.15em 0 0;
 }
 
 @media print {

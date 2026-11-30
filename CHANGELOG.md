@@ -38,6 +38,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Code blocks with line numbers no longer draw a table border around the code.
 - RSS excerpts no longer include JavaScript or CSS source from embedded tools.
 - Wikilinks resolve by filename as well as frontmatter `title`, so `[[Tools Widgets]]` finds a note titled "Tool widgets". Links between articles and tools now work in both directions.
+- Line charts in slide decks drew only their points. Each series now gets a border in its fill colour, set in the deck template so the chart markup stays identical to Advanced Slides. A deck theme can also set series colours with `--chart-color-1`, `--chart-color-2` and so on.
 
 - Mermaid diagrams are rendered with [Pele](https://pele.run) instead of mermaid.js. Pele is roughly a seventh of the download, lays diagrams out to fit narrow screens, adds zoom for large diagrams, and is themed from the site palette via CSS variables. The version is pinned in `paulblish/templating.py` (`PELE_VERSION`).
 
