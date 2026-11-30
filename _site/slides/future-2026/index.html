@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><title>Future of programming</title>
     
-    <meta name="description" content="Five predictions about where software engineering is going." />
+    <meta name="description" content="Six predictions about where software engineering is going." />
     
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Paul Writes Software" />
     <meta property="og:title" content="Future of programming" />
-    <meta property="og:description" content="Five predictions about where software engineering is going." />
+    <meta property="og:description" content="Six predictions about where software engineering is going." />
     <meta property="og:url" content="https://paulwrites.software/slides/future-2026/" />
     
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
@@ -79,7 +79,7 @@
 
 # Grown, not built
 
-_Five predictions about where software engineering is going_
+_Six predictions about where software engineering is going_
 
 🌱
 </div>
@@ -87,7 +87,7 @@ _Five predictions about where software engineering is going_
 <aside class="notes"><ul>
 <li>Paul, lead eng, Kraken phone team</li>
 <li>18 months of the job changing faster than we can keep up</li>
-<li>5 predictions, optimistic ones</li>
+<li>6 predictions, optimistic ones</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
@@ -173,7 +173,7 @@ Britain didn't burn less coal. It burned much more.
 </div>
 
 <aside class="notes"><ul>
-<li>Hold this in mind for all 5</li>
+<li>Hold this in mind for all 6</li>
 <li>Cheaper code → more code → more to look after</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
@@ -190,20 +190,6 @@ Britain didn't burn less coal. It burned much more.
 <li>METR: felt faster, wasn't</li>
 <li>Commits ≠ releases</li>
 <li>Apps nobody uses: back to this in #2</li>
-</ul>
-</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
-<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
-
-# We're writing more code. We're looking after less of it.
-
-Refactored code: **25%** of changes in 2021. **Under 10%** in 2024.
-
-Copy-pasted code went up. ([GitClear](https://www.gitclear.com/ai_assistant_code_quality_2025_research))
-</div>
-
-<aside class="notes"><ul>
-<li>Brittle was survivable when change was slow</li>
-<li>Now it can't keep up: I suspect that's the incidents</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
@@ -225,13 +211,14 @@ Copy-pasted code went up. ([GitClear](https://www.gitclear.com/ai_assistant_code
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
-# Five predictions
+# Six predictions
 
 1. You and your computer
 2. Your tools
-3. You
-4. Your team
-5. Your choices
+3. Your codebase
+4. You
+5. Your team
+6. Your choices
 </div>
 
 <aside class="notes"><ul>
@@ -376,7 +363,83 @@ Deterministic work belongs in code, not a skill.
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
-# 3. Value moves from writing code to understanding it
+# 3. We'll stop reviewing code and start reviewing evidence
+</div>
+
+<aside class="notes"><ul>
+<li>The gardening, made concrete</li>
+<li>Ideas from Lauren Tan (poteto): React core team, ex-Meta, Netflix, Cursor</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Your codebase is the biggest prompt
+
+Agents copy whatever looks like the established pattern.
+
+Workarounds, deprecated code, tech debt: they used to sit still. **Now they spread.**
+
+Refactored code: **25%** of changes in 2021. **Under 10%** in 2024. Copy-pasted code went up. ([GitClear](https://www.gitclear.com/ai_assistant_code_quality_2025_research))
+</div>
+
+<aside class="notes"><ul>
+<li>Weeds spread before you notice</li>
+<li>Brittle was survivable when change was slow</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Every correction becomes a check
+
+Architecture first. Then lint rules, types and tests. Then verification.
+
+Prose last: rules, skills, agents.md. Nothing fails when an agent ignores them.
+
+At Kraken: [import-linter](https://import-linter.readthedocs.io) and custom lint rules.
+</div>
+
+<aside class="notes"><ul>
+<li>Her examples: ban useEffect in product code, forbid main ↔ renderer imports</li>
+<li>&quot;Categorically eliminated&quot;: never caught in review again</li>
+<li>Comments are an escape hatch: agents write down why the workaround is fine</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# A golden age of verification
+
+Fuzzing, property tests, model checking: always good ideas, always too expensive.
+
+Agents make them cheap.
+
+**Review shrinks to looking at evidence:** videos, screenshots, state diagrams.
+</div>
+
+<aside class="notes"><ul>
+<li>Give the agent a way to run the app itself</li>
+<li>Feature map: shared words for &quot;the thingy in the left sidebar&quot;</li>
+<li>Formal verification checks the agent understood your intent</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Automate slop, get more slop
+
+> If your inner coding loop produces slop, then automating that loop just produces more slop.
+
+— [Lauren Tan](https://www.youtube.com/watch?v=O_zcc6Xl12g), 2026
+
+**Get ready:** next time you correct an agent, ask whether it could be a lint rule instead of another line in agents.md. Then clean up the old pattern too.
+</div>
+
+<aside class="notes"><ul>
+<li>Jevons again: cheap code amplifies what's already there</li>
+<li>Foundations before factories</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 4. Value moves from writing code to understanding it
 </div>
 
 <aside class="notes"><ul>
@@ -405,11 +468,13 @@ The step between understanding a problem and the code that solves it is shrinkin
 
 **Now:** you also need to understand the product and the people, and assess the value of what you're proposing to build.
 
+**And** build the checks that let you trust code you didn't write.
+
 **Our best engineers already work like this. That's the job now.**
 </div>
 
 <aside class="notes"><ul>
-<li>Product, people, value</li>
+<li>Product, people, value, and the checks</li>
 <li>Say no often. Have an opinion.</li>
 <li>Frame: the job changes, not &quot;you're out&quot;</li>
 </ul>
@@ -428,6 +493,22 @@ That's [cognitive debt](https://margaretstorey.com/blog/2026/02/09/cognitive-deb
 <aside class="notes"><ul>
 <li>Naur: the theory lives in people's heads</li>
 <li>Cognitive debt: shipped faster than understood</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Nothing left to review?
+
+The claim: get the checks right, and most agent code no longer needs a deep human review.
+
+Naur says the theory lives in people's heads.
+
+Maybe some of it moves into the structure: the boundaries, the checks, the evidence. **Nobody has shown that's enough yet.**
+</div>
+
+<aside class="notes"><ul>
+<li>Don't resolve it. That's the honest bit.</li>
+<li>Understanding moves up a level: invariants, not lines</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
@@ -451,7 +532,7 @@ One clue: learners using AI scored **50%** on mastery, against **67%** without i
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
-# 4. We'll know more about other teams and less about the people on them
+# 5. We'll know more about other teams and less about the people on them
 </div>
 
 <aside class="notes"><ul>
@@ -525,7 +606,7 @@ _I genuinely don't know._
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
 
-# 5. The cost filter is gone
+# 6. The cost filter is gone
 </div>
 
 <aside class="notes"><ul>
@@ -594,7 +675,7 @@ Review, maintenance, stability: none of that got cheaper.
 
 <aside class="notes"><ul>
 <li>The filter moved: cost to build → cost to own</li>
-<li>Links back to #3: no more ticket pushing</li>
+<li>Links back to #4: no more ticket pushing</li>
 </ul>
 </aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
 <div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
@@ -609,9 +690,10 @@ For forty years that was a metaphor. **Now it's how we work.**
 
 1. Talk to your computer
 2. Build your own tools
-3. AI as a tutor, not a ghostwriter
-4. Agents for facts, people for context
-5. Price in the cost to own
+3. Turn corrections into checks
+4. AI as a tutor, not a ghostwriter
+5. Agents for facts, people for context
+6. Price in the cost to own
 </div>
 
 <aside class="notes"><ul>
