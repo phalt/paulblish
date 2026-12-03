@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><title>2026 Wrapped</title>
+    
+    <meta name="description" content="My 2026 in numbers: commits, books, drums, runs and trains to London." />
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paul Writes Software" />
+    <meta property="og:title" content="2026 Wrapped" />
+    <meta property="og:description" content="My 2026 in numbers: commits, books, drums, runs and trains to London." />
+    <meta property="og:url" content="https://paulwrites.software/slides/wrapped-2026/" />
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
+    
+    
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css" integrity="sha384-Pb6n6pZwvDREexWRwIahWnEEyJtu7lDuwH2tFEWAsDqluOZa107O/JLlORF2W1Ea" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://paulwrites.software/assets/paul.css" id="theme" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/zenburn.css" integrity="sha384-sPluGLWICYjbTkVBtJgk093E9FHND5UZpILiTUAXmkMDlguY79gKORAb37jVtirn" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://paulwrites.software/static/reveal/css/layout.css" />
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4.1.5/customcontrols/style.css" integrity="sha384-CB4kBt8ubXv+S/fFBjzrVgPlucDvQcaaOfm61aBjUsFWv81Rvq5wk0iP1F5U/2Xo" crossorigin="anonymous" />
+    
+    
+    
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/js/all.min.js" integrity="sha384-rOA1PnstxnOBLzCLMcre8ybwbTmemjzdNlILg8O7z1lUkLXozs4DHonlDtnE7fpc" crossorigin="anonymous"></script>
+
+    <script type="text/javascript">
+      function fitElements() {
+        const itemsToFit = document.getElementsByClassName('fitText');
+        for (const item in itemsToFit) {
+          if (Object.hasOwnProperty.call(itemsToFit, item)) {
+            var element = itemsToFit[item];
+            fitElement(element, 1, 1000);
+            element.classList.remove('fitText');
+          }
+        }
+      }
+
+      function fitElement(element, start, end) {
+        let size = (end + start) / 2;
+        element.style.fontSize = `${size}px`;
+
+        if (Math.abs(start - end) < 1) {
+          while (element.scrollHeight > element.offsetHeight) {
+            size--;
+            element.style.fontSize = `${size}px`;
+          }
+          return;
+        }
+
+        if (element.scrollHeight > element.offsetHeight) {
+          fitElement(element, start, size);
+        } else {
+          fitElement(element, size, end);
+        }
+      }
+
+      document.onreadystatechange = () => {
+        fitElements();
+        if (document.readyState === 'complete') {
+          if (window.location.href.indexOf('print-pdf') != -1) {
+            let stateCheck = setInterval(() => {
+              clearInterval(stateCheck);
+              window.print();
+            }, 250);
+          }
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Paul Wrapped 2026 🎁
+
+_The year in commits, kick drums, and a worrying number of vampire novels_
+</div>
+
+<aside class="notes"><ul>
+<li>Source: <a href="https://paulwrites.software/slides/wrapped-2026/">2026 Wrapped</a></li>
+<li>Numbers as of 3 December</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Ready? 🥁
+
+<div class="" style="font-size: 60px; position: absolute; left: 45%; top: 60%; height: 14%; width: 10%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-id="drum">
+
+🥁
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Let's go 🎉
+
+<div class="" style="font-size: 160px; position: absolute; left: 40%; top: 50%; height: 28%; width: 20%; display: flex; flex-direction: column; align-items: center; justify-content: center" data-id="drum">
+
+🥁
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+## You committed. A lot. 💾
+</div>
+
+<div class="" style="position: absolute; left: 6%; top: 26%; height: 50%; width: 34%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# 2,208
+
+contributions
+
+**207** active days
+
+**26**-day streak
+</div>
+
+<div class="" style="position: absolute; left: 42%; top: 22%; height: 56%; width: 54%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[353,131,144,130,157,82,95,70,51,178,694,123],"label":"Contributions","backgroundColor":"#4285f4"}],"labels":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]},"options":{"elements":{"bar":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Commits, PRs and reviews, public and private
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Code
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Then November happened 🔥
+
+**694** contributions in one month
+
+That's almost a third of the whole year
+
+<!-- .element: class="fragment" -->
+...and on 2 December you did **82** in a day. Are you OK?
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Busiest month and busiest day of 2026
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Code
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+## Your top artist: Clientele 🎧
+</div>
+
+<div class="" style="position: absolute; left: 18%; top: 22%; height: 56%; width: 64%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[270,104,77,64,20],"label":"Commits","backgroundColor":"#4285f4"}],"labels":["clientele","paulblish","rundot","atpcli","pauldot"]},"options":{"elements":{"bar":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Public repos, by commits in 2026
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Code
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 1.3.0 → 3.0.0 🚀
+
+Clientele shipped **26** releases
+
+Roughly one a fortnight, all year
+
+**222** ⭐
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Two major versions in one year
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Code
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 10 new repos 🐣
+
+paulblish · rundot · zoetty · paulias · pauldot
+
+atpcli · gb-energy-mix-cli · pydefuddle · smallweb · monty
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Every one of them public
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Code
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 14 articles ✍️
+
+_Markdown files that execute_ · _Hyper Personal Software_ · _I'm making a game!_
+
+Plus **2** slide decks and **6** little web tools
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Published on my site
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Writing
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+## You wrote a novel by accident 📓
+</div>
+
+<div class="" style="position: absolute; left: 6%; top: 26%; height: 50%; width: 34%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# 72,824
+
+words in **273** daily notes
+
+May was the chattiest month
+</div>
+
+<div class="" style="position: absolute; left: 42%; top: 22%; height: 56%; width: 54%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[1737,5629,9838,9033,12111,7992,5678,2514,1731,10793,5768],"label":"Words","backgroundColor":"#4285f4"}],"labels":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"]},"options":{"elements":{"bar":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Daily notes only
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Notes
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+## 15 books. 5 to go. 📚
+</div>
+
+<div class="" style="position: absolute; left: 18%; top: 22%; height: 56%; width: 64%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="line" >
+<!--
+{"data":{"datasets":[{"data":[2,2,4,5,7,10,11,13,13,15,15,15],"label":"Finished","backgroundColor":"#4285f4"},{"data":[1.7,3.3,5,6.7,8.3,10,11.7,13.3,15,16.7,18.3,20],"label":"Goal pace","backgroundColor":"#ea4335"}],"labels":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]},"options":{"elements":{"line":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Goal: 20 books. Bang on pace in June, behind since
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Reading
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Your genre: vampires 🧛
+
+_Anno Dracula_ · _American Vampire_ · _Bloody Red Baron_ (on the go)
+
+<!-- .element: class="fragment" -->
+Also: two Bobiverse books 🤖, a Song of Ice and Fire side quest 🐴, and your first _Frieren_ 🧝
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Favourites: Children of Time, The Forest at the End of Time
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Reading
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+## Drummer era 🥁
+</div>
+
+<div class="" style="position: absolute; left: 6%; top: 26%; height: 50%; width: 34%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# 37 hours
+
+behind the kit
+
+**58** sessions
+</div>
+
+<div class="" style="position: absolute; left: 42%; top: 22%; height: 56%; width: 54%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[3,8,11,11,8,10,7],"label":"Sessions","backgroundColor":"#4285f4"}],"labels":["Jan","Feb","Mar","Apr","May","Jun","Jul"]},"options":{"elements":{"bar":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Logged practice sessions
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Drumming
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 22%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+## Two marathons 🏃
+</div>
+
+<div class="" style="position: absolute; left: 6%; top: 26%; height: 50%; width: 34%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# 83.5 km
+
+over **24** runs
+
+just in very small pieces
+</div>
+
+<div class="" style="position: absolute; left: 42%; top: 22%; height: 56%; width: 54%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="line" >
+<!--
+{"data":{"datasets":[{"data":[15.6,9.4,20,28.1,10.5],"label":"km","backgroundColor":"#4285f4"}],"labels":["Mar","Apr","May","Jun","Jul"]},"options":{"elements":{"line":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+A marathon is 42.2 km. Close enough
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+Running
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 🚆 🚆 🚆 🚆
+
+**4** trips to London · **13** days in the big smoke
+
+April · May · July · October
+
+<!-- .element: class="fragment" -->
+...and one more 🚆 already booked for December
+
+
+
+
+
+
+<div class="" style="font-size: 0.6em; color: #6b717c; border-top: 1px solid #22252b; padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 90%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+<div class="block">
+
+Mostly for the London office
+</div>
+
+
+</div>
+
+<div class="" style="font-size: 0.6em; color: #34d399; padding: 0 72px; box-sizing: border-box; position: absolute; left: 70%; top: 0%; height: 12%; width: 30%; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-evenly" align="right">
+
+<div class="block">
+
+London
+</div>
+
+
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# That's a wrap 🎬
+
+_See you in 2027_ 👋
+</div></script></section></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js" integrity="sha384-luD+whv1jI/24ssgrd895PNlDCDdHAs/+LgxvV3PRsv5WHXagPEXwyoQl9PW6+cE" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js" integrity="sha384-3jCJAHxvHkuDLLXVyAlBmWLk9uFOCQThqCI77I6Bfc1UW1MIzpR8gCkVqqgpRXtZ" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/highlight.js" integrity="sha384-AwxnBhLf3YFVM+ub8qUbNxy9nOgbQIm2+ZKfpcyZYgiv20YdB7d0dXaJ4R2kZ8+m" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom/zoom.js" integrity="sha384-dNK6r+Pw2VqRj89FBbw8RWb9njeCCF2xbWDBQfut4r1fDpVMy8qmu3OWVvads+Vd" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js" integrity="sha384-spW0Hq0iG2d6egl6SJqhiA9SUlXdRTvZo3fQe36GWnw4w1c+Xz5IXjyXpFd1IfVI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/math/math.js" integrity="sha384-ti1anDVQBFpzxuyrLCUHbO929g/q/AzlUfE/n+fwLn39aZCfcVFOCnjZ3seFTGJs" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js" integrity="sha384-7NrRHqlWUj2hJl3a/dZj/a1GxuQc56mJ3aYsEnydBYrY1jR+RSt6SBvK3sHfj+mJ" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4.1.5/chart/plugin.js" integrity="sha384-uPShWZL/xzPg2ZT4kaLmA2xl8aUqq278hUk5BtBMGbfy4e8gx+8dub03NL/t53Om" crossorigin="anonymous"></script>
+    <script>
+      // Advanced Slides hard-codes series fills and never sets a border, so line charts fall back to
+      // Chart.js's near-transparent border. A theme can override fills with --chart-color-N.
+      Chart.register({
+        id: "pbSeriesColours",
+        beforeInit(chart) {
+          const style = getComputedStyle(document.documentElement);
+          for (const [i, dataset] of chart.data.datasets.entries()) {
+            const themed = style.getPropertyValue(`--chart-color-${i + 1}`).trim();
+            if (themed) {
+              dataset.backgroundColor = themed;
+            }
+            if (dataset.borderColor === undefined && dataset.backgroundColor !== undefined) {
+              dataset.borderColor = dataset.backgroundColor;
+            }
+          }
+        },
+      });
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4.1.5/customcontrols/plugin.js" integrity="sha384-/BHXMNEnWcV6WbnkM+1vJwk6P95Qpm6NmzSbHW9uOB1LjA7nlFZ8KqWq4N8d8VH+" crossorigin="anonymous"></script>
+    
+
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+      function isLight(color) {
+        let hex = color.replace('#', '');
+
+        // convert #fff => #ffffff
+        if (hex.length == 3) {
+          hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+        }
+
+        const c_r = parseInt(hex.substr(0, 2), 16);
+        const c_g = parseInt(hex.substr(2, 2), 16);
+        const c_b = parseInt(hex.substr(4, 2), 16);
+        const brightness = (c_r * 299 + c_g * 587 + c_b * 114) / 1000;
+        return brightness > 155;
+      }
+
+      var bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+      var isLight = isLight(bgColor);
+
+      if (isLight) {
+        document.body.classList.add('has-light-background');
+      } else {
+        document.body.classList.add('has-dark-background');
+      }
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath.MathJax3,
+          RevealChart,
+          RevealCustomControls,
+        ],
+
+        mathjax3: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js',
+        },
+        markdown: {
+          gfm: true,
+          mangle: true,
+          pedantic: false,
+          smartLists: false,
+          smartypants: false,
+        },
+
+        
+        customcontrols: {
+          controls: [
+            
+          ]
+        },
+        
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {"width": 1280, "height": 720, "margin": 0.04, "controls": true, "progress": true, "slideNumber": true, "transition": "fade", "transitionSpeed": "default"}, queryOptions);
+    </script>
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+    
+  </body>
+
+  <!-- created with Advanced Slides, published with Paulblish -->
+</html>

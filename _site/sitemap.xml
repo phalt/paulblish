@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://paulwrites.software/slides/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://paulwrites.software/slides/future-2026/</loc>
@@ -219,5 +219,9 @@
   <url>
     <loc>https://paulwrites.software/slides/slide-features/</loc>
     <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://paulwrites.software/slides/wrapped-2026/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>
