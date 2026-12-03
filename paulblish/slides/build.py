@@ -391,7 +391,9 @@ def render_deck(
         cdn=CDN,
         highlight_integrity=_highlight_integrity(options.get("highlightTheme", "zenburn")),
         mathjax_url=MATHJAX_URL,
-        enable_custom_controls=bool(options.get("enableCustomControls")),
+        # The overview button is the only custom control left, so without it the plugin would draw an empty tray
+        # (a bordered box plus a collapse chevron on narrow screens).
+        enable_custom_controls=bool(options.get("enableCustomControls")) and bool(settings.get("enableOverview")),
         enable_overview=bool(settings.get("enableOverview")),
         has_mermaid='class="mermaid"' in slides,
         pele_url=pele_url,

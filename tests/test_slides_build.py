@@ -307,12 +307,21 @@ class TestRenderDeck:
 
     def test_custom_controls_and_overview(self, tmp_path):
         default, _ = _render(tmp_path / "a", "# A\n")
-        assert CDN["customcontrols_js"].url in default.html  # on by default upstream
+        # On by default upstream, but with no overview button the tray would be empty (a stray box on phones).
+        assert CDN["customcontrols_js"].url not in default.html
+        assert "RevealCustomControls" not in default.html
         assert "toggle-overview" not in default.html
         overview, _ = _render(tmp_path / "b", "---\nenableOverview: true\n---\n# A\n")
+        assert CDN["customcontrols_js"].url in overview.html
         assert "toggle-overview" in overview.html
         off, _ = _render(tmp_path / "c", "---\nenableCustomControls: false\n---\n# A\n")
         assert CDN["customcontrols_js"].url not in off.html
+
+    def test_vertical_swipe_falls_back_to_next_and_prev(self, tmp_path):
+        deck, _ = _render(tmp_path, "# A\n\n---\n\n# B\n")
+        assert "addEventListener('touchend'" in deck.html
+        assert "!start.routes.down) Reveal.next()" in deck.html
+        assert "!start.routes.up) Reveal.prev()" in deck.html
 
     def test_dropped_plugins_are_ignored(self, tmp_path):
         deck, _ = _render(

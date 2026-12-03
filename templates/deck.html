@@ -219,6 +219,30 @@
 
     <script>
       Reveal.initialize(options);
+
+      // reveal.js 4 ignores vertical swipes when there is no vertical slide to go to, so on a phone
+      // swiping up on a horizontal-only deck does nothing. Treat those swipes as next/previous.
+      (function () {
+        var start = null;
+        var el = document.querySelector('.reveal');
+        el.addEventListener('touchstart', function (event) {
+          var touch = event.touches[0];
+          start = event.touches.length === 1 && !event.target.closest('[data-prevent-swipe]')
+            ? { x: touch.clientX, y: touch.clientY, routes: Reveal.availableRoutes({ includeFragments: true }) }
+            : null;
+        }, { passive: true });
+        el.addEventListener('touchend', function (event) {
+          if (!start || Reveal.isOverview()) return;
+          var touch = event.changedTouches[0];
+          var dx = touch.clientX - start.x;
+          var dy = touch.clientY - start.y;
+          if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) {
+            if (dy < 0 && !start.routes.down) Reveal.next();
+            else if (dy > 0 && !start.routes.up) Reveal.prev();
+          }
+          start = null;
+        });
+      })();
     </script>
     {% if has_mermaid %}
     <script type="module">
