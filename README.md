@@ -188,6 +188,7 @@ The source directory path of each file is preserved in the output URL:
 | `articles/foo.md` | `_site/articles/foo/index.html` | `/articles/foo/` |
 | `articles/deep/bar.md` | `_site/articles/deep/bar/index.html` | `/articles/deep/bar/` |
 | `Home.md` | `_site/index.html` | `/` |
+| `public/robots.txt` | `_site/robots.txt` | `/robots.txt` (see [Public Files](#public-files)) |
 | `llms.md` | `_site/llms.txt` | `/llms.txt` (see [llms.txt](#llmstxt)) |
 
 ## The Home File
@@ -376,6 +377,28 @@ publish: true
 - `{{ articles }}`, on a line of its own, becomes a list of every published page in `articles/`, newest first: `- [title](url): description`. Pages without a `description` use the start of their text. The placeholder is optional.
 - `llms.md` is not a page: it is not in the sitemap, RSS feed or listings.
 - `llms.txt` is written on every build, including `--incremental` builds. An `--incremental` build also deletes it if you delete or unpublish `llms.md`.
+
+## Public Files
+
+Files in a `public/` folder in the root of your source directory are copied unchanged to the root of the site. Use it for files that must have an exact name and path:
+
+| Source file | URL |
+| --- | --- |
+| `public/robots.txt` | `/robots.txt` |
+| `public/.well-known/security.txt` | `/.well-known/security.txt` |
+| `public/google1234.html` | `/google1234.html` |
+
+- Everything in `public/` is published. There is no `publish` check, and Markdown files are copied, not rendered.
+- Files in `public/` replace generated files with the same path. The build shows a warning when this happens.
+- A `public/robots.txt` replaces the generated one, so include your own `Sitemap: https://example.com/sitemap.xml` line.
+- Hidden files (names that start with a dot) are skipped, except `.well-known` and `.nojekyll`.
+- If you delete a file from `public/`, the next build removes it from the output.
+- The files are not in the sitemap, RSS feed or listings.
+- `public/` is ignored if it is your `slides_directory` or if you build the site into it.
+
+Obsidian hides folders that start with a dot and does not edit `.txt` files by default, so use another editor for these files.
+
+If you change `deploy.yml`, note that `actions/upload-pages-artifact` v4 leaves out hidden files such as `.well-known`, and v5 needs `include-hidden-files: true`. The included workflow uses v3, which keeps them.
 
 ## Incremental Builds
 

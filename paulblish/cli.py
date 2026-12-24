@@ -16,8 +16,10 @@ from paulblish.manifest import (
     load_manifest_excerpts,
     load_manifest_outputs,
     load_manifest_pdfs,
+    load_manifest_public,
     save_manifest,
 )
+from paulblish.public import copy_public, find_public_dir, remove_previous, scan_public
 from paulblish.renderer import render
 from paulblish.scanner import scan
 from paulblish.slides.build import (
@@ -97,15 +99,29 @@ def build(
     manifest_pdfs: dict[str, str] = load_manifest_pdfs(output_dir) if incremental else {}
     manifest_excerpts: dict[str, str] = load_manifest_excerpts(output_dir) if incremental else {}
 
-    # Scan (the slides directory holds decks, not articles)
+    # Files copied from public/ last time are removed and copied again, in full builds too
+    previous_public = load_manifest_public(output_dir)
+    manifest_outputs = {k: v for k, v in manifest_outputs.items() if k not in previous_public}
+    # One of them may have replaced a page: forget that page, so it is rebuilt
+    for key in list(manifest):
+        if not {manifest_outputs.get(key), manifest_pdfs.get(key)}.isdisjoint(previous_public.values()):
+            del manifest[key]
+
+    # Scan (the slides directory holds decks, not articles; public/ is copied unchanged)
     console.print("\n[bold cyan]Scanning...[/]\n")
     slides_dir = find_slides_dir(source_dir, config.slides_directory)
-    articles, skipped = scan(source_dir, include_drafts=drafts, exclude_dir=slides_dir)
+    public_dir = find_public_dir(source_dir, output_dir, slides_dir)
+    articles, skipped = scan(source_dir, include_drafts=drafts, exclude_dir=slides_dir, public_dir=public_dir)
     decks, deck_skipped = scan_decks(slides_dir, source_dir, include_drafts=drafts) if slides_dir else ([], [])
     llms, llms_skipped = scan_llms(source_dir, include_drafts=drafts)
+    public_files, public_skipped = scan_public(public_dir, source_dir) if public_dir else ([], [])
     slides_prefix = slides_dir.relative_to(source_dir).as_posix().lower() if slides_dir else None
     if decks:
         config.slides_url = f"/{slides_prefix}/"
+
+    remove_previous(output_dir, previous_public)
+    for key in sorted(previous_public.keys() - {str(f.relative_path) for f in public_files}):
+        console.print(f"  {SKIPPED} {escape(key)} [dim](removed from output)[/]")
 
     # Determine stale / fresh sets for incremental mode
     if incremental:
@@ -168,7 +184,12 @@ def build(
     if llms:
         console.print(f"  {PICKED} [bold]{escape(str(llms.relative_path))}[/] [cyan]→ /{LLMS_OUTPUT}[/]")
 
-    for skip in [*skipped, *deck_skipped, *llms_skipped]:
+    for file in public_files:
+        url = f"/{file.output_rel.as_posix()}"
+        console.print(f"  {PICKED} [bold]{escape(str(file.relative_path))}[/] [cyan]→ {escape(url)} (public)[/]")
+
+    all_skipped = [*skipped, *deck_skipped, *llms_skipped, *public_skipped]
+    for skip in all_skipped:
         console.print(f"  {SKIPPED} {escape(str(skip.path))} [dim]({escape(skip.reason)})[/]")
 
     # CVs stay in `articles` above so freshness, wikilinks and the manifest treat them like any page
@@ -180,7 +201,7 @@ def build(
         articles_to_write = [a for a in articles_to_write if a.layout != CV_LAYOUT]
 
     rebuild_count = sum(id(a) in stale_set for a in pages)
-    num_skipped = len(skipped) + len(deck_skipped) + len(llms_skipped)
+    num_skipped = len(all_skipped)
     deck_str = f", [green]{len(decks)}[/] slide deck{'s' if len(decks) != 1 else ''}" if decks else ""
     cv_str = f", [green]{len(cvs_to_write)}[/] CV{'s' if len(cvs_to_write) != 1 else ''}" if cvs else ""
     console.print(
@@ -249,12 +270,20 @@ def build(
     if cname_path:
         console.print(f"  {WRITTEN} [dim]{escape(str(cname_path.relative_to(output_dir.parent)))}[/]")
 
+    # Last, so files in public/ win over generated ones
+    public_written, public_warnings = copy_public(public_files, output_dir)
+    for path in public_written:
+        console.print(f"  {WRITTEN} [dim]{escape(str(path.relative_to(output_dir.parent)))}[/]")
+    for warning in public_warnings:
+        console.print(f"  {WARNING} [yellow]{escape(warning)}[/]")
+    asset_warnings += public_warnings
+
     # Write build metadata so pb serve can rewrite base_url for local preview
     write_build_meta(output_dir, config.base_url)
 
     # Save manifest after every build (full or incremental)
     pdfs = {str(a.relative_path): pdf_output_path(cv, output_dir) for a, cv in cv_pairs}
-    save_manifest(output_dir, articles, pdfs=pdfs, llms=llms)
+    save_manifest(output_dir, articles, pdfs=pdfs, llms=llms, public=public_files)
 
     elapsed = time.perf_counter() - build_start
     num_assets = len([r for r in asset_refs + registry.new_refs if r.source_path])

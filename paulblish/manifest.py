@@ -5,6 +5,7 @@ from pathlib import Path
 
 from paulblish.llms import LLMS_OUTPUT, LlmsFile
 from paulblish.models import Article
+from paulblish.public import PublicFile
 
 MANIFEST_FILE = ".pb-manifest.json"
 
@@ -57,6 +58,12 @@ def load_manifest_pdfs(output_dir: Path) -> dict[str, str]:
     return {k: v["pdf"] for k, v in raw.items() if isinstance(v, dict) and v.get("pdf")}
 
 
+def load_manifest_public(output_dir: Path) -> dict[str, str]:
+    """Return {relative_source_path: relative_output_path} for files copied from public/ by the last build."""
+    raw = _read_raw(output_dir)
+    return {k: v["output"] for k, v in raw.items() if isinstance(v, dict) and v.get("public") and v.get("output")}
+
+
 def load_manifest_excerpts(output_dir: Path) -> dict[str, str]:
     """Return {relative_source_path: feed_excerpt} from the manifest.
 
@@ -94,11 +101,13 @@ def save_manifest(
     articles: list[Article],
     pdfs: dict[str, Path] | None = None,
     llms: LlmsFile | None = None,
+    public: list[PublicFile] | None = None,
 ) -> None:
     """Write .pb-manifest.json mapping each article's relative source path to its
     current mtime, computed output path, and resolved feed excerpt.
     *pdfs* maps a CV's relative source path to its PDF, recorded as ``"pdf"``.
     *llms* is recorded so llms.txt is deleted when its source is removed or unpublished.
+    *public* files are recorded so the next build can remove them (see ``public.remove_previous``).
 
     Called at the end of every full or incremental build so the next incremental
     build can determine which articles are fresh and restore their feed descriptions.
@@ -117,6 +126,9 @@ def save_manifest(
 
     if llms:
         data[str(llms.relative_path)] = {"mtime": llms.source_path.stat().st_mtime, "output": LLMS_OUTPUT}
+    for file in public or []:
+        mtime = file.source_path.stat().st_mtime
+        data[str(file.relative_path)] = {"mtime": mtime, "output": str(file.output_rel), "public": True}
 
     output_dir.mkdir(parents=True, exist_ok=True)
     _manifest_path(output_dir).write_text(json.dumps(data, indent=2))
