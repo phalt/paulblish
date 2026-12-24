@@ -1157,6 +1157,7 @@ A collection of high-value improvements and two larger features (light/dark mode
 - [x] **8.13** Slide decks: every published file in the slides directory becomes a reveal.js presentation in the Obsidian [Advanced Slides](https://github.com/MSzturc/obsidian-advanced-slides) format, with the plugin's runtime loaded from pinned CDN URLs (its own themes and layout CSS vendored) and a `/slides/` index.
 - [x] **8.14** CV pages: a `layout: cv` file becomes a web page in the site chrome and a one-page A4 PDF (WeasyPrint), with sidebar sections, a PDF-only phone number, and `pb pdf` for bespoke CVs.
 - [x] **8.15** `llms.txt`: a published `llms.md` at the source root becomes `/llms.txt`, with wikilinks resolved and an optional `{{ articles }}` list.
+- [x] **8.16** `public/` folder: files copied unchanged to the site root, replacing generated files.
 
 **Milestone:** All pages include social sharing meta tags, are discoverable by crawlers, have a working 404, support light/dark theming, large vaults can be rebuilt incrementally in a fraction of the full build time, and the site displays the author's social presence via icons in the nav and footer.
 
@@ -1595,3 +1596,23 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 **Tests:** `tests/test_llms.py`.
 
 **Documentation:** README "llms.txt" section, `CHANGELOG.md`.
+
+---
+
+#### 8.16 — `public/` Folder
+
+**What:** Files in `public/` at the source root are copied unchanged to the same relative path in the output, for files such as `robots.txt`, `.well-known/security.txt` and site verification files.
+
+**Requirements:**
+
+- `paulblish/public.py` owns the feature. The article scanner ignores `public/`, so Markdown files in it are copied, not rendered. There is no `publish` check.
+- Each file is reported as `✓ public/robots.txt → /robots.txt (public)` and with the usual `→` line when it is written.
+- Names that start with a dot are skipped with the reason `hidden file`, except `.well-known` and `.nojekyll`.
+- Files are copied last and replace whatever is at that path, with a build warning. A file that collides with a directory in the site is not copied, with a build warning.
+- The manifest records the copied files. Every build (full or incremental) first deletes the ones from the last build, so files deleted from `public/` leave the output. A page that one of them had replaced is rebuilt.
+- `public/` is ignored when it is the slides directory, or when the output directory is `public/` or inside it.
+- No new Python dependencies.
+
+**Tests:** `tests/test_public.py`.
+
+**Documentation:** README "Public Files" section, `CHANGELOG.md`.

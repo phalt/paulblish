@@ -65,14 +65,17 @@ def _is_llms(file_path: Path, source_dir: Path) -> bool:
 
 
 def scan(
-    source_dir: Path, include_drafts: bool = False, exclude_dir: Path | None = None
+    source_dir: Path,
+    include_drafts: bool = False,
+    exclude_dir: Path | None = None,
+    public_dir: Path | None = None,
 ) -> tuple[list[Article], list[SkippedFile]]:
     """Scan source directory for publishable markdown files.
 
     Returns (articles, skipped) where articles are valid Article instances
     and skipped contains files that were found but not included, with reasons.
     Files under *exclude_dir* (the slides directory) are left to the deck scanner,
-    and a root llms.md to ``llms.scan_llms``.
+    a root llms.md to ``llms.scan_llms``, and files under *public_dir* to ``public.scan_public``.
     """
     articles: list[Article] = []
     skipped: list[SkippedFile] = []
@@ -81,6 +84,8 @@ def scan(
 
     for file_path in md_files:
         if exclude_dir is not None and file_path.is_relative_to(exclude_dir):
+            continue
+        if public_dir is not None and file_path.is_relative_to(public_dir):
             continue
         if _is_llms(file_path, source_dir):
             continue
