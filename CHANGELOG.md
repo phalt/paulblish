@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- `llms.txt` support. A published `llms.md` in the root of the source directory becomes [`/llms.txt`](https://llmstxt.org). It stays Markdown: the frontmatter is removed, wikilinks become absolute links, and an optional `{{ articles }}` line becomes a list of your published articles with their descriptions.
 - CV pages. A markdown file with `layout: cv` becomes `/<slug>/index.html`, a white A4 sheet in the site chrome, plus a one-page A4 PDF next to it, rendered with [WeasyPrint](https://weasyprint.org). Sections named in the `sidebar` frontmatter go in the right-hand column. `phone` is only ever in the PDF. CVs are in the sitemap but not the feed or listings, and `--incremental` only regenerates a PDF when its source changes.
 - `pb pdf FILE` renders one CV to PDF, ignoring `publish`, for bespoke CVs that are never published. It needs no `site.toml` and writes nothing to `_site/`.
 - Inter and JetBrains Mono are vendored in `templates/static/fonts/` (from Fontsource, SIL Open Font License). The CV and the site theme (`style.css`) both load them, so the site no longer falls back to system fonts when they aren't installed.

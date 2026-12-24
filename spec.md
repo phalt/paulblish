@@ -1044,6 +1044,7 @@ _site/
 │   │   └── index.html              # articles tagged "python" (P1)
 │   └── tooling/
 │       └── index.html
+├── llms.txt                        # from llms.md (only if it is published)
 └── feed.xml                        # RSS/Atom feed (P1)
 
 ```
@@ -1155,6 +1156,7 @@ A collection of high-value improvements and two larger features (light/dark mode
 - [x] **8.12** Ko-fi support link: `kofi` config field adds a coffee icon to the social icons and a support button in the footer. Plain links, no widget JavaScript.
 - [x] **8.13** Slide decks: every published file in the slides directory becomes a reveal.js presentation in the Obsidian [Advanced Slides](https://github.com/MSzturc/obsidian-advanced-slides) format, with the plugin's runtime loaded from pinned CDN URLs (its own themes and layout CSS vendored) and a `/slides/` index.
 - [x] **8.14** CV pages: a `layout: cv` file becomes a web page in the site chrome and a one-page A4 PDF (WeasyPrint), with sidebar sections, a PDF-only phone number, and `pb pdf` for bespoke CVs.
+- [x] **8.15** `llms.txt`: a published `llms.md` at the source root becomes `/llms.txt`, with wikilinks resolved and an optional `{{ articles }}` list.
 
 **Milestone:** All pages include social sharing meta tags, are discoverable by crawlers, have a working 404, support light/dark theming, large vaults can be rebuilt incrementally in a fraction of the full build time, and the site displays the author's social presence via icons in the nav and footer.
 
@@ -1573,3 +1575,23 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 **Tests:** `tests/test_cv.py` covers layout detection, frontmatter and `pdf_name`, section splitting (including a code fence), sidebar routing (case-insensitive, unknown-name warning), wikilinks with and without a path map, the phone only in the print HTML, the PDF being one A4 page, the build output and CLI lines, sitemap/feed/listing rules, incremental skip, regeneration and removal, custom templates without CV files, an unpublished CV never reaching `_site/`, and `pb pdf` (ignores `publish`, writes only the PDF, rejects non-CV files). Fixtures: `tests/fixtures/cv/cv.md` and the unpublished `tests/fixtures/cv/cv-bespoke.md`.
 
 **Documentation:** README "CV Pages" section and `pb pdf` usage, `CHANGELOG.md`.
+
+---
+
+#### 8.15 — `llms.txt`
+
+**What:** A published `llms.md` (case-insensitive) at the source root is written to `_site/llms.txt`. The [llms.txt format](https://llmstxt.org) is Markdown, so the body is not rendered to HTML. Without the file, no `llms.txt` is written: the value is the author's own summary, and the sitemap already lists every page.
+
+**Requirements:**
+
+- `paulblish/llms.py` owns the feature. `scan()` leaves a root `llms.md` to `scan_llms()`. A `llms.md` in a subdirectory is an ordinary article.
+- `publish: true` is required (or `--drafts`); a slug is not. The scan line is `✓ llms.md → /llms.txt`, and an unpublished file is reported as skipped with the usual reason.
+- Frontmatter is removed. `[[target]]` and `[[target|alias]]` become `[text](base_url + url_path)` through the same path map as articles. A target with no published page becomes plain text and a build warning. Fenced code, inline code and `![[embeds]]` are unchanged.
+- `{{ articles }}` on its own line becomes `- [title](url): description` for each page in `articles/`, newest first. The description is the same as in the RSS feed: frontmatter `description`, or an excerpt.
+- The file is never in the sitemap, feed, listings, tags or prev/next.
+- It is regenerated on every build, because the list depends on all articles. The manifest records it, so `--incremental` deletes `llms.txt` when `llms.md` is deleted or unpublished.
+- No new Python dependencies.
+
+**Tests:** `tests/test_llms.py`.
+
+**Documentation:** README "llms.txt" section, `CHANGELOG.md`.

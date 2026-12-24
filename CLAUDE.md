@@ -26,6 +26,7 @@ All structural decisions (layout, tooling, conventions) follow [phalt/clientele]
 - Articles require `publish: true` in YAML frontmatter to be included.
 - Directory structure of the source vault is preserved in output URL paths.
 - `Home.md` (case-insensitive) at source root maps to `output/index.html`.
+- `llms.md` (case-insensitive) at source root maps to `output/llms.txt`. It is not an article.
 - Templates use `{{ article.body_html | safe }}` — the `| safe` filter is mandatory.
 - The `<div class="article-body">` wrapper must not be removed — it's the CSS styling hook.
 - CLI output must show every `.md` file as picked up or skipped with reason.
@@ -63,6 +64,7 @@ Key modules:
 - `templating.py` — Jinja2 environment setup + render
 - `writer.py` — output directory creation + file writing
 - `manifest.py` — incremental build manifest (load/save `.pb-manifest.json`)
+- `llms.py` — root `llms.md` -> `/llms.txt` (see spec 8.15): wikilinks and the `{{ articles }}` list, no HTML rendering
 - `cv/` — CV pages (see spec 8.14): `layout: cv` files split into intro, main column and sidebar (`build.py`), written
   as a web page (`templates/cv_page.html`) and a one-page A4 PDF via WeasyPrint (`templates/cv.html`). Both share
   `templates/_cv.html` and `templates/static/cv.css`. The web page never gets the phone number.

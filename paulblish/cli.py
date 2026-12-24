@@ -10,6 +10,7 @@ from paulblish.assets import collect_assets, copy_assets
 from paulblish.config import load_config
 from paulblish.cv.build import CV_LAYOUT, NotACVError, cv_from_article, load_cv, pdf_output_path, render_cv, write_pdf
 from paulblish.linker import build_path_map
+from paulblish.llms import LLMS_OUTPUT, generate_llms, scan_llms, write_llms
 from paulblish.manifest import (
     load_manifest,
     load_manifest_excerpts,
@@ -101,6 +102,7 @@ def build(
     slides_dir = find_slides_dir(source_dir, config.slides_directory)
     articles, skipped = scan(source_dir, include_drafts=drafts, exclude_dir=slides_dir)
     decks, deck_skipped = scan_decks(slides_dir, source_dir, include_drafts=drafts) if slides_dir else ([], [])
+    llms, llms_skipped = scan_llms(source_dir, include_drafts=drafts)
     slides_prefix = slides_dir.relative_to(source_dir).as_posix().lower() if slides_dir else None
     if decks:
         config.slides_url = f"/{slides_prefix}/"
@@ -118,6 +120,8 @@ def build(
 
         # Delete HTML, a CV's PDF (it has the phone number) and empty parent dirs for files absent from the vault
         current_keys = {str(a.relative_path) for a in articles}
+        if llms:
+            current_keys.add(str(llms.relative_path))
         for absent_key, out_rel in manifest_outputs.items():
             if absent_key not in current_keys:
                 for rel in filter(None, (out_rel, manifest_pdfs.get(absent_key))):
@@ -161,7 +165,10 @@ def build(
             f"  {PICKED} [bold]{escape(str(deck.relative_path))}[/] [cyan]→ {escape(deck.url_path)} (slides)[/]"
         )
 
-    for skip in [*skipped, *deck_skipped]:
+    if llms:
+        console.print(f"  {PICKED} [bold]{escape(str(llms.relative_path))}[/] [cyan]→ /{LLMS_OUTPUT}[/]")
+
+    for skip in [*skipped, *deck_skipped, *llms_skipped]:
         console.print(f"  {SKIPPED} {escape(str(skip.path))} [dim]({escape(skip.reason)})[/]")
 
     # CVs stay in `articles` above so freshness, wikilinks and the manifest treat them like any page
@@ -173,7 +180,7 @@ def build(
         articles_to_write = [a for a in articles_to_write if a.layout != CV_LAYOUT]
 
     rebuild_count = sum(id(a) in stale_set for a in pages)
-    num_skipped = len(skipped) + len(deck_skipped)
+    num_skipped = len(skipped) + len(deck_skipped) + len(llms_skipped)
     deck_str = f", [green]{len(decks)}[/] slide deck{'s' if len(decks) != 1 else ''}" if decks else ""
     cv_str = f", [green]{len(cvs_to_write)}[/] CV{'s' if len(cvs_to_write) != 1 else ''}" if cvs else ""
     console.print(
@@ -211,7 +218,10 @@ def build(
         if not decks:
             config.slides_url = ""
 
-    asset_warnings = copy_assets(asset_refs + registry.new_refs, output_dir) + deck_warnings + cv_warnings
+    llms_text, llms_warnings = generate_llms(llms, pages, config, path_map) if llms else ("", [])
+
+    asset_warnings = copy_assets(asset_refs + registry.new_refs, output_dir)
+    asset_warnings += deck_warnings + cv_warnings + llms_warnings
     for warning in asset_warnings:
         console.print(f"  {WARNING} [yellow]{escape(warning)}[/]")
 
@@ -230,6 +240,10 @@ def build(
     for path in written:
         console.print(f"  {WRITTEN} [dim]{escape(str(path.relative_to(output_dir.parent)))}[/]")
 
+    if llms:
+        llms_path = write_llms(output_dir, llms_text)
+        console.print(f"  {WRITTEN} [dim]{escape(str(llms_path.relative_to(output_dir.parent)))}[/]")
+
     # Write CNAME if configured
     cname_path = write_cname(output_dir, config.cname)
     if cname_path:
@@ -240,7 +254,7 @@ def build(
 
     # Save manifest after every build (full or incremental)
     pdfs = {str(a.relative_path): pdf_output_path(cv, output_dir) for a, cv in cv_pairs}
-    save_manifest(output_dir, articles, pdfs=pdfs)
+    save_manifest(output_dir, articles, pdfs=pdfs, llms=llms)
 
     elapsed = time.perf_counter() - build_start
     num_assets = len([r for r in asset_refs + registry.new_refs if r.source_path])
