@@ -59,6 +59,11 @@ def _is_home(file_path: Path, source_dir: Path) -> bool:
     return file_path.parent == source_dir and file_path.stem.lower() == "home"
 
 
+def _is_llms(file_path: Path, source_dir: Path) -> bool:
+    """Check if file is llms.md (case-insensitive) at source root: it becomes llms.txt, not a page."""
+    return file_path.parent == source_dir and file_path.stem.lower() == "llms"
+
+
 def scan(
     source_dir: Path, include_drafts: bool = False, exclude_dir: Path | None = None
 ) -> tuple[list[Article], list[SkippedFile]]:
@@ -66,7 +71,8 @@ def scan(
 
     Returns (articles, skipped) where articles are valid Article instances
     and skipped contains files that were found but not included, with reasons.
-    Files under *exclude_dir* (the slides directory) are left to the deck scanner.
+    Files under *exclude_dir* (the slides directory) are left to the deck scanner,
+    and a root llms.md to ``llms.scan_llms``.
     """
     articles: list[Article] = []
     skipped: list[SkippedFile] = []
@@ -75,6 +81,8 @@ def scan(
 
     for file_path in md_files:
         if exclude_dir is not None and file_path.is_relative_to(exclude_dir):
+            continue
+        if _is_llms(file_path, source_dir):
             continue
         relative_path = file_path.relative_to(source_dir)
 

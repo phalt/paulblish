@@ -188,6 +188,7 @@ The source directory path of each file is preserved in the output URL:
 | `articles/foo.md` | `_site/articles/foo/index.html` | `/articles/foo/` |
 | `articles/deep/bar.md` | `_site/articles/deep/bar/index.html` | `/articles/deep/bar/` |
 | `Home.md` | `_site/index.html` | `/` |
+| `llms.md` | `_site/llms.txt` | `/llms.txt` (see [llms.txt](#llmstxt)) |
 
 ## The Home File
 
@@ -346,6 +347,36 @@ The full example is [`tests/fixtures/cv/cv.md`](tests/fixtures/cv/cv.md).
 
 The layout and fonts are `templates/cv.html` (the PDF), `templates/cv_page.html` (the web page), the shared `templates/_cv.html`, and `templates/static/cv.css` with Inter and JetBrains Mono in `templates/static/fonts/` (SIL Open Font License). A custom `--templates` directory without these files uses the bundled ones.
 
+## llms.txt
+
+[llms.txt](https://llmstxt.org) is a Markdown file that tells AI tools what your site is about and which pages matter. If there is a published `llms.md` file (case-insensitive) in the root of your source directory, `pb build` turns it into `/llms.txt`. If there is no such file, no `llms.txt` is written.
+
+```markdown
+---
+publish: true
+---
+
+# My Blog
+
+> Articles about Python and API design.
+
+## Start here
+
+- [[My First Post]]: why I started this blog
+- [[about|About me]]
+
+## Articles
+
+{{ articles }}
+```
+
+- `publish: true` is required. A slug is not.
+- The frontmatter is removed and the body stays Markdown. It is not converted to HTML.
+- Wikilinks become Markdown links with absolute URLs. A wikilink to a page that is not published becomes plain text, with a build warning. Wikilinks in code are left alone.
+- `{{ articles }}`, on a line of its own, becomes a list of every published page in `articles/`, newest first: `- [title](url): description`. Pages without a `description` use the start of their text. The placeholder is optional.
+- `llms.md` is not a page: it is not in the sitemap, RSS feed or listings.
+- `llms.txt` is written on every build, including `--incremental` builds. An `--incremental` build also deletes it if you delete or unpublish `llms.md`.
+
 ## Incremental Builds
 
 For large vaults, re-rendering every article on each build can be slow. Pass `--incremental` to skip articles whose source file has not been modified since the last build:
@@ -360,7 +391,7 @@ How it works:
 - On the next `--incremental` build, articles whose source `mtime` matches the manifest are skipped — their existing HTML files are left untouched.
 - Articles that have been modified (or are new) are fully re-rendered.
 - Source files that have been **deleted** since the last build have their output HTML removed automatically.
-- Shared pages (all-articles listing, tag pages, RSS feed, `sitemap.xml`, `robots.txt`, `404.html`) are always regenerated — they reflect the full article set.
+- Shared pages (all-articles listing, tag pages, RSS feed, `sitemap.xml`, `robots.txt`, `404.html`) and [`llms.txt`](#llmstxt) are always regenerated — they reflect the full article set.
 
 `--incremental` is compatible with `--drafts`. Draft articles are tracked in the manifest when `--drafts` is active.
 

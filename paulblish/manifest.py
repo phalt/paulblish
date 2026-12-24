@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from paulblish.llms import LLMS_OUTPUT, LlmsFile
 from paulblish.models import Article
 
 MANIFEST_FILE = ".pb-manifest.json"
@@ -88,10 +89,16 @@ def _resolve_excerpt(article: Article) -> str:
     return truncated + "…"
 
 
-def save_manifest(output_dir: Path, articles: list[Article], pdfs: dict[str, Path] | None = None) -> None:
+def save_manifest(
+    output_dir: Path,
+    articles: list[Article],
+    pdfs: dict[str, Path] | None = None,
+    llms: LlmsFile | None = None,
+) -> None:
     """Write .pb-manifest.json mapping each article's relative source path to its
     current mtime, computed output path, and resolved feed excerpt.
     *pdfs* maps a CV's relative source path to its PDF, recorded as ``"pdf"``.
+    *llms* is recorded so llms.txt is deleted when its source is removed or unpublished.
 
     Called at the end of every full or incremental build so the next incremental
     build can determine which articles are fresh and restore their feed descriptions.
@@ -107,6 +114,9 @@ def save_manifest(output_dir: Path, articles: list[Article], pdfs: dict[str, Pat
         data[rel_key] = {"mtime": mtime, "output": out_rel, "excerpt": _resolve_excerpt(article)}
         if pdfs and rel_key in pdfs:
             data[rel_key]["pdf"] = str(pdfs[rel_key].relative_to(output_dir))
+
+    if llms:
+        data[str(llms.relative_path)] = {"mtime": llms.source_path.stat().st_mtime, "output": LLMS_OUTPUT}
 
     output_dir.mkdir(parents=True, exist_ok=True)
     _manifest_path(output_dir).write_text(json.dumps(data, indent=2))
