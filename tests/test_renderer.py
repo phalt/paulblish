@@ -29,7 +29,7 @@ class TestRenderBasicMarkdown:
 
     def test_heading(self):
         article = render(_make_article("## Section"))
-        assert "<h2>Section</h2>" in article.body_html
+        assert '<h2 id="section">Section</h2>' in article.body_html
 
     def test_link(self):
         article = render(_make_article("[click](https://example.com)"))

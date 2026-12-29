@@ -6,6 +6,15 @@ from pathlib import Path
 
 
 @dataclass
+class Heading:
+    """An h1, h2 or h3 in an article body, for the table of contents."""
+
+    level: int
+    text: str
+    id: str
+
+
+@dataclass
 class Article:
     source_path: Path
     relative_path: Path
@@ -18,6 +27,7 @@ class Article:
     tags: list[str] = field(default_factory=list)
     description: str = ""
     body_html: str = ""
+    toc: list[Heading] = field(default_factory=list)
     is_home: bool = False
     layout: str = ""
     reading_time_minutes: int = 0

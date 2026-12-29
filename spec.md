@@ -1160,6 +1160,7 @@ A collection of high-value improvements and two larger features (light/dark mode
 - [x] **8.15** `llms.txt`: a published `llms.md` at the source root becomes `/llms.txt`, with wikilinks resolved and an optional `{{ articles }}` list.
 - [x] **8.16** `public/` folder: files copied unchanged to the site root, replacing generated files.
 - [x] **8.17** Runnable Python: ` ```python run ` blocks get a Run button that executes them in the browser with [Pyodide](https://pyodide.org).
+- [x] **8.18** Table of contents: the h1, h2 and h3 headings of an article, in the left margin on wide screens.
 
 **Milestone:** All pages include social sharing meta tags, are discoverable by crawlers, have a working 404, support light/dark theming, large vaults can be rebuilt incrementally in a fraction of the full build time, and the site displays the author's social presence via icons in the nav and footer.
 
@@ -1641,3 +1642,23 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 **Tests:** `tests/test_python_run.py`.
 
 **Documentation:** README "Runnable Python" section, `CHANGELOG.md`.
+
+---
+
+#### 8.18 — Table of Contents
+
+**What:** Article pages list the h1, h2 and h3 headings of the body in the left margin on desktop. Each entry links to its heading, and the section being read is marked.
+
+**Requirements:**
+
+- `paulblish/plugins/toc.py` gives each h1-h3 in the body an `id` and fills `Article.toc`. h4-h6, headings in code and headings in author HTML are not included. Entries are indented relative to the highest heading level on the page.
+- Ids are the lowercased text with punctuation removed and spaces as `-`. A repeated id gets `-1`, `-2`, …. Ids in the author's own HTML and in the templates are never reused, so embedded tools keep working.
+- `article.html` includes `_toc.html` when the body has two or more headings. The home page, listings, CVs and slide decks have no table of contents.
+- It shows from a window width of 1200px, where the margin has room for it. The article column does not move, and the right margin stays free.
+- It stays in view while the page scrolls. A list taller than the window scrolls by itself.
+- Without JavaScript the links work; only the current section mark is missing.
+- No new Python dependencies.
+
+**Tests:** `tests/test_toc.py`.
+
+**Documentation:** README "Table of Contents" section, `CHANGELOG.md`.

@@ -3,6 +3,9 @@
 {% block title %}{{ article.title }} — {{ site.title }}{% endblock %}
 
 {% block content %}
+{% if article.toc | length > 1 %}
+{% include "_toc.html" %}
+{% endif %}
 <article>
   <header class="article-meta">
     <h1>
