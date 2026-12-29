@@ -26,6 +26,8 @@ class Article:
     body_markdown: str
     tags: list[str] = field(default_factory=list)
     description: str = ""
+    image: str = ""  # frontmatter: a file in the vault or a URL, shown when the article is shared
+    social_image: str = ""  # set by the build: absolute URL of the share image
     body_html: str = ""
     toc: list[Heading] = field(default_factory=list)
     is_home: bool = False
@@ -57,6 +59,8 @@ class SiteConfig:
     slides_css: list[str] = field(default_factory=list)
     # Set by the build when at least one deck is published: URL path of the slides index
     slides_url: str = ""
+    # Set by the build: absolute URL of the share image of every page that has none of its own
+    social_image: str = ""
 
 
 @dataclass

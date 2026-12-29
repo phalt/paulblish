@@ -175,6 +175,7 @@ slug: "article-title"            # required — used as the URL segment; also ac
 date: 2026-03-15                 # optional — used for sorting; falls back to file mtime
 tags: [python, tooling]          # optional — list of strings; generates /tags/{tag}/ pages
 description: "A short summary."  # optional — shown in article header and listings
+image: "images/cover.png"        # optional — share image, see Social Cards
 ---
 ```
 
@@ -294,6 +295,26 @@ vault/
 - Decks are in `sitemap.xml`, but not in the RSS feed or article listings.
 
 reveal.js and its plugins load from jsDelivr, pinned to the versions in the plugin's 1.20.0 release and integrity-checked. The plugin's own themes and layout CSS are vendored in `templates/reveal/` (see `VENDOR.md` there) and copied to `_site/static/reveal/` when you have decks. The chalkboard, menu, pointer and timer plugins and the `mattropolis` theme are not included.
+
+## Social Cards
+
+When you share an article on Bluesky, Mastodon or similar, the link shows a card with the article's title, a summary, its tags and its date. The build writes one for every article, next to the page: `/articles/post/social.png`. The summary is the `description`, or the opening paragraphs if there is none.
+
+To use your own image instead, set `image` in the frontmatter:
+
+```yaml
+image: images/cover.png          # a file in your vault, found the same way as images in the text
+image: "[[cover.svg]]"           # an Obsidian link; an SVG is converted to PNG
+image: https://example.com/a.png # or a URL
+```
+
+1200×630 pixels is the best size. The image is only used for sharing: it is not shown in the article. If the file is missing, the build prints a warning and uses the generated card.
+
+All other pages (home, listings, tags, CVs, slide decks) share one site card, `/social.png`, with the site title and description. Set `image` in `Home.md` to replace it.
+
+To change the design, copy `templates/social_card.svg` to your own `--templates` directory and edit it. Social sites do not accept SVG share images, so the build saves the card as a PNG.
+
+After the first upgrade, run a full build (without `--incremental`), so that every page links to its new card.
 
 ## Table of Contents
 

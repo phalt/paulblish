@@ -41,7 +41,7 @@ def _create_env(
 
 
 def _og_context(site: SiteConfig, article: Article | None = None) -> dict:
-    """Build the page_title, page_description, page_url context used by Open Graph / Twitter tags."""
+    """Build the page_title, page_description, page_url, page_image context used by Open Graph / Twitter tags."""
     page_title = article.title if article else site.title
     page_description = (article.description if article and article.description else None) or site.description
     page_url = (site.base_url + article.url_path) if article else site.base_url
@@ -49,6 +49,7 @@ def _og_context(site: SiteConfig, article: Article | None = None) -> dict:
         "page_title": page_title,
         "page_description": page_description,
         "page_url": page_url,
+        "page_image": (article.social_image if article else "") or site.social_image,
     }
 
 

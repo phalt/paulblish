@@ -78,6 +78,13 @@ def collect_assets(articles: list, source_dir: Path, site=None) -> list[AssetRef
                 output_filename=Path(ref).name,
             )
 
+        # The share image. An SVG is not copied: social.py converts it to PNG
+        ref = article.image
+        if _is_image(ref) and not ref.lower().endswith(".svg") and "://" not in ref and ref not in seen:
+            source = _find_file(ref, source_dir)
+            if source:  # social.py warns when it is missing
+                seen[ref] = AssetRef(original_ref=ref, source_path=source, output_filename=Path(ref).name)
+
     # Add site avatar if configured
     if site and site.avatar and site.avatar not in seen:
         avatar_source = _find_file(site.avatar, source_dir)

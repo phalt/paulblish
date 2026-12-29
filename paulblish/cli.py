@@ -31,6 +31,7 @@ from paulblish.slides.build import (
     render_deck,
     scan_decks,
 )
+from paulblish.social import CARD_NAME, build_social_images
 from paulblish.templating import PELE_URL
 from paulblish.writer import write, write_build_meta, write_cname
 
@@ -144,7 +145,8 @@ def build(
             current_keys.add(str(llms.relative_path))
         for absent_key, out_rel in manifest_outputs.items():
             if absent_key not in current_keys:
-                for rel in filter(None, (out_rel, manifest_pdfs.get(absent_key))):
+                card = Path(out_rel).with_name(CARD_NAME) if out_rel.endswith(".html") else None
+                for rel in filter(None, (out_rel, manifest_pdfs.get(absent_key), card)):
                     out_file = output_dir / rel
                     if out_file.exists():
                         out_file.unlink()
@@ -229,6 +231,11 @@ def build(
     # Collect and copy assets for ALL articles and CVs (fresh articles may reference assets)
     asset_refs = collect_assets(articles, source_dir, site=config)
 
+    # Share images, before the templates that link to them
+    social_written, social_warnings = build_social_images(
+        pages, output_dir, source_dir, config, asset_refs, templates_dir=templates_dir, changed=articles_to_write
+    )
+
     # Render slide decks; files they reference join the article assets in /assets/
     registry = AssetRegistry(asset_refs)
     deck_warnings: list[str] = []
@@ -246,7 +253,7 @@ def build(
     llms_text, llms_warnings = generate_llms(llms, pages, config, path_map) if llms else ("", [])
 
     asset_warnings = copy_assets(asset_refs + registry.new_refs, output_dir)
-    asset_warnings += deck_warnings + cv_warnings + llms_warnings
+    asset_warnings += deck_warnings + cv_warnings + llms_warnings + social_warnings
     for warning in asset_warnings:
         console.print(f"  {WARNING} [yellow]{escape(warning)}[/]")
 
@@ -262,7 +269,7 @@ def build(
         cvs=cvs,
         cvs_to_write=cvs_to_write,
     )
-    for path in written:
+    for path in [*written, *social_written]:
         console.print(f"  {WRITTEN} [dim]{escape(str(path.relative_to(output_dir.parent)))}[/]")
 
     if llms:

@@ -16,6 +16,8 @@ dependencies = [
     "rich>=15.0.0",
     "pyyaml>=6.0",
     "weasyprint>=70.0",
+    "resvg-py>=0.6.0",
+    "fonttools[woff]>=4.59",
 ]
 
 [project.urls]

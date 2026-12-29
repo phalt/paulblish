@@ -51,7 +51,7 @@ After completing each phase action, check it off in `spec.md` (change `- [ ]` to
 
 ## Architecture
 
-Build pipeline sequence: validate source -> validate config -> load config -> scan (articles + decks) -> report scan -> build path map -> render -> collect assets -> render decks -> copy assets -> template -> generate listings -> generate CNAME -> write -> report.
+Build pipeline sequence: validate source -> validate config -> load config -> scan (articles + decks) -> report scan -> build path map -> render -> collect assets -> social images -> render decks -> copy assets -> template -> generate listings -> generate CNAME -> write -> report.
 
 Key modules:
 
@@ -68,6 +68,8 @@ Key modules:
 - `llms.py` — root `llms.md` -> `/llms.txt` (see spec 8.15): wikilinks and the `{{ articles }}` list, no HTML rendering
 - `public.py` — copies `public/` to the site root (see spec 8.16)
 - `plugins/toc.py` — ids for h1-h3 and `Article.toc` (see spec 8.18), shown by `templates/_toc.html`
+- `social.py` — share images (see spec 8.20): draws `templates/social_card.svg` per article, saved as PNG with resvg; the
+  frontmatter `image` replaces it. Runs before templating and before decks, which read `site.social_image`.
 - `comments.py` — OAuth client metadata for comments (see spec 8.19). The feature itself is `templates/static/comments.js`;
   `comments-auth.js` is generated: edit `vendor/comments-auth/` and run its build. Record schemas are in `lexicons/`.
 - `cv/` — CV pages (see spec 8.14): `layout: cv` files split into intro, main column and sidebar (`build.py`), written

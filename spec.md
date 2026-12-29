@@ -1162,6 +1162,7 @@ A collection of high-value improvements and two larger features (light/dark mode
 - [x] **8.17** Runnable Python: ` ```python run ` blocks get a Run button that executes them in the browser with [Pyodide](https://pyodide.org).
 - [x] **8.18** Table of contents: the h1, h2 and h3 headings of an article, in the left margin on wide screens.
 - [x] **8.19** Comments on highlighted text, stored in readers' AT Protocol accounts, with sign-in in the browser and no server.
+- [x] **8.20** Social cards: a generated share image for every article, or the article's own `image`.
 
 **Milestone:** All pages include social sharing meta tags, are discoverable by crawlers, have a working 404, support light/dark theming, large vaults can be rebuilt incrementally in a fraction of the full build time, and the site displays the author's social presence via icons in the nav and footer.
 
@@ -1237,12 +1238,12 @@ A collection of high-value improvements and two larger features (light/dark mode
   - `page_url`: `site.base_url + article.url_path` if an article is in context, otherwise `site.base_url`.
 - These variables must be passed from every `render_*` function in `templating.py`. All three render functions (`render_article`, `render_all_pages`, `render_tag_page`) must inject them.
 - `og:type` is always `"article"` for all pages (this is standard practice for blog content).
-- The `og:image` / `twitter:image` tag is **only** rendered if `site.avatar` is configured. When present: `<meta property="og:image" content="{{ site.base_url }}/assets/{{ site.avatar | basename }}">`.
+- `og:image` / `twitter:image` are the social card of the page, see 8.20. They were `site.avatar` before.
 - No new Python dependencies.
 
-**Tests:** OG tags present in article HTML; OG tags use article title/description when available; OG tags fall back to site title/description on listing pages; page URL correct per page type; `og:image` absent when no avatar; `og:image` present and correct when avatar configured.
+**Tests:** OG tags present in article HTML; OG tags use article title/description when available; OG tags fall back to site title/description on listing pages; page URL correct per page type.
 
-**Documentation:** Update `README.md` Site Configuration section — document that `avatar` also doubles as the Open Graph image. Update `CHANGELOG.md`.
+**Documentation:** Update `README.md` Site Configuration section — Update `CHANGELOG.md`.
 
 ---
 
@@ -1708,3 +1709,26 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 **Tests:** `tests/test_comments.py`. The tests of `comments.js` need Node.js and are skipped without it.
 
 **Documentation:** README "Comments" section, `CHANGELOG.md`.
+
+---
+
+#### 8.20 — Social Cards
+
+**What:** Every article has its own share image, so a link on Bluesky shows the article and not the author's avatar.
+
+**Requirements:**
+
+- `paulblish/social.py` owns the feature. It fills `templates/social_card.svg` (1200×630) with the site title, article title, summary, tags, date and domain. Social sites do not accept SVG, so the card is saved as PNG, `social.png`, next to the page.
+- The summary is `description`, or the opening paragraphs of the body.
+- The PNG is drawn with [resvg](https://github.com/linebender/resvg) and the vendored fonts, so the same input gives the same file on every machine. System fonts are used only for characters that the vendored fonts lack (emoji, Japanese).
+- Text is wrapped in Python, because SVG has no line wrapping. The title shrinks to fit three lines, then is cut with an ellipsis.
+- Frontmatter `image` replaces the card: a vault path, an Obsidian link or a URL. A vault SVG is converted to `social.png`; other files are copied to `/assets/`. A missing or invalid file gives a build warning and the generated card.
+- Pages that are not articles use one site card, `/social.png`, or the `image` of `Home.md`. `avatar` is only shown on the home page.
+- `twitter:card` is `summary_large_image` when a page has an image.
+- With `--incremental`, a card is drawn for changed articles, for articles without a card, and for a custom SVG. The card of a removed article is deleted.
+- A custom templates directory without `social_card.svg` uses the default one.
+- New dependencies: `resvg-py` (self-contained wheels) and `fonttools`, which WeasyPrint already installs.
+
+**Tests:** `tests/test_social.py`, `tests/test_opengraph.py`.
+
+**Documentation:** README "Social Cards" section, `CHANGELOG.md`.
