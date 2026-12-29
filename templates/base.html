@@ -68,5 +68,8 @@
   {% if article is defined and 'class="html-embed"' in article.body_html %}
   {% include "_tools.html" %}
   {% endif %}
+  {% if article is defined and 'class="code-block python-run"' in article.body_html %}
+  {% include "_python.html" %}
+  {% endif %}
 </body>
 </html>

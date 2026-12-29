@@ -74,6 +74,11 @@ Key modules:
   markdown processors (`preprocessor.py`, `processors.py`, `properties.py`, `jsre.py`), reveal.js `slidify`
   (`slidify.py`), the deck build (`build.py`) and CDN pins (`runtime.py`). `templates/deck.html` + `templates/reveal/`.
 
+## Runnable Python
+
+- ` ```python run ` blocks (see spec 8.17): `renderer.py` only adds the class `python-run`; `templates/_python.html`
+  adds the Run button and runs the code with Pyodide in a Web Worker. The version is pinned in `templating.py`.
+
 ## Slide Decks
 
 - The port must stay output-identical to Advanced Slides: `tests/test_slides_parity.py` replays the plugin's jest

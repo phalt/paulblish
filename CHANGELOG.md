@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- Runnable Python. A ` ```python run ` block gets a Run button that executes it in the reader's browser with [Pyodide](https://pyodide.org) (Python 3.14). Pyodide loads on the first click, only on pages that use it.
 - `llms.txt` support. A published `llms.md` in the root of the source directory becomes [`/llms.txt`](https://llmstxt.org). It stays Markdown: the frontmatter is removed, wikilinks become absolute links, and an optional `{{ articles }}` line becomes a list of your published articles with their descriptions.
 - `public/` folder. Files in `public/` in the root of the source directory are copied unchanged to the site root, for example `public/robots.txt` or `public/.well-known/security.txt`. They replace generated files with the same path, with a warning. Hidden files other than `.well-known` and `.nojekyll` are skipped. If your vault already has a `public/` folder of notes, rename it: its Markdown files are now copied, not rendered.
 - CV pages. A markdown file with `layout: cv` becomes `/<slug>/index.html`, a white A4 sheet in the site chrome, plus a one-page A4 PDF next to it, rendered with [WeasyPrint](https://weasyprint.org). Sections named in the `sidebar` frontmatter go in the right-hand column. `phone` is only ever in the PDF. CVs are in the sitemap but not the feed or listings, and `--incremental` only regenerates a PDF when its source changes.

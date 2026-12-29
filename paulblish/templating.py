@@ -12,6 +12,11 @@ DEFAULT_TEMPLATES = Path(__file__).parent.parent / "templates"
 PELE_VERSION = "1.7.0"
 PELE_URL = f"https://cdn.jsdelivr.net/npm/pele@{PELE_VERSION}/dist/pele.js"
 
+# Pyodide (https://pyodide.org) runs ```python run blocks in the reader's browser. Pinned like Pele.
+# Its version is the Python version it ships: 314.x is Python 3.14.
+PYODIDE_VERSION = "314.0.8"
+PYODIDE_URL = f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE_VERSION}/full/pyodide.mjs"
+
 
 def _create_env(
     templates_dir: Path | list[Path] | None = None,
@@ -30,6 +35,7 @@ def _create_env(
     sf = static_files or {}
     env.globals["static_url"] = lambda name: sf.get(name, name)
     env.globals["pele_url"] = PELE_URL
+    env.globals["pyodide_url"] = PYODIDE_URL
     return env
 
 

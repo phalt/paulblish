@@ -293,6 +293,33 @@ vault/
 
 reveal.js and its plugins load from jsDelivr, pinned to the versions in the plugin's 1.20.0 release and integrity-checked. The plugin's own themes and layout CSS are vendored in `templates/reveal/` (see `VENDOR.md` there) and copied to `_site/static/reveal/` when you have decks. The chalkboard, menu, pointer and timer plugins and the `mattropolis` theme are not included.
 
+## Runnable Python
+
+Add `run` to a Python code block to give it a **Run** button:
+
+````markdown
+```python run title="Squares"
+squares = [n * n for n in range(5)]
+print(sum(squares))
+squares
+```
+````
+
+The code runs in the reader's browser with [Pyodide](https://pyodide.org). It works in articles, tools and `Home.md`, but not in slide decks or CVs.
+
+- Python (about 6 MB) downloads on the first click, not when the page loads.
+- Blocks on the same page share variables, like notebook cells. **Stop** ends the code and resets Python.
+- The output shows prints, errors and the value of the last expression.
+- Packages that [ship with Pyodide](https://pyodide.org/en/stable/usage/packages-in-pyodide.html), such as numpy and pandas, install when you import them. For other pure-Python packages, use micropip:
+
+  ```python
+  import micropip
+  await micropip.install("cowsay")
+  import cowsay
+  ```
+
+- `input()`, plots and access to the web page are not supported.
+
 ## CV Pages
 
 A markdown file with `layout: cv` is a CV. `pb build` writes it as a web page in the site chrome, styled as a white A4 sheet with a **Download PDF** link, and as a one-page A4 PDF next to it: `/cv/index.html` and `/cv/Paul-Hallett-CV.pdf` for the example below.
