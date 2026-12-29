@@ -176,10 +176,7 @@ function toRange({ points }, start, end) {
   return range;
 }
 
-function quoteFromSelection(body) {
-  const selection = getSelection();
-  if (selection.isCollapsed || !selection.rangeCount) return null;
-  const range = selection.getRangeAt(0);
+function quoteFromRange(body, range) {
   if (!body.contains(range.startContainer) || !body.contains(range.endContainer)) return null;
   const { text, points } = readText(body);
   let start = points.findIndex(([node, offset]) => range.comparePoint(node, offset) >= 0);
@@ -191,6 +188,11 @@ function quoteFromSelection(body) {
   const quote = describe(text, start, end);
   // A quote that can't be found again would make a lost comment
   return start < end && end - start <= MAX_QUOTE && locate(text, quote) ? quote : null;
+}
+
+function quoteFromSelection(body) {
+  const selection = getSelection();
+  return selection.isCollapsed || !selection.rangeCount ? null : quoteFromRange(body, selection.getRangeAt(0));
 }
 
 // === Interface ===
@@ -213,6 +215,7 @@ function start(root) {
   const layer = root.querySelector(".comments-layer");
   const footer = root.querySelector(".comments-footer");
   const dialog = root.querySelector("dialog");
+  const hint = document.querySelector(".comments-hint"); // missing in older custom templates
   const wide = matchMedia(WIDE);
 
   let comments = [];
@@ -639,6 +642,23 @@ function start(root) {
     if (!dialog.open) dialog.showModal();
   }
 
+  // Beside the reading time: the first sign that the article takes comments
+  function drawHint() {
+    if (!hint) return;
+    const count = placed.reduce((sum, thread) => sum + 1 + thread.replies.length, 0);
+    hint.hidden = false;
+    hint.replaceChildren(
+      count
+        ? button(`${count} ${count === 1 ? "comment" : "comments"}`, () => {
+            const [first] = placed;
+            const { top } = box(first.range).first;
+            scrollTo({ top: top + scrollY - innerHeight / 3 });
+            show([first.root.uri]);
+          })
+        : "Select text to comment",
+    );
+  }
+
   function drawFooter() {
     const line = el("p", { className: "comments-account" });
     if (me) {
@@ -686,6 +706,7 @@ function start(root) {
       drawSheet();
     }
     drawFooter();
+    drawHint();
     if (cursor !== null) {
       const next = root.querySelector(".comment-form textarea");
       next?.focus({ preventScroll: true });
@@ -710,6 +731,35 @@ function start(root) {
   let selected = null;
   tip.onpointerdown = (event) => event.preventDefault(); // keep the selection
   tip.onclick = () => openDraft({ quote: selected });
+
+  // Beside the paragraph under the mouse
+  const add = el("button", { type: "button", className: "comment-add", title: "Comment on this", hidden: true });
+  add.setAttribute("aria-label", "Comment on this paragraph");
+  add.innerHTML =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></svg>';
+  root.append(add);
+  let hovered = null;
+  body.addEventListener("mouseover", (event) => {
+    if (event.target.closest(NOT_TEXT)) return;
+    const block = event.target.closest("p, li, h1, h2, h3, h4, h5, h6, pre");
+    if (!block || block === hovered?.block || !body.contains(block)) return;
+    const range = document.createRange();
+    range.selectNodeContents(block);
+    const quote = quoteFromRange(body, range);
+    hovered = { block, quote };
+    add.hidden = !quote;
+    if (quote) add.style.top = `${block.getBoundingClientRect().top - layer.getBoundingClientRect().top}px`;
+  });
+  body.closest("main").addEventListener("mouseleave", () => {
+    hovered = null;
+    add.hidden = true;
+  });
+  add.onclick = () => {
+    add.hidden = true;
+    openDraft({ quote: hovered.quote });
+    hovered = null;
+  };
+
   let settle;
   document.addEventListener("selectionchange", () => {
     clearTimeout(settle);

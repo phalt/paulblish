@@ -310,6 +310,7 @@ comments = "did:plc:abcdefghijklmnopqrstuvwx"
 ```
 
 - **Wide windows** show the threads in the right margin. Narrower windows show a numbered dot under the text.
+- **Start a comment** by selecting text, or with the button that shows beside the paragraph under the mouse.
 - **Hide a comment:** sign in below any article with the account in `comments`. Each comment then has a Hide button. You still see hidden comments, and you can show them again.
 - **Moderation:** new comments show immediately. Comments from accounts with a Bluesky moderation label do not show.
 - **Delay:** you see your own comment immediately. Other readers see it when the public index lists it, which can take a short time.

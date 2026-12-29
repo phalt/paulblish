@@ -41,8 +41,10 @@ def test_articles_get_comments_unless_they_opt_out(vault):
     assert 'data-site="example.com/blog"' in page  # no scheme, so `pb serve` does not rewrite it
     assert 'data-path="/about/"' in page
     assert f'data-owner="{DID}"' in page
+    assert 'class="comments-hint"' in page
     for name in ("quiet/index.html", "index.html", "all/index.html"):
-        assert 'class="comments"' not in (out / name).read_text()
+        html = (out / name).read_text()
+        assert 'class="comments"' not in html and "comments-hint" not in html
 
 
 def test_every_script_and_stylesheet_exists(vault):
