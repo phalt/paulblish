@@ -82,13 +82,15 @@
   line-height: 1.45;
   font-weight: inherit;
 }
-.reveal .slides > section.drop {
+.reveal .slides > section.drop,
+.reveal .slides > section > section.drop {
   padding-top: 0;
   padding-bottom: 0;
   height: 100%;
 }
 /* Advanced Slides wraps every slide in an inline-styled, centred flex div */
-.reveal .slides > section > div[absolute] {
+.reveal .slides > section > div[absolute],
+.reveal .slides > section > section > div[absolute] {
   align-items: flex-start !important;
   padding: 0 72px;
   box-sizing: border-box;

@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><title>Hyper-agentic engineering 101</title>
+    
+    <meta name="description" content="A 101 on Hyper-Agentic Engineering: how teams work when agents write the code and people stay accountable." />
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paul Writes Software" />
+    <meta property="og:title" content="Hyper-agentic engineering 101" />
+    <meta property="og:description" content="A 101 on Hyper-Agentic Engineering: how teams work when agents write the code and people stay accountable." />
+    <meta property="og:url" content="https://paulwrites.software/slides/hyperagentic-101/" />
+    
+    <meta property="og:image" content="https://paulwrites.software/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
+    
+    
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css" integrity="sha384-Pb6n6pZwvDREexWRwIahWnEEyJtu7lDuwH2tFEWAsDqluOZa107O/JLlORF2W1Ea" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://paulwrites.software/assets/paul.css" id="theme" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/zenburn.css" integrity="sha384-sPluGLWICYjbTkVBtJgk093E9FHND5UZpILiTUAXmkMDlguY79gKORAb37jVtirn" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://paulwrites.software/static/reveal/css/layout.css" />
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4.1.5/customcontrols/style.css" integrity="sha384-CB4kBt8ubXv+S/fFBjzrVgPlucDvQcaaOfm61aBjUsFWv81Rvq5wk0iP1F5U/2Xo" crossorigin="anonymous" />
+    
+    
+    
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/js/all.min.js" integrity="sha384-rOA1PnstxnOBLzCLMcre8ybwbTmemjzdNlILg8O7z1lUkLXozs4DHonlDtnE7fpc" crossorigin="anonymous"></script>
+
+    <script type="text/javascript">
+      function fitElements() {
+        const itemsToFit = document.getElementsByClassName('fitText');
+        for (const item in itemsToFit) {
+          if (Object.hasOwnProperty.call(itemsToFit, item)) {
+            var element = itemsToFit[item];
+            fitElement(element, 1, 1000);
+            element.classList.remove('fitText');
+          }
+        }
+      }
+
+      function fitElement(element, start, end) {
+        let size = (end + start) / 2;
+        element.style.fontSize = `${size}px`;
+
+        if (Math.abs(start - end) < 1) {
+          while (element.scrollHeight > element.offsetHeight) {
+            size--;
+            element.style.fontSize = `${size}px`;
+          }
+          return;
+        }
+
+        if (element.scrollHeight > element.offsetHeight) {
+          fitElement(element, start, size);
+        } else {
+          fitElement(element, size, end);
+        }
+      }
+
+      document.onreadystatechange = () => {
+        fitElements();
+        if (document.readyState === 'complete') {
+          if (window.location.href.indexOf('print-pdf') != -1) {
+            let stateCheck = setInterval(() => {
+              clearInterval(stateCheck);
+              window.print();
+            }, 250);
+          }
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Hyper-agentic engineering 101
+
+_How we should start thinking and working when agents write the code_
+</div>
+
+<aside class="notes"><ul>
+<li>Based on <a href="https://hyperagentic.org">hyperagentic.org</a>, written by a group at Thoughtworks in October 2026</li>
+<li>Not my framework. I think it's the best description so far of where we should be heading.</li>
+<li>101: what it is, the vocabulary, and what we try first</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Five parts
+
+1. Why
+2. The principles
+3. The values
+4. The practices
+5. Where we start
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="fade" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Five parts
+
+1. <strong style="color: var(--p-accent)">Why</strong>
+2. <span style="opacity: 0.35">The principles</span>
+3. <span style="opacity: 0.35">The values</span>
+4. <span style="opacity: 0.35">The practices</span>
+5. <span style="opacity: 0.35">Where we start</span>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# A change that took a day now takes minutes
+</div>
+
+<aside class="notes"><ul>
+<li>We all feel this already</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-auto-animate="true" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# A change that took a day now takes minutes
+
+So what's slow now?
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Deciding** what the code should do
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Proving** that it works
+</div>
+
+<aside class="notes"><ul>
+<li>The constraint moved. Typing was never the hard part.</li>
+<li>Callback to my last talk: Brooks, &quot;grown, not built&quot;</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# Two camps
+</div>
+
+<div class="has-dark-background" style="background-color: #121418; padding: 0.8em; box-sizing: border-box; border: 2px solid #f5c451; position: absolute; left: 6%; top: 26%; height: 46%; width: 42%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+**Control**
+
+Check every change by hand. Prescribe the steps, read the code, fix the output yourself.
+
+<small>It feels responsible, but the work moves only as fast as a person can read.</small>
+</div>
+
+<div class="has-dark-background" style="background-color: #121418; padding: 0.8em; box-sizing: border-box; border: 2px solid #f5c451; position: absolute; left: 52%; top: 26%; height: 46%; width: 42%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+**Speed**
+
+Vibe coding. Leave the agent to guess what nobody wrote down and accept what it decides.
+
+<small>It's fast at first, but the speed doesn't last.</small>
+</div>
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 78%; height: 18%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+**Neither camp is foolish. Each made sense given what its teams feared.**
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Most teams using agents in 2026 settled into one of these</li>
+<li>Be honest about where we are. I think we're mostly in Control.</li>
+<li>The hyper-agentic values reject parts of both</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# A third way
+
+Agents can do **all** the technical execution. They produce high-quality software faster, and they keep that pace as the software grows.
+
+**This works only if people direct the agents, build the machinery and stay accountable for outcomes.**
+</div>
+
+<aside class="notes"><ul>
+<li>That's the core claim. Everything else hangs off it.</li>
+<li>&quot;Stay accountable&quot; is the bit people skip</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# Three things hyper-agentic teams do differently
+</div>
+
+<div class="has-dark-background" style="background-color: #121418; padding: 0.8em; box-sizing: border-box; border: 2px solid #34d399; position: absolute; left: 6%; top: 24%; height: 62%; width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+**Agents do the technical execution**
+
+People set intent and judge outcomes. Agents write the code, the tests and the infrastructure.
+</div>
+
+<div class="has-dark-background" style="background-color: #121418; padding: 0.8em; box-sizing: border-box; border: 2px solid #34d399; position: absolute; left: 36%; top: 24%; height: 62%; width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+**Built for production from the start**
+
+The codebase is always ready to release and quick to change.
+</div>
+
+<div class="has-dark-background" style="background-color: #121418; padding: 0.8em; box-sizing: border-box; border: 2px solid #34d399; position: absolute; left: 66%; top: 24%; height: 62%; width: 28%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+**Machinery built with the software**
+
+The whole team chooses and tailors what protects the software and enforces the qualities it needs.
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>The third one is the new idea. More on the next slide.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Some vocabulary
+
+| Term | What it means |
+| --- | --- |
+| **Agent** | Software that uses a language model to work toward a goal, planning its own steps |
+| **Machinery** | The checks, limits, spec and context a team builds so its agents can work unattended |
+| **Guardrail** | A limit a tool enforces, not an instruction. A required check and a denied permission are both guardrails |
+| **Merge gate** | The automated checks a change must pass before the repo accepts it |
+| **Batch** | The size of the goal you hand over |
+| **Span** | How much of the lifecycle and environment the agent can see and act in |
+</div>
+
+<aside class="notes"><ul>
+<li>Machinery is the most important term here</li>
+<li>Machinery is unique to one system. It isn't a generic agent framework, spec toolkit or skills framework you install.</li>
+<li>Batch and span come up on most slides. Growing both is the &quot;hyper&quot;.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Machinery is what makes the speed last
+
+It's built **for this system**, alongside it, by the team that owns it.
+
+Once the software exists, the machinery becomes its support tooling. Agents use it to monitor and operate the system, and fix whole classes of problems unattended.
+
+**Every check the team adds runs on every change after it.**
+</div>
+
+<aside class="notes"><ul>
+<li>Same idea as &quot;every correction becomes a check&quot; from my last talk</li>
+<li>Machinery is a product we own, not a side project</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# Where it came from
+</div>
+
+<div class="" style="position: absolute; left: 15%; top: 20%; height: 44%; width: 70%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+<canvas style="max-height:720px" data-chart="bar" >
+<!--
+{"data":{"datasets":[{"data":[4,730],"label":"Days to build a large, complex system","backgroundColor":"#4285f4"}],"labels":["Hyper-agentic experiment","Usual timeline"]},"options":{"elements":{"bar":{}},"scales":{"y":{"beginAtZero":true}},"plugins":{"legend":{"position":"bottom"}}}}-->
+</canvas>
+</div>
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 66%; height: 28%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+Thoughtworks ran two week-long experiments, in Barcelona and Bucharest. Both built systems that "have historically taken two years or more" in **four days**.
+
+<small>Source: [hyperagentic.org](https://hyperagentic.org/#the-origin-of-hyper-agentic-engineering)</small>
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Senior people in the room: Distinguished Engineers, their Chief Architect, a CTO</li>
+<li>They recorded every agent session and the room audio, then spent the autumn working out what they did differently</li>
+<li>Their claim, not measured by us. Treat it as a direction, not a promise.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Five parts
+
+1. <span style="opacity: 0.35">Why</span>
+2. <strong style="color: var(--p-accent)">The principles</strong>
+3. <span style="opacity: 0.35">The values</span>
+4. <span style="opacity: 0.35">The practices</span>
+5. <span style="opacity: 0.35">Where we start</span>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="" style="padding: 0 72px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 20%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+# Three loops
+</div>
+
+<div class="" style="font-size: 0.7em; color: #6ea8ff; padding: 0.6em; box-sizing: border-box; border: 2px solid #6ea8ff; position: absolute; left: 6%; top: 22%; height: 70%; width: 42%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+Improvement loop
+</div>
+
+<div class="" style="font-size: 0.7em; color: #f5c451; padding: 0.6em; box-sizing: border-box; border: 2px solid #f5c451; position: absolute; left: 10%; top: 34%; height: 50%; width: 34%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+Human loop
+</div>
+
+<div class="has-dark-background" style="font-size: 0.7em; color: #34d399; background-color: #121418; padding: 0.6em; box-sizing: border-box; border: 2px solid #34d399; position: absolute; left: 14%; top: 48%; height: 28%; width: 26%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+Agent loop
+</div>
+
+<div class="" style="position: absolute; left: 52%; top: 22%; height: 70%; width: 44%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+In the **agent loop**, only agents work, toward the goal people set.
+
+In the **human loop**, people judge what the agent achieved and set new goals.
+
+In the **improvement loop**, the team examines the whole process, human and agent.
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Each loop drives the one inside it and feeds back to the one outside</li>
+<li>Most of us only think about the agent loop. The improvement loop is where the machinery gets better.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Nine principles
+
+| | Improvement loop | Human loop | Agent loop |
+| --- | --- | --- | --- |
+| **Unit of work** | Expand span and batch by improving the machinery | Hand over goals, not tasks, as big as you can assess | The agent sees and acts wherever a human can |
+| **Machinery** | Fix the machinery, not the output | Define and enforce the qualities you care about | The agent isn't done until the checks pass |
+| **Consequence** | Value flows faster as span and batch grow | Humans spend their time on problems and experiments | No human reads or writes code |
+</div>
+
+<aside class="notes"><ul>
+<li>Three loops, and three things each loop shapes</li>
+<li>Every principle comes with a test you answer from evidence</li>
+<li>We'll go row by row. Each has a slide underneath with the tests. Press ⬇.</li>
+</ul>
+</aside></script></section><section ><section data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Unit of work
+
+_What are we handing to agents?_
+
+The unit of work keeps growing. It's described more in terms of the problem, and less in terms of the software.
+
+- Expand span and batch **by improving the machinery**
+- Hand over **goals, not tasks**, as big as you can assess
+- The agent **sees and acts wherever a human can**
+</div>
+
+<aside class="notes"><ul>
+<li>Small unit: &quot;add a field to this serializer&quot;. Bigger unit: &quot;customers can change their tariff from the app&quot;.</li>
+<li>As big as you can assess: you still have to be able to judge it</li>
+</ul>
+</aside></script></section><section data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Unit of work: the tests
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Improvement
+
+</div>
+</div>
+<div class="callout-content">
+
+What did the machinery gain this month that let you hand over more? Show the change, not a feeling.
+
+</div>
+</div>
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Human
+
+</div>
+</div>
+<div class="callout-content">
+
+Could you demo the result to a stakeholder? Leave it building overnight? Review it in one sitting?
+
+</div>
+</div>
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Agent
+
+</div>
+</div>
+<div class="callout-content">
+
+List what engineers look at and touch: CI, logs, staging, production telemetry. Which of those can the agent reach?
+
+</div>
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Try the agent one on us. I suspect the answer is &quot;not much&quot;.</li>
+</ul>
+</aside></script></section></section><section ><section data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Machinery
+
+_What protects the software?_
+
+- **Fix the machinery**, not the output
+- **Define and enforce** the qualities you care about
+- The agent **isn't done until the checks pass**
+
+> Needing to touch the output is a bug in the machine.
+</div>
+
+<aside class="notes"><ul>
+<li>When something goes wrong, fix what produced it: the agent setup, spec, checks or context</li>
+<li>If you patch the output, the same fault comes back</li>
+</ul>
+</aside></script></section><section data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Machinery: the tests
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Improvement
+
+</div>
+</div>
+<div class="callout-content">
+
+When you last corrected an output, what did you change in the machinery so it won't recur?
+
+</div>
+</div>
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Human
+
+</div>
+</div>
+<div class="callout-content">
+
+Where is each quality you care about written down? What fails when one breaks?
+
+</div>
+</div>
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Agent
+
+</div>
+</div>
+<div class="callout-content">
+
+When the agent says it's done, which checks did it run? How often does a human find something the checks missed?
+
+</div>
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>&quot;Written down&quot; isn't enough. Something has to fail.</li>
+</ul>
+</aside></script></section></section><section ><section data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Consequence
+
+_What we should expect to see as we get better at this_
+
+- **Value flows faster** as span and batch grow
+- Humans spend their time on **problems and experiments**, not on reviewing output
+- **No human reads or writes code**
+</div>
+
+<aside class="notes"><ul>
+<li>These are goals and also signs that it's working</li>
+</ul>
+</aside></script></section><section data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Consequence: the tests
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Improvement
+
+</div>
+</div>
+<div class="callout-content">
+
+What did you hand over this quarter that you couldn't last quarter, and how fast did it reach production?
+
+</div>
+</div>
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Human
+
+</div>
+</div>
+<div class="callout-content">
+
+What share of last week went on problem analysis and experiment design, and what share on reading what the agent produced?
+
+</div>
+</div>
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Agent
+
+</div>
+</div>
+<div class="callout-content">
+
+When did someone last open the code? Treat each time as a bug in the machinery, and fix the cause.
+
+</div>
+</div>
+</div></script></section></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# No human reads or writes code
+
+Today it's **a direction and a test**, not a rule to obey.
+
+Every time someone has to open the code, ask what was missing from the machinery.
+
+Reading the code is still right when you're **debugging the machinery**. Then add a check so you don't need to open it again.
+</div>
+
+<aside class="notes"><ul>
+<li>This is the one that'll get the strongest reaction. Let it.</li>
+<li>It's in the Consequence row. It's what happens when the rest works.</li>
+<li>The site's first getting-started step is to aim for this, then ask what checks you'd need to be comfortable</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Isn't this just vibe coding?
+
+**No. It's the opposite.**
+
+Vibe coding leaves the agent to guess. Hyper-agentic teams write down what they care about and make it fail when it's broken.
+
+The agent keeps the code maintainable and easy to change in every change, and leaves it cleaner than it found it.
+</div>
+
+<aside class="notes"><ul>
+<li>Vibe coding is fast at first, and the codebase often becomes unworkable within weeks</li>
+<li>The machinery lets us keep that pace without the codebase decaying</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Five parts
+
+1. <span style="opacity: 0.35">Why</span>
+2. <span style="opacity: 0.35">The principles</span>
+3. <strong style="color: var(--p-accent)">The values</strong>
+4. <span style="opacity: 0.35">The practices</span>
+5. <span style="opacity: 0.35">Where we start</span>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# This before that
+
+Each value is a choice between two good things.
+
+**Make the first choice by default, and the second only on purpose.**
+
+The second is usually a habit from before agents. Each value says when it's still right.
+</div>
+
+<aside class="notes"><ul>
+<li>Like the Agile Manifesto: &quot;we value the things on the right, but the things on the left more&quot;</li>
+<li>Thirteen values in five groups. I'll show them as tables.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## What counts
+
+_Agents make code cheap. What matters is value that reaches users and keeps arriving._
+
+| This | Before that | The second is right when |
+| --- | --- | --- |
+| **Flow of value** | Coding speed | Code really is the constraint |
+| **Outcomes** | Artefacts | A property of the code predicts an outcome |
+| **Sustainable pace** | Raw speed | It's a throwaway, and you decided that up front |
+</div>
+
+<aside class="notes"><ul>
+<li>The trap is celebrating how fast agents write code while the idea waits for a decision, the change waits for review and the release waits for a window</li>
+<li>Measure the time from an idea to an outcome validated with users. Find where work waits.</li>
+<li>&quot;Quality&quot; means little until you name the qualities</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Handing agents more
+
+_The work an agent does unattended grows as we improve the machinery._
+
+| This | Before that | The second is right when |
+| --- | --- | --- |
+| **Bigger autonomous work** | Closer supervision | A new kind of change arrives and the machinery gets it wrong |
+| **Improving the machinery** | Fixing the output | You're diagnosing why the machinery went wrong |
+| **Re-assessing** | Inheriting | It's enforcement: guardrails and checks hold whatever the model |
+</div>
+
+<aside class="notes"><ul>
+<li>&quot;Act big. Bigger than you think, then bigger than that.&quot;</li>
+<li>The trap is starting small and waiting for the agent to get better. You never learn what it can do.</li>
+<li>A restriction from last month may be holding us back now. But never loosen guardrails because a model got better.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## How people steer
+
+_The limit is how much a person can understand, define and assess._
+
+| This | Before that | The second is right when |
+| --- | --- | --- |
+| **Intent** | Implementation | You're debugging the machinery |
+| **Constraints** | Instructions | Agents know little about the area, like in-house infrastructure |
+| **Experiments** | Master plans | Feedback is expensive and you already know the answer |
+</div>
+
+<aside class="notes"><ul>
+<li>Raise the level of abstraction so the same human intent covers more work</li>
+<li>Write each experiment as &quot;we believe X, and we'll know it's wrong if Y&quot;</li>
+<li>Kraken's own platform is the &quot;in-house infrastructure&quot; case. Take a stronger hand there.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Constraints before instructions
+
+> Assume it will do the least sensible thing the boundaries allow, and close that option off.
+
+On most technical matters the agent knows more than you. Set goals, qualities and boundaries, then let it search inside them.
+</div>
+
+<aside class="notes"><ul>
+<li>Engineers are trained to prescribe the route step by step</li>
+<li>We specify details that don't matter and miss the one that does</li>
+<li>Ask the agent for options</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## What lives in the machinery
+
+_The machinery holds what people know, and checks the work._
+
+| This | Before that | The second is right when |
+| --- | --- | --- |
+| **Explicit knowledge** | Implicit knowledge | It can only live in people. That's why people steer. |
+| **Checks** | Inspection | Something critical can't be checked yet |
+
+**If you haven't written it down, expect the agent to guess.**
+</div>
+
+<aside class="notes"><ul>
+<li>Anything you find yourself repeating to the agent belongs in the system</li>
+<li>The trap is a person reading every diff, or telling the agent to lint when a linter would do it</li>
+<li>Make checks deterministic where you can, and feed the agent CI results, logs and telemetry directly</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## How we hold ourselves to it
+
+| This | Before that | The second is right when |
+| --- | --- | --- |
+| **Proving the process** | Assuming it works | You have no baseline yet. Say it's a guess, then measure. |
+| **Collective understanding** | Individuals and their tools | Working alone is fine, but this describes a team |
+
+**Hyper-agentic engineering is something a team does together.**
+</div>
+
+<aside class="notes"><ul>
+<li>Measure a technique before and after. Keep it only if it's better.</li>
+<li>Agents make the measuring cheap enough to do</li>
+<li>If one expert keeps their own prompts, only that person can run the machinery</li>
+<li>How juniors grow into seniors is a first-order concern. Links to my last talk.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Five parts
+
+1. <span style="opacity: 0.35">Why</span>
+2. <span style="opacity: 0.35">The principles</span>
+3. <span style="opacity: 0.35">The values</span>
+4. <strong style="color: var(--p-accent)">The practices</strong>
+5. <span style="opacity: 0.35">Where we start</span>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Six practices
+
+1. Gate every merge on automated checks
+2. Scale decisions with how hard they are to reverse
+3. Executable fitness functions
+4. Tests must be able to fail
+5. Decision records that work with agents
+6. Formal models for the complex parts
+</div>
+
+<aside class="notes"><ul>
+<li>Worked examples, not the only way</li>
+<li>Ordered by how soon we could try them</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 1. Gate every merge on automated checks
+
+No change, from a person or an agent, merges until the full set of checks passes **on that exact change**.
+
+| Check | Catches | Typical time |
+| --- | --- | --- |
+| Formatting and lint | Style drift, common bugs | Seconds |
+| Unit tests | Broken behaviour | One to two minutes |
+| Security scan | Leaked secrets, known vulnerabilities | Under a minute |
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Try it
+
+</div>
+</div>
+<div class="callout-content">
+
+Run the same checks locally and in CI. Fix or remove a flaky check the same week.
+
+</div>
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>Agent fails a check, reads the output, fixes, pushes again</li>
+<li>Make them required in repo settings so nobody bypasses by accident</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 2. When coding takes minutes, decisions shouldn't take weeks
+
+| | Cheap to reverse | Hard to reverse |
+| --- | --- | --- |
+| **Examples** | A service boundary, a field name, an algorithm | A schema with user data, an API other teams use, pricing or compliance |
+| **Who decides** | The expert closest to the work. They record it and act. | The usual authority approves first |
+
+Write each decision as a claim: _"We believe X, and we'll know because Y."_
+</div>
+
+<aside class="notes"><ul>
+<li>Approval chains assumed reversal was expensive. Agents made that false for cheap-to-reverse decisions only.</li>
+<li>Migrations, other teams' lead times and contracts are still slow</li>
+<li>The agent proposes the reversal rating, a person confirms</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 3. Executable fitness functions
+
+Agents obey deterministic tests. Agents can also write intricate, novel tests.
+
+**So make every architectural rule a test that fails the build.**
+
+```python
+def test_constraint_names_only_used_by_the_evaluator():
+    for path in python_files():
+        if path.parent in ALLOWED_PACKAGES:
+            continue
+        for name in CONSTRAINT_NAMES:
+            assert name not in path.read_text(), (
+                f"{name} used in {path}. Call the evaluator instead."
+            )
+```
+</div>
+
+<aside class="notes"><ul>
+<li>On their airline project, the rescheduling rules had to live in one place, or the copies drift apart</li>
+<li>To use a constraint you name it, and the name is only legal in two packages</li>
+<li>Added before the constraints existed, so no exemptions ever. &quot;The constraint logic never leaked.&quot;</li>
+<li>My sketch, not their code (theirs was Go). We already do a version of this with import-linter.</li>
+<li>The error names the fix</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 4. Tests must be able to fail
+
+Agents often write tests that can never fail.
+
+**See the test fail before the agent writes the code.** If the behaviour is already tested, change the test first and see it fail.
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Try it
+
+</div>
+</div>
+<div class="callout-content">
+
+Back it with a guard: randomly change a test or the code and check something goes red. That's mutation testing.
+
+</div>
+</div>
+</div>
+
+<aside class="notes"><ul>
+<li>They found TDD less useful as a design aid with agents</li>
+<li>Seeing the test fail first still matters. The authors found agents follow the word &quot;non-vacuous&quot; well.</li>
+<li>Mutation testing works best on end-to-end tests and formal models</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 5. Decision records that work with agents
+
+Architecture decision records didn't scale to agent speed. They grew long, formed chains of superseded records, and their numbers collided.
+
+- **One short paragraph**, present tense: "Services run on GCP"
+- **Edit in place** when the world moves. Git holds the history.
+- **IDs that never change**, and `depends-on` links between decisions
+- A check marks every dependent **stale** when a decision changes
+</div>
+
+<aside class="notes"><ul>
+<li>No Context, Alternatives or status sections. Merging to main is acceptance.</li>
+<li>Proquint IDs are pronounceable and don't collide</li>
+<li>Only for costly-to-reverse choices: datastore, service boundary, auth model, public API</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 6. Formal models for the complex parts
+
+Formal methods never caught on because people find them hard to read and write. **Agents don't.**
+
+1. The agent writes a **TLA+ model** and proves it
+2. The model is the spec for the **implementation**
+3. The system **captures traces** of its state changes
+4. A check proves the traces **conform to the model**
+
+To change behaviour, change the model first and see the trace check fail. Then change the system.
+</div>
+
+<aside class="notes"><ul>
+<li>Good fit for state machines: payments, anything with strict ordering or invariants</li>
+<li>Property and fuzz tests from the model catch edge cases</li>
+<li>Their airline team walked the agent through one event type by hand, then told it to repeat the work for the rest. That's batch and span growing.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Five parts
+
+1. <span style="opacity: 0.35">Why</span>
+2. <span style="opacity: 0.35">The principles</span>
+3. <span style="opacity: 0.35">The values</span>
+4. <span style="opacity: 0.35">The practices</span>
+5. <strong style="color: var(--p-accent)">Where we start</strong>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Two ways in
+
+1. **Aim for "no human reads or writes code."** Ask what checks you'd need to be comfortable with that, then have agents build them.
+2. **Point an agent at [hyperagentic.org](https://hyperagentic.org).** It's written for agents too. Ask it to audit our setup against the principles.
+</div>
+
+<aside class="notes"><ul>
+<li>Works for new projects and ones already under way</li>
+<li>Option 2 takes ten minutes. We should do it this week.</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# What we try first
+
+- &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**Answer the nine tests** as a team, with evidence
+- &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**Turn one correction into a check.** Next time you fix an agent's output, change the machinery instead
+- &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**Widen the agent's span.** List what we look at and touch. Give the agent one more.
+- &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**Hand over one goal** bigger than feels comfortable
+- &shy;<!-- .element: class="fragment" data-fragment-index="5" -->**Measure before and after**, so we know what helped
+</div>
+
+<aside class="notes"><ul>
+<li>Small steps, not a big-bang change</li>
+<li>I'll book a session for the nine tests</li>
+<li>Tailor this list before presenting</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# What doesn't change
+
+People still decide **what's worth doing** and judge **whether we got it**.
+
+We're still accountable for what reaches users.
+
+**People own the intent and the judgment. Agents write the code.**
+</div>
+
+<aside class="notes"><ul>
+<li>Comes back to &quot;stay accountable&quot; from the start</li>
+<li>Ask for questions</li>
+</ul>
+</aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 720px; width: 1280px; min-height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Hyper-agentic engineering 101
+
+Paul Hallett, Lead Software Engineer
+
+[hyperagentic.org](https://hyperagentic.org) · [paulwrites.software](https://paulwrites.software)
+</div>
+
+<aside class="notes"><ul>
+<li>Read the site. It's short.</li>
+<li>Questions</li>
+</ul>
+</aside></script></section></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js" integrity="sha384-luD+whv1jI/24ssgrd895PNlDCDdHAs/+LgxvV3PRsv5WHXagPEXwyoQl9PW6+cE" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js" integrity="sha384-3jCJAHxvHkuDLLXVyAlBmWLk9uFOCQThqCI77I6Bfc1UW1MIzpR8gCkVqqgpRXtZ" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/highlight.js" integrity="sha384-AwxnBhLf3YFVM+ub8qUbNxy9nOgbQIm2+ZKfpcyZYgiv20YdB7d0dXaJ4R2kZ8+m" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom/zoom.js" integrity="sha384-dNK6r+Pw2VqRj89FBbw8RWb9njeCCF2xbWDBQfut4r1fDpVMy8qmu3OWVvads+Vd" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js" integrity="sha384-spW0Hq0iG2d6egl6SJqhiA9SUlXdRTvZo3fQe36GWnw4w1c+Xz5IXjyXpFd1IfVI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/math/math.js" integrity="sha384-ti1anDVQBFpzxuyrLCUHbO929g/q/AzlUfE/n+fwLn39aZCfcVFOCnjZ3seFTGJs" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js" integrity="sha384-7NrRHqlWUj2hJl3a/dZj/a1GxuQc56mJ3aYsEnydBYrY1jR+RSt6SBvK3sHfj+mJ" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4.1.5/chart/plugin.js" integrity="sha384-uPShWZL/xzPg2ZT4kaLmA2xl8aUqq278hUk5BtBMGbfy4e8gx+8dub03NL/t53Om" crossorigin="anonymous"></script>
+    <script>
+      // Advanced Slides hard-codes series fills and never sets a border, so line charts fall back to
+      // Chart.js's near-transparent border. A theme can override fills with --chart-color-N.
+      Chart.register({
+        id: "pbSeriesColours",
+        beforeInit(chart) {
+          const style = getComputedStyle(document.documentElement);
+          for (const [i, dataset] of chart.data.datasets.entries()) {
+            const themed = style.getPropertyValue(`--chart-color-${i + 1}`).trim();
+            if (themed) {
+              dataset.backgroundColor = themed;
+            }
+            if (dataset.borderColor === undefined && dataset.backgroundColor !== undefined) {
+              dataset.borderColor = dataset.backgroundColor;
+            }
+          }
+        },
+      });
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@4.1.5/customcontrols/plugin.js" integrity="sha384-/BHXMNEnWcV6WbnkM+1vJwk6P95Qpm6NmzSbHW9uOB1LjA7nlFZ8KqWq4N8d8VH+" crossorigin="anonymous"></script>
+    
+
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+      function isLight(color) {
+        let hex = color.replace('#', '');
+
+        // convert #fff => #ffffff
+        if (hex.length == 3) {
+          hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+        }
+
+        const c_r = parseInt(hex.substr(0, 2), 16);
+        const c_g = parseInt(hex.substr(2, 2), 16);
+        const c_b = parseInt(hex.substr(4, 2), 16);
+        const brightness = (c_r * 299 + c_g * 587 + c_b * 114) / 1000;
+        return brightness > 155;
+      }
+
+      var bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+      var isLight = isLight(bgColor);
+
+      if (isLight) {
+        document.body.classList.add('has-light-background');
+      } else {
+        document.body.classList.add('has-dark-background');
+      }
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath.MathJax3,
+          RevealChart,
+          RevealCustomControls,
+        ],
+
+        mathjax3: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js',
+        },
+        markdown: {
+          gfm: true,
+          mangle: true,
+          pedantic: false,
+          smartLists: false,
+          smartypants: false,
+        },
+
+        
+        customcontrols: {
+          controls: [
+            
+            { id: 'toggle-overview', title: 'Toggle overview (O)', icon: '<i class="fa fa-th"></i>', action: 'Reveal.toggleOverview();' },
+            
+          ]
+        },
+        
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {"width": 1280, "height": 720, "margin": 0.04, "controls": true, "progress": true, "slideNumber": true, "transition": "slide", "transitionSpeed": "default"}, queryOptions);
+    </script>
+
+    <script>
+      Reveal.initialize(options);
+
+      // reveal.js 4 ignores vertical swipes when there is no vertical slide to go to, so on a phone
+      // swiping up on a horizontal-only deck does nothing. Treat those swipes as next/previous.
+      (function () {
+        var start = null;
+        var el = document.querySelector('.reveal');
+        el.addEventListener('touchstart', function (event) {
+          var touch = event.touches[0];
+          start = event.touches.length === 1 && !event.target.closest('[data-prevent-swipe]')
+            ? { x: touch.clientX, y: touch.clientY, routes: Reveal.availableRoutes({ includeFragments: true }) }
+            : null;
+        }, { passive: true });
+        el.addEventListener('touchend', function (event) {
+          if (!start || Reveal.isOverview()) return;
+          var touch = event.changedTouches[0];
+          var dx = touch.clientX - start.x;
+          var dy = touch.clientY - start.y;
+          if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) {
+            if (dy < 0 && !start.routes.down) Reveal.next();
+            else if (dy > 0 && !start.routes.up) Reveal.prev();
+          }
+          start = null;
+        });
+      })();
+    </script>
+    
+  </body>
+
+  <!-- created with Advanced Slides, published with Paulblish -->
+</html>
