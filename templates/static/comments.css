@@ -44,6 +44,62 @@ main:has(> .comments) {
     overflow-wrap: anywhere;
 }
 
+/* === Hints === */
+.comments-hint {
+    color: var(--text-bright);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+}
+
+.comments-hint::before {
+    content: "·";
+    margin: 0 0.5rem;
+    color: var(--text);
+}
+
+@media (max-width: 640px) {
+    .comments-hint:not([hidden]) {
+        display: block;
+    }
+
+    .comments-hint::before {
+        content: none;
+    }
+}
+
+.comments-hint button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent-teal);
+    font: inherit;
+    cursor: pointer;
+}
+
+.comments-hint button:hover {
+    text-decoration: underline;
+}
+
+/* In the padding between the text and the margin */
+.comments .comment-add {
+    display: none;
+    position: absolute;
+    right: 0;
+    padding: 0.25rem 0.2rem;
+    line-height: 0;
+    opacity: 0.7;
+}
+
+.comments .comment-add:hover {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .comments .comment-add:not([hidden]) {
+        display: block;
+    }
+}
+
 /* === Threads === */
 .comment-thread {
     font-size: 0.8rem;
