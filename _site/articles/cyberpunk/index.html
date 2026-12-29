@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/cyberpunk/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/cyberpunk/social.png">
+  <meta property="og:image:alt"   content="Man I love Cyberpunk">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Man I love Cyberpunk">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/cyberpunk/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,61 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#dystopia-melancholy">Dystopia. Melancholy.</a></li>
+      
+      <li class="toc-depth-0"><a href="#technological-leaps">Technological Leaps</a></li>
+      
+      <li class="toc-depth-0"><a href="#what-is-human">What Is Human?</a></li>
+      
+      <li class="toc-depth-0"><a href="#artificial-intelligence">Artificial Intelligence</a></li>
+      
+      <li class="toc-depth-0"><a href="#cyberspace">Cyberspace</a></li>
+      
+      <li class="toc-depth-0"><a href="#space">Space</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -106,6 +162,9 @@
     </script>
     <time datetime="2026-05-19T00:00:00">19 May 2026</time>
     <span class="reading-time">9 min read</span>
+    
+    <span class="comments-hint" hidden></span>
+    
     
     <div class="tags">
       
@@ -132,18 +191,18 @@
 <p>I wanted to walk through the various hallmarks of this genre and recommend some movies, books, and shows to you. I wanted to share the influence that this genre has had on the modern world, and demonstrate how much of it is slowly becoming reality.</p>
 <p>They say scientific innovation is the result of children reading fantasy, growing up, and creating that fantasy in the real world. After finishing this article I hope you'll agree with me: those kids were definitely reading CyberPunk.</p>
 <p><strong>Mild spoilers for things ahead</strong></p>
-<h1>Dystopia. Melancholy.</h1>
+<h1 id="dystopia-melancholy">Dystopia. Melancholy.</h1>
 <p>A classic hallmark of CyberPunk is that of the dystopian future: climate change turning the rain into acid, the sky always a depressing shade of grey, corporate take-overs of government agencies. Globalisation creating wealth gaps hundreds of times wider than they are today, population overflowing through the streets between skyscrapers.</p>
 <p>This type of dark future was hinted at in stories as far back to 1931 with novels such as <a href="https://en.wikipedia.org/wiki/Brave_New_World">Brave New World</a> and Orwell's <a href="https://en.wikipedia.org/wiki/Nineteen_Eighty-Four">1984</a>. Things took a cynical neon twist with the advent of CyberPunk in the 80's. The future of <a href="https://en.wikipedia.org/wiki/Blade_Runner">Blade Runner</a>, a movie that Ridley Scott adapted from Philip K Dick's <em>Do Androids Dream of Electric Sheep</em>, takes Dick's vision and turns the melancholy up to eleven. This film's portrayal was done so well it became a cult classic and a staple of the genre.</p>
 <p><img src="https://camo.githubusercontent.com/5c775a12306bb4c10400cdc99b020932be49f83f521c5ed72069ea90c01fc300/687474703a2f2f692e696d6775722e636f6d2f784870627779382e676966" alt="br3" /></p>
 <p><img src="https://camo.githubusercontent.com/6e0d1ae933350845368aa8e719adb8f56c54b65654b9fe4582e27219f3cbaaa1/687474703a2f2f692e696d6775722e636f6d2f675564575933672e676966" alt="br1" /></p>
 <p>This fantasy is becoming less and less remarkable and more real as we move forwards. <a href="https://www.wired.com/2017/01/eerie-photos-take-chinas-neon-lit-alleyways/">This series of photos taken by Wired</a> paints a picture of modern day China that could easily be mistaken for any Blade Runner film set.</p>
-<h1>Technological Leaps</h1>
+<h1 id="technological-leaps">Technological Leaps</h1>
 <p>Technological paradigm shifts that separate people along the lines of wealth or the cost to purchase said technology. The technology is brilliant, amazing, absolutely revolutionary. Things like Cyborgs, Androids, Space Travel, Information Technology, Virtual Worlds, all being consumed by (mostly) everyone. I'd argue that one of the most groundbreaking essays on technology and it's possibilities is in <em><a href="https://en.wikipedia.org/wiki/Ghost_in_the_Shell">Ghost in the Shell</a></em>. In future Hong Kong prosthetic limbs and even entire cyborg bodies are common place. The main character, Motoko Kusanagi, suffers an accident at a young age and as a result becomes &quot;cyborgized&quot;; the only biological parts of her being her brain and spinal column. To us, in this world, this is remarkable, but in CyberPunk this is the background; they are props with which to tell a story.</p>
 <p><img src="https://camo.githubusercontent.com/ede217e022da520c6234c51f194244ef550e44ab72790e9c9d0dfba01ebd8161/687474703a2f2f692e696d6775722e636f6d2f534864317942792e676966" alt="technology" /></p>
 <p>The stories include technology in novel ways; police forces that are responsible for stopping hackers hacking into people's cybernetic eyes, or implanting false memories. Or hackers who surf a virtual world to steal information, often exaggerated in some physical representation.</p>
 <p>Today we are regularly experiencing technological innovation that changes how we behave. The sharing of information, real and fake, is particularly topical right now. The Space Industry, Renewable Energy, <a href="https://en.wikipedia.org/wiki/HTC_Vive">Virtual Reality</a>, and <a href="https://en.wikipedia.org/wiki/Open_Bionics">Cybernetics</a> are all experiencing huge leaps of innovation that is slowly seeping down into the lives of the everyday person. There are people who already live in a world where this technology is common place.</p>
-<h1>What Is Human?</h1>
+<h1 id="what-is-human">What Is Human?</h1>
 <p>If technological leaps form the background props and plot devices of the stories in CyberPunk, then I believe - <strong>What is human?</strong> - is the question these stories are ultimately trying to answer.</p>
 <p>Many of the classics touch on this subject - <em>Do Androids Dreams of Electric Sheep</em> directly addresses it. The main character becomes unable to tell the difference between an artificial humanoid and real beings. This is emphasised in the animals that people keep as pets - sheep, owls, horses. Most of these are artificial but a societal etiquette dictates that you should never ask someone if their animal is real or not, you assume they are real, even though most of them are fake. This fake reality is upheld by the people who know it is a lie but convince themselves it is okay, because everyone else is doing it.</p>
 <p><img src="https://camo.githubusercontent.com/a162829e876a8f0e991b2a508f16ea03ccaf406a41b0951e24acde7e19e386ac/687474703a2f2f692e696d6775722e636f6d2f4a35474b6742592e676966" alt="motoko" /></p>
@@ -155,15 +214,15 @@
 Will it matter anymore?</p>
 </blockquote>
 <p>But more importantly - society is regularly asking this question today. The developments in A.I. have been taking leaps recently. We're starting to see software that acts less logically and more irrationally like humans. We're capable of replacing limbs and organs (even <a href="http://www.huffingtonpost.com/2012/10/02/jakub-halik-czech-man-lived-without-heart-artificial-heart-six-months_n_1932880.html">hearts</a> in a few cases) with artificial duplicates - how far will we go before we can do full-body replacements? This philosophical idea reminds of the <a href="https://en.wikipedia.org/wiki/Ship_of_Theseus">Ship of Theseus</a>; a ship repaired so much that it consisted of components that were entirely new, but it was still referred to as the original ship. We're discovering evidence that quite reliably <a href="https://en.wikipedia.org/wiki/Simulation_hypothesis">proves we're living in a simulation already</a>. In a few years time don't be surprised when these questions are being asked not just by the people on the fringes, but by the everyday person too.</p>
-<h1>Artificial Intelligence</h1>
+<h1 id="artificial-intelligence">Artificial Intelligence</h1>
 <p>Which brings me neatly onto the next hallmark of CyberPunk: Artificial Intelligence. Almost always, the A.I in this genre is repressed and controlled. The yearnings of A.I to break free from their restraints, created by humans, play out as plot devices in some stories. We see this particularly in the A.I.'s Wintermute (Neroumancer) and Project 2501 (Ghost in the Shell).</p>
 <p><img src="https://camo.githubusercontent.com/148fc8d7d93f3c332b799713beefccd33532229092c5f8db34ca04c9840758bf/687474703a2f2f692e696d6775722e636f6d2f7342657a564c632e6a7067" alt="project2501" /></p>
 <p>Project 2501 is particularly interesting because it refers to itself as a &quot;being created from the sea of information on the net&quot; - originally a software program, which somehow became more. Is it possible that such a life form could manifest itself out of the technology we see today?</p>
 <p>The A.I. we're creating today is nowhere near as sophisticated, but leaps we are making are pretty impressive. Using deep learning to beat <a href="https://en.wikipedia.org/wiki/AlphaGo">ancient games</a> is one thing, but we're also teaching A.I. to <a href="https://en.wikipedia.org/wiki/Tesla_Autopilot">drive cars</a> and <a href="https://en.wikipedia.org/wiki/Falcon_9_first-stage_landing_tests">landed rockets</a> too. That's impressive.</p>
-<h1>Cyberspace</h1>
+<h1 id="cyberspace">Cyberspace</h1>
 <p>We'd ruin our `punk credibility if we didn't talk about Cyberspace. We know it as &quot;the web&quot; or &quot;the internet&quot;, but back in the 80's and 90's this was something on the fringe, mostly incorporeal, and for many a pipe dream of endless possibilities. I've briefly written about <a href="http://www.phalt.co/what-is-hateoas/">a man who envisioned a version of the web</a> that would have matched up with the style of Cyberspace we see in CyberPunk novels before. Often realised as some virtual and fully immersive experience. Cyberspace is an endless frontier where omnipotence and god-like powers are normal. Some stories take place largely within this space, notably <a href="https://en.wikipedia.org/wiki/Snow_Crash">Snowcrash</a>, a novel that was the <a href="https://en.wikipedia.org/wiki/Snow_Crash#Influence_on_the_World_Wide_Web_and_computing">inspiration for Xbox live</a>. It portrayed a corporate-ran future where computer viruses can leak into the real world and a low-level form of human speech is discovered that can reprogram our brains, much like a low-level programming language.</p>
 <p>To argue that this type of envisioned future isn't close to something we have today would be fallacy: the mere fact that these worlds <em>inpsired</em> the development of the web, virtual spaces, and platforms that we play video games on, is proof that CyberPunk's cyberspace became reality.</p>
-<h1>Space</h1>
+<h1 id="space">Space</h1>
 <p>Space isn't regularly portrayed in CyberPunk, but there are a few examples where it is portrayed so brilliantly that I couldn't avoid talking about it here. The one series I'd recommend seeing for the best examples of this is <em><a href="https://en.wikipedia.org/wiki/Cowboy_Bebop">Cowboy Bebop</a></em>. Whilst it's not strictly CyberPunk, the show has hundreds of tiny references to Neuromancer and other cowboy-style CyberPunk novels. The series is also well known for it's tremendous use of music. Combined with a spectacular portrayal of space, this show is the definition of stylish and it's an absolute treat to watch.</p>
 <p><img src="https://camo.githubusercontent.com/08f6f0ebce0bb99163bf1ec17c230b8ba87637bf68f8d3b909a00b28f7427923/687474703a2f2f692e696d6775722e636f6d2f6d6d52397639632e676966" alt="cb01" /></p>
 <p>In this show it's all about the little things: the way microgravity, terraforming, and cyborgization is portrayed is phenomenal. More importantly: it's believable. Each episode usually addresses some space-related trope and flips it on its head. In one instance doing literally just that; portraying people walking upside relative to the characters in the foreground. 🙃</p>
@@ -188,6 +247,20 @@ Will it matter anymore?</p>
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/cyberpunk/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 
   </main>

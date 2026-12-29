@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/software-eng-ai-age/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/software-eng-ai-age/social.png">
+  <meta property="og:image:alt"   content="Software Engineering and AI insights">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Software Engineering and AI insights">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/software-eng-ai-age/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,59 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-1"><a href="#biases">Biases</a></li>
+      
+      <li class="toc-depth-0"><a href="#things-ai-agents-are-contributing-to-software-engineering">Things AI Agents are contributing to software engineering:</a></li>
+      
+      <li class="toc-depth-0"><a href="#things-ai-agents-are-not-solving-for-software-engineering">Things AI Agents are not solving for software engineering:</a></li>
+      
+      <li class="toc-depth-0"><a href="#things-ai-is-doing">Things AI is doing</a></li>
+      
+      <li class="toc-depth-0"><a href="#things-ai-is-not-doing">Things AI is not doing</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +161,9 @@
     <time datetime="2025-12-12T00:00:00">12 December 2025</time>
     <span class="reading-time">3 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/Software/" class="tag">Software</a>
@@ -120,11 +177,11 @@
   <div class="article-body">
     <p>I am maintaining this list actively.</p>
 <p>I work day to day in software engineering where all everyone talks about is AI and it's impact.</p>
-<h3>Biases</h3>
+<h3 id="biases">Biases</h3>
 <p>I am anti-AI when it comes to creative arts, music, entertainment etc.</p>
 <p>I am generally middle of the road when it comes to AI use for productivity.</p>
 <p>I read AI research papers, test out AI tools, and experiment with coding agents at work to give myself the opportunity of a fair assessment.</p>
-<h2>Things AI Agents are contributing to software engineering:</h2>
+<h2 id="things-ai-agents-are-contributing-to-software-engineering">Things AI Agents are contributing to software engineering:</h2>
 <ul>
 <li>Generating <span class="wikilink-dead">trivial and tedious</span> code.</li>
 <li>Greatly improving <a href="https://code.visualstudio.com/docs/editing/intellisense">intellisense</a>.</li>
@@ -135,7 +192,7 @@
 <li>Saving ~30% of my time doing some refactoring.</li>
 <li>Shortcutting documentation and note taking, particularly with incidents.</li>
 </ul>
-<h2>Things AI Agents are not solving for software engineering:</h2>
+<h2 id="things-ai-agents-are-not-solving-for-software-engineering">Things AI Agents are not solving for software engineering:</h2>
 <ul>
 <li>Working well with technical people.</li>
 <li>Working well with non-technical people.</li>
@@ -153,13 +210,13 @@
 <li>The knowledge you have built about the domain you work in.</li>
 <li>Knowing the &quot;gotchas&quot; that aren't described in code, or documented, but are inherent behavioural issues that occur when a new feature is introduced or novel interactions are seen.</li>
 </ul>
-<h2>Things AI is doing</h2>
+<h2 id="things-ai-is-doing">Things AI is doing</h2>
 <ul>
 <li>Providing some productivity boosts in the programming portion of a software engineer's job.</li>
 <li>Distracting decision makers from identical value produced through cheaper, quicker, more deterministic, less carbon-intensive means.</li>
 <li>Making a lot of decision makers solution's tool first, not problem first.</li>
 </ul>
-<h2>Things AI is not doing</h2>
+<h2 id="things-ai-is-not-doing">Things AI is not doing</h2>
 <ul>
 <li>Being the best technical solution to every user problem.</li>
 <li>Replacing engineers.</li>
@@ -180,6 +237,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/software-eng-ai-age/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 
   </main>

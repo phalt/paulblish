@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/paulblish-features/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/paulblish-features/social.png">
+  <meta property="og:image:alt"   content="Markdown features supported by Paulblish">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Markdown features supported by Paulblish">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/paulblish-features/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
   <script type="module">
@@ -97,6 +98,81 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-1"><a href="#text-formatting">Text formatting</a></li>
+      
+      <li class="toc-depth-0"><a href="#heading-1">Heading 1</a></li>
+      
+      <li class="toc-depth-1"><a href="#heading-2">Heading 2</a></li>
+      
+      <li class="toc-depth-1"><a href="#heading-3">Heading 3</a></li>
+      
+      <li class="toc-depth-1"><a href="#more-complex-markdown-things">More complex markdown things</a></li>
+      
+      <li class="toc-depth-2"><a href="#code-blocks">Code blocks</a></li>
+      
+      <li class="toc-depth-2"><a href="#mermaidjs-diagrams">Mermaid.js diagrams</a></li>
+      
+      <li class="toc-depth-2"><a href="#tables">Tables</a></li>
+      
+      <li class="toc-depth-2"><a href="#callouts">Callouts</a></li>
+      
+      <li class="toc-depth-2"><a href="#images">Images</a></li>
+      
+      <li class="toc-depth-1"><a href="#configuration-properties">Configuration properties</a></li>
+      
+      <li class="toc-depth-2"><a href="#homemd">Home.md</a></li>
+      
+      <li class="toc-depth-2"><a href="#articles">Articles</a></li>
+      
+      <li class="toc-depth-1"><a href="#custom-features">Custom features</a></li>
+      
+      <li class="toc-depth-2"><a href="#embedded-html-and-javascript">Embedded HTML and JavaScript</a></li>
+      
+      <li class="toc-depth-1"><a href="#other-features">Other features</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -119,6 +195,9 @@
     <time datetime="2026-04-02T00:00:00">02 April 2026</time>
     <span class="reading-time">4 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/hyper-personal-software/" class="tag">hyper-personal-software</a>
@@ -134,10 +213,10 @@
   <div class="article-body">
     <p><a href="https://github.com/phalt/paulblish">Paulblish</a> supports a bunch of standard html page content, as well as a few extra nifty little things that sets it apart. Please remember: this is hyper-personalised software, so I have included the things <em>I want to have in a website</em>.</p>
 <p>If you want to modify or extend Paulblish then fork it and add your own, or contribute back, I would love free new features on my website so thanks!</p>
-<h2>Text formatting</h2>
-<h1>Heading 1</h1>
-<h2>Heading 2</h2>
-<h2>Heading 3</h2>
+<h2 id="text-formatting">Text formatting</h2>
+<h1 id="heading-1">Heading 1</h1>
+<h2 id="heading-2">Heading 2</h2>
+<h2 id="heading-3">Heading 3</h2>
 <h4>Heading 4</h4>
 <p>Normal text, duh</p>
 <ul>
@@ -154,19 +233,19 @@
 <hr />
 <p>Those <code>&lt;hr&gt;</code> things, see! ☝ 👇</p>
 <hr />
-<h2>More complex markdown things</h2>
-<h3>Code blocks</h3>
+<h2 id="more-complex-markdown-things">More complex markdown things</h2>
+<h3 id="code-blocks">Code blocks</h3>
 <p>With file titles and line numbers!</p>
 <div class="code-block" data-lang="python"><div class="code-header"><span class="code-lang">file.py</span><button class="code-copy-btn" aria-label="Copy code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;python code blocks&quot;</span><span class="p">)</span>
 </pre></div></td></tr></table></div>
 </div>
-<h3>Mermaid.js diagrams</h3>
+<h3 id="mermaidjs-diagrams">Mermaid.js diagrams</h3>
 <p>When these are present then Paulblish will import the specific JS script to render it.</p>
 <pre class="mermaid">flowchart TD
     Start(Use hyper-personal software) --&gt; Stop(Enjoy writing software again!)
 
 </pre>
-<h3>Tables</h3>
+<h3 id="tables">Tables</h3>
 <table>
 <thead>
 <tr>
@@ -185,7 +264,7 @@
 </tr>
 </tbody>
 </table>
-<h3>Callouts</h3>
+<h3 id="callouts">Callouts</h3>
 <div class="callout callout-tip" data-callout="tip">
 <div class="callout-title">Call-outs!</div>
 <div class="callout-body">
@@ -200,12 +279,12 @@
 </div>
 </details>
 </div>
-<h3>Images</h3>
+<h3 id="images">Images</h3>
 <p><img src="https://paulwrites.software/assets/site-logo.jpeg" alt="Image, duh" /></p>
 <p>(check the alt text to see it works too)</p>
-<h2>Configuration properties</h2>
+<h2 id="configuration-properties">Configuration properties</h2>
 <p>Everything is controlled by Markdown files and the properties below are in <a href="https://www.markdownlang.com/advanced/frontmatter.html">frontmatter</a> format at the top of each file.</p>
-<h3>Home.md</h3>
+<h3 id="homemd">Home.md</h3>
 <p>Most of the site config is controlled by this file. The content renders as your home page.</p>
 <ul>
 <li><code>cname</code>: creates a CNAME file with this content, for github pages support</li>
@@ -217,7 +296,7 @@
 <li><code>email</code>: link to an email will create a mailto: link</li>
 <li><code>emoji_favicon</code>: An emoji that will be used as the favicon for your site.</li>
 </ul>
-<h3>Articles</h3>
+<h3 id="articles">Articles</h3>
 <p>Individual articles and tools or (any page for that matter) require these properties to be rendered as pages on your site:</p>
 <ul>
 <li><code>author</code>: Your name</li>
@@ -226,8 +305,8 @@
 <li><code>tags</code>: builds static tag pages grouping related articles</li>
 <li><code>publish</code>: bool, determines if the article is generated or not</li>
 </ul>
-<h2>Custom features</h2>
-<h3>Embedded HTML and JavaScript</h3>
+<h2 id="custom-features">Custom features</h2>
+<h3 id="embedded-html-and-javascript">Embedded HTML and JavaScript</h3>
 <p>Paulblish allows you to build simple web tools by writing html and js directly into a markdown file.
 Just make a code block start with <code>html embedded</code> and it'll render in the browser, see this example below:</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Tool</span></div><div class="html-embed-body"><button onclick="helloWorld()">Click me!</button>
@@ -246,7 +325,7 @@ Just make a code block start with <code>html embedded</code> and it'll render in
 <span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Other features</h2>
+<h2 id="other-features">Other features</h2>
 <ul>
 <li>An <a href="https://paulwrites.software/feed.xml">RSS feed</a> is automatically generated for you.
 <ul>
@@ -282,6 +361,20 @@ Just make a code block start with <code>html embedded</code> and it'll render in
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/paulblish-features/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 <script>
   document.addEventListener('click', function(e) {

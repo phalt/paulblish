@@ -14,19 +14,20 @@
   <meta property="og:description" content="Every form control and widget the tools CSS supports, with the HTML to write for each.">
   <meta property="og:url"         content="https://paulwrites.software/tools/examples/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/tools/examples/social.png">
+  <meta property="og:image:alt"   content="Tool widgets">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Tool widgets">
   <meta name="twitter:description" content="Every form control and widget the tools CSS supports, with the HTML to write for each.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/tools/examples/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -87,6 +88,77 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#plain-inputs">Plain inputs</a></li>
+      
+      <li class="toc-depth-0"><a href="#rows">Rows</a></li>
+      
+      <li class="toc-depth-0"><a href="#field-grid">Field grid</a></li>
+      
+      <li class="toc-depth-0"><a href="#sliders">Sliders</a></li>
+      
+      <li class="toc-depth-0"><a href="#toggles-checkboxes-and-radios">Toggles, checkboxes and radios</a></li>
+      
+      <li class="toc-depth-0"><a href="#segmented-control">Segmented control</a></li>
+      
+      <li class="toc-depth-0"><a href="#knob">Knob</a></li>
+      
+      <li class="toc-depth-0"><a href="#meters-and-progress-bars">Meters and progress bars</a></li>
+      
+      <li class="toc-depth-0"><a href="#gauge">Gauge</a></li>
+      
+      <li class="toc-depth-0"><a href="#bar-chart">Bar chart</a></li>
+      
+      <li class="toc-depth-0"><a href="#stats">Stats</a></li>
+      
+      <li class="toc-depth-0"><a href="#panel">Panel</a></li>
+      
+      <li class="toc-depth-0"><a href="#errors-and-disabled-controls">Errors and disabled controls</a></li>
+      
+      <li class="toc-depth-0"><a href="#all-together">All together</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -109,6 +181,9 @@
     <time datetime="2026-10-26T00:00:00">26 October 2026</time>
     <span class="reading-time">6 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/paulblish/" class="tag">paulblish</a>
@@ -124,7 +199,7 @@
   <div class="article-body">
     <p>Everything below lives inside a <code>```html embed</code> block. Plain form elements need no classes at all. Each widget needs one class at most. Pages with an embed also get a small helper script that keeps sliders, dials and live readouts in sync, so you don't have to.</p>
 <p>All of these styles are zero-specificity, so any class or id in a tool's own <code>&lt;style&gt;</code> wins.</p>
-<h2>Plain inputs</h2>
+<h2 id="plain-inputs">Plain inputs</h2>
 <p>No classes: <code>label</code>, <code>input</code>, <code>select</code>, <code>textarea</code>, <code>button</code> and <code>output</code>. A <code>&lt;small&gt;</code> after an input is a hint.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Plain inputs</span></div><div class="html-embed-body"><form id="w-plain" onsubmit="event.preventDefault()">
   <label for="w-name">Name</label>
@@ -161,7 +236,7 @@
 <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Result: <span class="p">&lt;</span><span class="nt">output</span><span class="p">&gt;</span>42<span class="p">&lt;/</span><span class="nt">output</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Rows</h2>
+<h2 id="rows">Rows</h2>
 <p><code>.row</code> puts its children side by side, e.g. a number with its unit.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Rows</span></div><div class="html-embed-body"><label for="w-temp">Temperature</label>
 <div class="row">
@@ -188,7 +263,7 @@
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Field grid</h2>
+<h2 id="field-grid">Field grid</h2>
 <p><code>.fields</code> lines labels and controls up in two columns. On a phone it becomes one column.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Field grid</span></div><div class="html-embed-body"><div class="fields">
   <label for="w-w">Width (mm)</label>
@@ -207,7 +282,7 @@
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Sliders</h2>
+<h2 id="sliders">Sliders</h2>
 <p>A bare range input. The helper fills the track up to the thumb. An <code>&lt;output class=&quot;live&quot; for=&quot;...&quot;&gt;</code> shows the value as you drag.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Slider</span></div><div class="html-embed-body"><label for="w-servings">Servings</label>
 <input id="w-servings" type="range" min="1" max="12" value="4">
@@ -218,7 +293,7 @@
 <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">output</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;live&quot;</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;w-servings&quot;</span><span class="p">&gt;</span>4<span class="p">&lt;/</span><span class="nt">output</span><span class="p">&gt;</span> servings<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Toggles, checkboxes and radios</h2>
+<h2 id="toggles-checkboxes-and-radios">Toggles, checkboxes and radios</h2>
 <p>Put the input inside its label to get a single clickable row. <code>class=&quot;switch&quot;</code> draws a checkbox as a toggle.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Toggles</span></div><div class="html-embed-body"><label><input type="checkbox" class="switch" checked> Night mode</label>
 <label><input type="checkbox"> Remember me</label>
@@ -230,7 +305,7 @@
 <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;radio&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;w-size&quot;</span> <span class="na">checked</span><span class="p">&gt;</span> Small<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Segmented control</h2>
+<h2 id="segmented-control">Segmented control</h2>
 <p><code>class=&quot;segmented&quot;</code> on a fieldset of radio labels draws a button bar. Read the value like any radio group.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Segmented control</span></div><div class="html-embed-body"><fieldset class="segmented">
   <legend>Roast</legend>
@@ -247,7 +322,7 @@
 <span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Knob</h2>
+<h2 id="knob">Knob</h2>
 <p><code>class=&quot;knob&quot;</code> on a range input draws a dial. Drag it round, or focus it and use the arrow keys. It's still a range input, so read <code>.value</code> and listen for <code>input</code> as usual.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Knob</span></div><div class="html-embed-body"><label for="w-volume">Volume</label>
 <input id="w-volume" type="range" class="knob" min="0" max="11" value="7">
@@ -258,7 +333,7 @@
 <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Turned up to <span class="p">&lt;</span><span class="nt">output</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;live&quot;</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;w-volume&quot;</span><span class="p">&gt;</span>7<span class="p">&lt;/</span><span class="nt">output</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Meters and progress bars</h2>
+<h2 id="meters-and-progress-bars">Meters and progress bars</h2>
 <p>No classes. On a <code>&lt;meter&gt;</code>, <code>low</code>, <code>high</code> and <code>optimum</code> pick the colour: teal for good, amber for borderline, red for bad. Always write the number next to it as well.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Meters</span></div><div class="html-embed-body"><label for="w-good">Battery: 85%</label>
 <meter id="w-good" min="0" max="100" low="20" high="50" optimum="100" value="85">85%</meter>
@@ -276,7 +351,7 @@
 <span class="p">&lt;</span><span class="nt">progress</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;w-progress&quot;</span> <span class="na">max</span><span class="o">=</span><span class="s">&quot;100&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;60&quot;</span><span class="p">&gt;</span>60%<span class="p">&lt;/</span><span class="nt">progress</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Gauge</h2>
+<h2 id="gauge">Gauge</h2>
 <p><code>class=&quot;gauge&quot;</code> draws a read-only dial. <code>--value</code> (0 to 100) sets how full it is, and the text inside is what gets printed. Your script sets both. Here a slider drives it:</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Gauge</span></div><div class="html-embed-body"><label for="w-gauge-in">Signal</label>
 <input id="w-gauge-in" type="range" min="0" max="100" value="72">
@@ -299,7 +374,7 @@ document.getElementById("w-gauge-in").addEventListener("input", (event) => {
 <span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Bar chart</h2>
+<h2 id="bar-chart">Bar chart</h2>
 <p><code>class=&quot;bars&quot;</code> on a <code>&lt;dl&gt;</code>. Each <code>&lt;dt&gt;</code> is a label. Each <code>&lt;dd&gt;</code> gets <code>--value</code> (0 to 100) for the bar length, and its text is printed at the end of the bar.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Bar chart</span></div><div class="html-embed-body"><dl class="bars">
   <dt>Mon</dt><dd style="--value: 40">4 km</dd>
@@ -314,7 +389,7 @@ document.getElementById("w-gauge-in").addEventListener("input", (event) => {
 <span class="p">&lt;/</span><span class="nt">dl</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Stats</h2>
+<h2 id="stats">Stats</h2>
 <p><code>class=&quot;stats&quot;</code> lays out a row of figures. Each child holds a <code>&lt;strong&gt;</code> (or <code>&lt;output&gt;</code>) value and a caption.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Stats</span></div><div class="html-embed-body"><div class="stats">
   <div><strong>1,284</strong> words</div>
@@ -328,7 +403,7 @@ document.getElementById("w-gauge-in").addEventListener("input", (event) => {
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Panel</h2>
+<h2 id="panel">Panel</h2>
 <p><code>class=&quot;panel&quot;</code> boxes a result off from the inputs.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Panel</span></div><div class="html-embed-body"><div class="panel">
   <p>Cook at <output>175 °C</output> for <output>24 min</output>.</p>
@@ -341,7 +416,7 @@ document.getElementById("w-gauge-in").addEventListener("input", (event) => {
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>Errors and disabled controls</h2>
+<h2 id="errors-and-disabled-controls">Errors and disabled controls</h2>
 <p>Inputs go red once someone types an invalid value (<code>required</code>, <code>min</code>, <code>max</code>, <code>pattern</code>), and so does a <code>&lt;small&gt;</code> hint straight after them. Use <code>class=&quot;error&quot;</code> for messages your script writes. Disabled controls fade out.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Errors</span></div><div class="html-embed-body"><label for="w-age">Age</label>
 <input id="w-age" type="number" min="0" max="120" value="150" required>
@@ -358,7 +433,7 @@ document.getElementById("w-gauge-in").addEventListener("input", (event) => {
 <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">disabled</span><span class="p">&gt;</span>Disabled<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 </pre></div>
 </div>
-<h2>All together</h2>
+<h2 id="all-together">All together</h2>
 <p>A coffee brew ratio tool that uses a slider, a segmented control, stats and a gauge.</p>
 <div class="html-embed"><div class="html-embed-bar"><span class="html-embed-label">Brew ratio</span></div><div class="html-embed-body"><form id="w-brew">
   <label for="w-beans">Coffee (g)</label>
@@ -414,6 +489,20 @@ document.getElementById("w-gauge-in").addEventListener("input", (event) => {
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/tools/examples/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 <script>
   document.addEventListener('click', function(e) {

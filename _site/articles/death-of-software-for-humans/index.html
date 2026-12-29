@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/death-of-software-for-humans/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/death-of-software-for-humans/social.png">
+  <meta property="og:image:alt"   content="Clientele and the death of software for humans">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Clientele and the death of software for humans">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/death-of-software-for-humans/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,65 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#i-built-clientele-for-people">I built Clientele for people</a></li>
+      
+      <li class="toc-depth-0"><a href="#nobody-reads-the-code-now">Nobody reads the code now</a></li>
+      
+      <li class="toc-depth-0"><a href="#what-is-lost">What is lost</a></li>
+      
+      <li class="toc-depth-0"><a href="#whats-left-is-still-positive">What&#39;s left is still positive</a></li>
+      
+      <li class="toc-depth-0"><a href="#whats-in-40">What&#39;s in 4.0</a></li>
+      
+      <li class="toc-depth-0"><a href="#an-api-to-test-against">An API to test against</a></li>
+      
+      <li class="toc-depth-0"><a href="#new-docs-written-for-humans">New docs, written for humans</a></li>
+      
+      <li class="toc-depth-0"><a href="#agents-found-the-security-holes-i-missed">Agents found the security holes I missed</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -105,7 +165,10 @@
       });
     </script>
     <time datetime="2026-12-29T00:00:00">29 December 2026</time>
-    <span class="reading-time">7 min read</span>
+    <span class="reading-time">9 min read</span>
+    
+    <span class="comments-hint" hidden></span>
+    
     
     <div class="tags">
       
@@ -119,28 +182,28 @@
   
   <div class="article-body">
     <p>I released Clientele 4.0 this week. It's the biggest release I've ever done and I'm proud of it. But whilst I was writing the release notes I kept getting stuck on one question: who am I writing this for now?</p>
-<h2>I built Clientele for people</h2>
+<h2 id="i-built-clientele-for-people">I built Clientele for people</h2>
 <p>When I <a href="https://paulwrites.software/articles/python-api-clients/">first wrote about Clientele</a>, the whole pitch was developer experience. You write a function, stick a decorator on it, annotate the response type, and you've got an API integration. No fussing with HTTP code or writing serialisation by hand.</p>
 <p>The bit I enjoyed most was making it nice to use. I spent weeks on how the decorator reads and what your editor suggests when you type <code>get_user(</code>.</p>
 <p>I <em>crafted</em> the software.</p>
 <p>When a library feels good to use, it tells you someone has thought hard about it.</p>
-<h2>Nobody reads the code now</h2>
+<h2 id="nobody-reads-the-code-now">Nobody reads the code now</h2>
 <p>A couple of days ago Armin Ronacher wrote <a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">Endings and Beginnings</a>, and it says a lot of what I'd been thinking. His argument is that people don't write or review most code any more. Agents do, and we're no longer the thing slowing projects down. At one point he just asks, &quot;Why are we still looking at code?&quot; He also says tools and docs are being rebuilt for agents, to the point where the docs become &quot;terse and unreadable&quot; to a person.</p>
 <p>I read that the day after I finished rewriting all of Clientele's docs. For humans.</p>
 <p>And I agree with him. Coding agents write most of the code that calls APIs now. They wrote most of Clientele 4.0 too. I directed the work and reviewed it, but I didn't type it. So if nobody types <code>get_user(</code> any more, all the care I put into that moment is for a reader who isn't there.</p>
-<h2>What is lost</h2>
+<h2 id="what-is-lost">What is lost</h2>
 <p>Well crafted software had a flow; it felt like poetry to read and to write.</p>
 <p>Developer experience was a way of being kind to the next developer. A good error message or a clear name saved them time, and a small abstraction meant they could fit the whole thing in their head. An agent doesn't need any of that kindness. It needs less ambiguity and a quick way to check its work.</p>
 <p>Taste used to count for something too. Anyone could make an HTTP client, but making one that felt good took time and judgement, and people noticed. Armin makes the point that when anyone can build impressive software in a weekend, &quot;it hardly impresses.&quot; I think polish goes the same way. If an agent can knock out a pleasant API in an afternoon, a pleasant API doesn't say much about the person who made it any more.</p>
 <p>Open source loses something as well. People used to learn by reading each other's projects. Clientele's library code went from 5,576 lines in 2.0 to 10,662 in 4.0, and agents wrote most of the new half. I honestly doubt a newcomer is going to read through that to learn anything.</p>
-<h2>What's left is still positive</h2>
+<h2 id="whats-left-is-still-positive">What's left is still positive</h2>
 <p>Armin also says that checking the work is now the slow part. Agents write code faster than anyone can verify it, so the tools that matter are the ones that catch mistakes early. Strong types and clear contracts do exactly that.</p>
 <p>And that's what Clientele has been doing all along; so I still think there is a reason for me to keep working on it.</p>
 <p>An API integration has a lot of fiddly details: URLs, headers, auth, retries, pagination, parsing and errors. An agent can get all of them right, but it'll write them a little differently every time, and you (or an agent) has to review every one of those differences. Clientele boils all of that down to a function signature. The decorator has the path, the annotation has the response type, and a pydantic model has the contract with the API. Your type checker catches a wrong call before it runs, and pydantic catches a wrong response when it comes back.</p>
 <p>So I think small libraries with good abstractions over complicated things actually get <em>more</em> useful when agents write the code, because the abstraction is small enough to verify. Sure, an agent could write a bespoke client for every API you use. But then you, or another agent, have to check every single one of them.</p>
 <p>The same goes for agents calling APIs themselves. A typed Clientele function with a docstring is already a tool definition. The agent calls <code>search_books(q=&quot;Dune&quot;)</code> and gets a validated model back, rather than a blob of JSON it has to make sense of.</p>
 <p>So Clientele can shift its audience from the developer to the developer's agent, and most of what I built still applies. I just have to accept that the parts I enjoyed most, the parts that were for people, matter less now.</p>
-<h2>What's in 4.0</h2>
+<h2 id="whats-in-40">What's in 4.0</h2>
 <p>Enough of my thoughts, let's actually talk about what shipped in 4.0, and how Clientele + Pydantic AI is now the perfect combination for building tool integrations in Python!</p>
 <p>The <a href="https://github.com/phalt/clientele/blob/main/CHANGELOG.md#400">changelog</a> has every change, but here are the big ones:</p>
 <ul>
@@ -174,16 +237,28 @@
 </span></pre></div>
 </div>
 <p>Pydantic AI builds the tool from the function's name, docstring and <code>q: str</code>. It never sees <code>result</code>, because Clientele takes it out of the signature.</p>
-<h2>An API to test against</h2>
+<h2 id="an-api-to-test-against">An API to test against</h2>
 <p>I've also shipped <a href="https://api.clientele.dev">api.clientele.dev</a>, a little bookshop of classic science fiction. It supports everything Clientele does: REST with <code>GET</code>, <code>POST</code>, <code>PUT</code> and <code>DELETE</code>, streams, server-sent events, WebSockets, GraphQL and an MCP endpoint.</p>
 <p>It doesn't store anything. A write returns what a real API would, and the next read has no idea it happened. Every stream and WebSocket ends on its own, and the server sends CORS headers so it works from a browser too. Anyone can point Clientele at it and get real responses back without signing up for anything.</p>
 <p>Honestly, I built it for agents as much as for people. An agent writing a Clientele integration can test it against a real server, with real streams and real errors, instead of writing its own mock. Every pull request to Clientele runs the docs examples against it as well, so the docs stay correct.</p>
 <p><img src="https://paulwrites.software/assets/clientele-example-api-docs.png" alt="clientele-example-api-docs.png"></p>
-<h2>New docs, written for humans</h2>
+<h2 id="new-docs-written-for-humans">New docs, written for humans</h2>
 <p>I've rewritten all the docs at <a href="https://docs.clientele.dev">docs.clientele.dev</a>. They match the design of <a href="https://clientele.dev">clientele.dev</a> now, and most of the examples have a Run button that calls the example API.</p>
 <p><img src="https://paulwrites.software/assets/clientele-docs-home.png" alt="clientele-docs-home.png"></p>
 <p><img src="https://paulwrites.software/assets/clientele-docs-run.png" alt="clientele-docs-run.png"></p>
 <p>I know an agent is going to read these docs more often than a person will. I wrote them for people anyway. There's also a new guide to <a href="https://docs.clientele.dev/api-llm-tools/">using Clientele functions as LLM tools</a>, and I suspect that's the page agents will read the most.</p>
+<h2 id="agents-found-the-security-holes-i-missed">Agents found the security holes I missed</h2>
+<p>I want to finish on the part of 4.0 that's made me most optimistic.</p>
+<p>Before releasing 4.0 I sent agents through the whole of Clientele looking for security holes: the generator, the runtime, every HTTP backend and the cache. Then I had them fix what they found. The Security section of the 4.0 changelog has nine entries, and some of them were bad:</p>
+<ul>
+<li>An OpenAPI document could put Python code into a generated client, and that code ran when you imported it. That one had been possible since version 0.2.0.</li>
+<li>A client kept the cookies from a response and sent them with later requests, so one user's session could end up on another user's request.</li>
+<li><code>@cache.memoize</code> could give one user's response to another user, or to a client for a different API.</li>
+<li>A path parameter of <code>..</code> turned <code>DELETE /users/{id}/keys</code> into <code>DELETE /keys</code>.</li>
+<li>The <code>niquests</code> and <code>aiohttp</code> backends ignored a CA bundle path in <code>verify</code>. In those two and the <code>requests</code> backend, an empty <code>VERIFY=</code> environment variable turned off certificate checks.</li>
+</ul>
+<p>I wrote or reviewed almost all of that code myself, and I never spotted any of them. A proper security audit used to be something only well-funded projects could afford. Now I can send a few agents to do one.</p>
+<p>That's a big positive, and I think it gets lost in all the gloomy talk about the end of software for humans. The code I wrote by hand wasn't safer. Nobody had audited it. If agents mean every small open source library can get an audit like this, then I'm happy to give up some of the craft for it.</p>
 <p>As always, if you've got feature requests, bugs or contributions, <a href="https://github.com/phalt/clientele">check out the GitHub project</a>!</p>
 
   </div>
@@ -199,6 +274,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/death-of-software-for-humans/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 <script>
   document.addEventListener('click', function(e) {

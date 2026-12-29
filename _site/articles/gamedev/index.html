@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/gamedev/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/gamedev/social.png">
+  <meta property="og:image:alt"   content="I&#39;m making a game!">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="I'm making a game!">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/gamedev/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,65 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#game-dev-for-fun">Game dev for fun</a></li>
+      
+      <li class="toc-depth-0"><a href="#second-attempt">Second attempt…</a></li>
+      
+      <li class="toc-depth-0"><a href="#early-versions">Early versions</a></li>
+      
+      <li class="toc-depth-0"><a href="#going-3d">Going 3D</a></li>
+      
+      <li class="toc-depth-0"><a href="#battles-progression-and-quests">Battles, progression, and quests</a></li>
+      
+      <li class="toc-depth-0"><a href="#where-we-are-now">Where we are now</a></li>
+      
+      <li class="toc-depth-0"><a href="#testing-and-playing">Testing and playing</a></li>
+      
+      <li class="toc-depth-0"><a href="#give-it-a-go">Give it a go</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -106,6 +166,9 @@
     </script>
     <time datetime="2026-11-15T00:00:00">15 November 2026</time>
     <span class="reading-time">9 min read</span>
+    
+    <span class="comments-hint" hidden></span>
+    
     
     <div class="tags">
       
@@ -137,7 +200,7 @@
 <p>As I got older, I started playing games less and discussing games more.</p>
 <p>Specifically: game design and how games are made, what mechanics work and don’t work, and the difficulty of getting it right. I subscribe to <a href="https://www.gamesradar.com/uk/edge/">Edge magazine</a> and <a href="https://www.magazinesdirect.com/uk/retro-gamer-subscription/dp/fe2efd7d">Retro gamer</a>.</p>
 <p>I’m a software engineer by trade, and I love writing software applications, but I’ve never made software games before. It’s a totally different paradigm, but one that always teased me and kept me curious. And everything I read about the industry is that it is tough, way tougher than normal software jobs, so I was always put off transitioning into game dev as a career.</p>
-<h2>Game dev for fun</h2>
+<h2 id="game-dev-for-fun">Game dev for fun</h2>
 <p>Now obviously, with the advent of LLMs. I figured I could actually learn how to build game engines, express my favourite game designs and mechanics, and actually build some prototype things, much quicker than if I was just on my own with a bunch of text books, how-to guides, and stuff.</p>
 <p>So for the past month or so I've used LLMs to teach me how to make web browser game engines. Starting with simple geometric objects, game loops, etc. And then working to build reusable game components and more complex 3D models.</p>
 <div class="callout callout-tip" data-callout="tip">
@@ -151,7 +214,7 @@
 <p><img src="https://ik.imagekit.io/paulwritessoftware/screenshots/Screenshot%202026-10-27%20at%2009.22.16.png" alt="lightlag" /></p>
 <p>This game taught me a lot about game engines and web programming. But ultimately it was a bit naff, and not really the game I wanted to play.</p>
 <p>I learned very quickly that making a game fun is the hard part, not the programming!</p>
-<h2>Second attempt…</h2>
+<h2 id="second-attempt">Second attempt…</h2>
 <p>With a stronger grasp of game engines than I had before, I decided to make an ambitious leap and design my “ultimate” game.</p>
 <p>I’ve always loved the late 90’s and early 00’s era of video games. The graphics, the design, the ingenuity, the daring to try new ideas. I wanted to replicate that feeling of a small unknown world, without any hand-holding, with cute graphics, and things to explore and discover.</p>
 <p>But I also knew that if I combined a lot of modern ideas I could make the game fun in ways that didn’t exist easily back in that era. Things like sophisticated story quests, social elements, and a dark aesthetic from Dark Souls…</p>
@@ -163,37 +226,37 @@
 </div>
 </div>
 <p>Once I had my design down, I took my game engine from the previous attempt and adapted it, slowly building up model designs and core game features.</p>
-<h2>Early versions</h2>
+<h2 id="early-versions">Early versions</h2>
 <p>The first version of the game was completely stateless like Lightlag. It would take a random seed and generate a random RPG-style world with quests and 2D graphics. That was basically the same game engine that I built with Lightlag, but changing all the graphics and the colour pallet to be fantasy style with a bit of a Dark Souls aesthetic.</p>
 <p><img src="https://ik.imagekit.io/paulwritessoftware/screenshots/Screenshot%202026-11-16%20at%2008.52.37.png" alt="first_version" /></p>
 <p>I quickly found that what I really wanted to do was express some sort of multiplayer aspect, and this was really easy for me to implement because it was pretty much just WebSockets and an application server, which for me is bread and butter feature development from my day job. So that was dead easy to build.</p>
 <p><img src="https://ik.imagekit.io/paulwritessoftware/screenshots/Screenshot%202026-11-16%20at%2008.52.14.png" alt="old_login" /></p>
 <p>After they I very quickly took it from being a randomly generated world to just randomly generating things like resources that you could collect, but the maps would be static and exactly the same for everyone. To do this I introduced a new way for me to create maps as well, which basically involves me writing out string characters in Python to make a map, and then converting that at runtime into 2D tiles.</p>
 <p><img src="https://ik.imagekit.io/paulwritessoftware/screenshots/Screenshot%202026-11-02%20at%2020.46.24.png" alt="old_battle" /></p>
-<h2>Going 3D</h2>
+<h2 id="going-3d">Going 3D</h2>
 <p>And then I took the most ambitious leap I think I've ever taken with the game, which I did lean on LLMs more than I had in the past, and that was going from a 2D game to a 3D game.</p>
 <p>I figured I had all the tiles in place and various aspects of the engine. I just wanted to bring it into the 3D world, and I wanted to incorporate PlayStation 1 style graphics into it. And I also took a fidelity leap at this point as well, as I doubled the resolution of all the graphics. This was a huge leap, and it really made me feel like I was onto something that was visually exciting and nostalgic.</p>
 <p><img src="https://ik.imagekit.io/paulwritessoftware/screenshots/people-emotes-desktop-BPOm2Moh.png" alt="3d" /></p>
 <p>But effectively it was still the same tile-based engine, and it wasn't until I added height to maps that things started to drift away from that original engine.</p>
-<h2>Battles, progression, and quests</h2>
+<h2 id="battles-progression-and-quests">Battles, progression, and quests</h2>
 <p>This was the point that I decided to actually move entirely away from stateless and introduce state, purely just a database which would load stuff in memory and sync stuff, and a lot of the game engine aspects moved out of the front end into this application server as the source of truth, mostly because otherwise it's really difficult to figure out which user is the source of truth for certain calculations. This allowed me to basically build a game where you could create a world, store your character, come back later, share the link with friends, and actually start to offer a real MMO RPG style game.</p>
 <p><img src="https://ik.imagekit.io/paulwritessoftware/screenshots/battle-day-desktop-DPWqP-s7.png" alt="battles" /></p>
 <p>It meant I could do stuff like add quests and a world “tick” - which defined what point in the world story you were at, and then I could tie certain zones to those ticks so that they would only unlock after certain actions. And again, this was all stateful, and people's character progression could also be stateful. Skills could be stored, battles could be tracked.</p>
 <p>It unlocked a whole lot more for me.</p>
-<h2>Where we are now</h2>
+<h2 id="where-we-are-now">Where we are now</h2>
 <p><img src="https://minimmo.life/screenshots/marches-bridge-mended.png" alt="bridge" /></p>
 <p>Because I got more and more confident with how the core engine worked, I could spend less time focusing on building and more time creating, through the use of game design documents, new features and zones and quests that I wanted to add, knowing that I had built an engine in a way that an LLM could easily work on it.</p>
 <p>The <a href="https://minimmo.life/news/">whole new expansion</a> which I launched recently called The Marches, introduces a new big zone and a new town, as well as some stateful world progression things that I call “world works”, which are kind of like quests, but they change objects in the world.</p>
 <p><img src="https://minimmo.life/screenshots/marches-chapel.png" alt="chapel" /></p>
 <p>So you can help to rebuild a chapel. And a lot of that I was able to voice dictate and then supervise and build. And I absolutely love the creative flow that I get from this. I feel like I'm able to progress those game design ambitions I have, and really enjoy the hobby of game development and putting my ideas into practice.</p>
-<h2>Testing and playing</h2>
+<h2 id="testing-and-playing">Testing and playing</h2>
 <p>I spent most of the last weekends playing my own game and actually enjoying being able to play a game that I've always wanted to have.</p>
 <p><img src="https://ik.imagekit.io/paulwritessoftware/screenshots/Screenshot%202026-11-15%20at%2016.15.42.png" alt="now" /></p>
 <p>The screenshot above was the first moment I stopped and felt &quot;Wow, this game is actually fun, and it's something I made!&quot;. It just felt so cosy and nostalgic.</p>
 <p>I really love being able to play the game, log bugs in the game (a feature that I built into it) and then triage them with the help of an LLM and figure out what needs to be changed. Either I'll change it myself if it's an opportunity for me to learn, or I'll basically dispatch an LLM to produce a fix that would work.</p>
 <p>It's a good symbiotic creative relationship that probably a lot of people in the game dev industry will scorn me for, but I'm very new to the industry and I'm doing this for fun, and I don't intend to make money or completely overtake the industry or just let an LLM churn out slop for slop sake.</p>
 <p>I'm now able to express, participate in, and enjoy a hobby and a genre of art that I've always really appreciated.</p>
-<h2>Give it a go</h2>
+<h2 id="give-it-a-go">Give it a go</h2>
 <p>MiniMMOLife is a nostalgic RPG adventure for you and your friends. It’s the fun of old skool RuneScape, the battles of old Final Fantasy, the dark world design of Elden Ring, and it’s all in your browser and free to play.</p>
 <p><img src="https://ik.imagekit.io/paulwritessoftware/screenshots/Screenshot%202026-11-15%20at%2010.24.49.png?updatedAt=1794818996105" alt="minommo" /></p>
 <p>👉 <a href="https://minimmo.life">https://minimmo.life</a> 👈</p>
@@ -213,6 +276,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/gamedev/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 
   </main>

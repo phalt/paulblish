@@ -20,7 +20,7 @@
     "excerpt": "It's been a productive month in the Clientele project. At the time of writing we have just shipped version 1.7.0 and we're preparing the 1.8.0 release. Numbers I've merged 82 pull requests and seen\u2026"
   },
   "Articles/Clientele and the death of software for humans.md": {
-    "mtime": 1798548664.6370914,
+    "mtime": 1798549763.635577,
     "output": "articles/death-of-software-for-humans/index.html",
     "excerpt": "I released Clientele 4.0 this week. It's the biggest release I've ever done and I'm proud of it. But whilst I was writing the release notes I kept getting stuck on one question: who am I writing this\u2026"
   },
@@ -111,7 +111,7 @@
     "pdf": "cv/Paul-Hallett-CV.pdf"
   },
   "Home.md": {
-    "mtime": 1796636351.0662582,
+    "mtime": 1798550011.3078673,
     "output": "index.html",
     "excerpt": "Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much."
   },

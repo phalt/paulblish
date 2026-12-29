@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/zoetty/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/zoetty/social.png">
+  <meta property="og:image:alt"   content="My Terminal demos are real now">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="My Terminal demos are real now">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/zoetty/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,55 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#my-terminal-demos-are-real-now">My terminal demos are real now</a></li>
+      
+      <li class="toc-depth-1"><a href="#so-i-built-something-to-scratch-my-itch">So I built something to scratch my itch...</a></li>
+      
+      <li class="toc-depth-1"><a href="#small-tools-or-just-get-llms-to-do-everything">Small tools or just get LLMs to do everything?</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +157,9 @@
     <time datetime="2026-11-05T00:00:00">05 November 2026</time>
     <span class="reading-time">4 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/Software/" class="tag">Software</a>
@@ -118,12 +171,12 @@
 
   
   <div class="article-body">
-    <h1>My terminal demos are real now</h1>
+    <h1 id="my-terminal-demos-are-real-now">My terminal demos are real now</h1>
 <p>I build a lot of terminal tools.</p>
 <p>I have <a href="https://paulwrites.software/articles/paulrun/">paulrun</a> to execute my runbooks, <a href="https://github.com/phalt/clientele">clientele</a> to generate API clients, and there's a long tail of little CLI things that I have made too.</p>
 <p>When I publish them, I always find that a README full of code blocks never quite shows what using them <em>feels</em> like, and so I like to add little animations of the tool running. Because CLI output is wicked, right?</p>
 <p>The usual way to make one is a GIF, and GIFs are terrible for a few reasons: megabytes for a few seconds of text, blurry on any decent screen, and stale the moment you change how your CLI works. For example: Clientele's README had a GIF of a command that doesn't even exist any more, and I didn't realise until last week, oops!</p>
-<h2>So I built something to scratch my itch...</h2>
+<h2 id="so-i-built-something-to-scratch-my-itch">So I built something to scratch my itch...</h2>
 <p>I built <a href="https://github.com/phalt/zoetty">zoetty</a>.</p>
 <p>It generates CLI demo clips for you in either SVG or html/css format. A clip is <em>defined</em> in a toml file. It's not just a raw video.</p>
 <p>Here's a demo of zoetty CLI, recorded <em>using</em> zoetty:</p>
@@ -177,7 +230,7 @@
 <p>Then you run <code>zoetty build</code> which turns that saved output into an animated SVG, or an HTML fragment with selectable text for a docs site. The clips are only a few KB of text instead of megabytes, and zoetty itself is pure Python with two dependencies (click and rich) so no ffmpeg, no headless browser, no Node.</p>
 <p>The bit I really like is that the clip output lives in the repo, the &quot;spec&quot; toml file, the captured output, and the built clip are all just files. That means a clip can be checked to make sure it is consistent with the latest version of the CLI command.</p>
 <p>In your CLI you can run <code>zoetty check</code> which will fail the second a clip stops matching.</p>
-<h2>Small tools or just get LLMs to do everything?</h2>
+<h2 id="small-tools-or-just-get-llms-to-do-everything">Small tools or just get LLMs to do everything?</h2>
 <p>It also turns out this is a perfect tool for a coding agent: the spec is tiny, every command tells you what it did, and there's a <a href="https://phalt.github.io/zoetty/agents/">page in the docs</a> written for agents to follow, plus a prompt in the README you can paste straight into Claude Code or whatever you use. An LLM <em>could</em> do this for you itself, but this is a deterministic, tiny way to produce the same result, which can lead to you saving tokens and saving yourself from frustration.</p>
 <p>Zoetty isn't trying to be everything: if you're recording a full-screen TUI, <a href="https://github.com/charmbracelet/vhs">VHS</a> is the better tool. But if you want a few CLI commands and their real output in a README that stays up to date, this is perfect. It's on PyPI (<code>uv tool install zoetty</code>), the <a href="https://phalt.github.io/zoetty/">docs are here</a>, and the code is MIT licensed on <a href="https://github.com/phalt/zoetty">GitHub</a>, so as always, fork away ⚜️</p>
 
@@ -196,6 +249,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/zoetty/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 <script>
   document.addEventListener('click', function(e) {

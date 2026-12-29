@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/hypermedia-in-technology/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/hypermedia-in-technology/social.png">
+  <meta property="og:image:alt"   content="Hypermedia isn&#39;t just for HTML">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Hypermedia isn't just for HTML">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/hypermedia-in-technology/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,59 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#other-uses-of-hypertext-in-technology">Other uses of HyperText in technology</a></li>
+      
+      <li class="toc-depth-2"><a href="#markdown">Markdown</a></li>
+      
+      <li class="toc-depth-2"><a href="#obsidians-hypertext">Obsidian&#39;s HyperText</a></li>
+      
+      <li class="toc-depth-2"><a href="#wikis">Wiki&#39;s</a></li>
+      
+      <li class="toc-depth-1"><a href="#have-you-found-any-novel-uses-of-hypertext">Have you found any novel uses of HyperText?</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +161,9 @@
     <time datetime="2023-10-25T00:00:00">25 October 2023</time>
     <span class="reading-time">2 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/Software/" class="tag">Software</a>
@@ -122,21 +179,21 @@
 <p>HTML is actually a form of Hypermedia. It's an acronym for <em>HyperText Markup Language</em>, and the <em>text</em> part of that is a form of <em>media</em>. More concretely, the use of <code>&lt;a&gt;</code> and <code>&lt;form&gt;</code> tags in HTML documents <em>is</em> the implementation of Hypermedia.</p>
 <p>Think about it. Your web browser loads an HTML document. That document has links to other HTML documents. You can click them to load other documents, with more links. That's HyperText. That's Hypermedia.</p>
 <p>It's a cool concept, isn't it? You have all these nuggets of information linked together in a <a href="https://en.wikipedia.org/wiki/World_Wide_Web">web</a>. Maybe that concept will be popular some day.</p>
-<h1>Other uses of HyperText in technology</h1>
+<h1 id="other-uses-of-hypertext-in-technology">Other uses of HyperText in technology</h1>
 <p>Despite the concept of HyperText feeling like a core component of information technology, there aren't many implementations of it that are as ubiquitous as HTML.</p>
 <p>Let's look at some other uses of it.</p>
-<h3>Markdown</h3>
+<h3 id="markdown">Markdown</h3>
 <p>Markdown supports HyperText through this syntax:</p>
 <div class="code-block" data-lang="markdown"><div class="code-header"><span class="code-lang">markdown</span><button class="code-copy-btn" aria-label="Copy code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="highlight"><pre><span></span>[<span class="nt">Readable text</span>](<span class="na">url</span>)
 </pre></div>
 </div>
 <p>Markdown is used in a similar way as HTML: it is transpiled either <em>to</em> HTML by a processor, or an app reads Markdown and formats the screen appropriately.</p>
-<h3>Obsidian's HyperText</h3>
+<h3 id="obsidians-hypertext">Obsidian's HyperText</h3>
 <p><a href="https://obsidian.md">Obsidian</a> has a special syntax in plain text that is an implementation of HyperText.</p>
 <pre><code class="language-obsidian">[[path/to/file|Readable text]]
 </code></pre>
 <p>This looks very similar to Markdown. Obsidian uses this to link documents together to produce knowledge maps.</p>
-<h3>Wiki's</h3>
+<h3 id="wikis">Wiki's</h3>
 <p><a href="https://en.wikipedia.org/wiki/Wiki">Wikis</a>, like Wikipedia, is specifically a HyperText publication. It uses an identical syntax to Obsidan above (though it should be noted that Wikis were around before Obsidian).</p>
 <pre><code class="language-wiki">[[url/to/document|Readable text]]
 </code></pre>
@@ -144,7 +201,7 @@
 <pre><code class="language-wiki">[[Readable text]]
 </code></pre>
 <p>The omission of the explicit path means it will look for a path or file with the exact name in the root of of the server or directory.</p>
-<h2>Have you found any novel uses of HyperText?</h2>
+<h2 id="have-you-found-any-novel-uses-of-hypertext">Have you found any novel uses of HyperText?</h2>
 <p>I'd love to chat to you about it.</p>
 <p>Thanks for reading this article, if you'd like to get in touch you can reach me through:</p>
 <ul>
@@ -167,6 +224,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/hypermedia-in-technology/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 <script>
   document.addEventListener('click', function(e) {

@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/lessons-from-10-hours-of-flight-training/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/lessons-from-10-hours-of-flight-training/social.png">
+  <meta property="og:image:alt"   content="Lessons from 10 hours of flight training">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Lessons from 10 hours of flight training">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/lessons-from-10-hours-of-flight-training/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,65 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#the-phonetic-alphabet">The Phonetic alphabet</a></li>
+      
+      <li class="toc-depth-0"><a href="#clouds">Clouds</a></li>
+      
+      <li class="toc-depth-0"><a href="#dont-rush">Don&#39;t rush</a></li>
+      
+      <li class="toc-depth-0"><a href="#information-saturation">Information Saturation</a></li>
+      
+      <li class="toc-depth-0"><a href="#healthy-use-of-flight-sims">Healthy use of Flight Sims</a></li>
+      
+      <li class="toc-depth-0"><a href="#revise-often">Revise often</a></li>
+      
+      <li class="toc-depth-0"><a href="#take-photos">Take photos!</a></li>
+      
+      <li class="toc-depth-0"><a href="#the-next-35-hours">The next 35 hours</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +167,9 @@
     <time datetime="2023-10-30T00:00:00">30 October 2023</time>
     <span class="reading-time">5 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/Flying/" class="tag">Flying</a>
@@ -124,23 +187,23 @@
 <p>This isn't unusual. A lot of people looking to attain a <a href="https://www.caa.co.uk/General-aviation/Pilot-licences/Aeroplanes/Private-Pilot-Licence-for-aeroplanes/">Private pilot licence</a> end up taking a few years to do it, often starting and stopping as either time or funds gets too short.</p>
 <p>Despite the stop and start nature of my training, I feel like I've retained good skills, and I find myself jumping back into the cockpit confident and able to recall what I learned previously, even if it was one or two months prior. I know that as I get closer to completing my training, I'll need to fly more frequently and so I am aiming to go to once a week when I return to the UK.</p>
 <p>I think my ability to maintain my skills and knowledge is down to <em>how</em> I am structuring my learning. I wanted to share a few practices which have benefited me.</p>
-<h2>The Phonetic alphabet</h2>
+<h2 id="the-phonetic-alphabet">The Phonetic alphabet</h2>
 <p>You'll need to learn the <a href="https://en.wikipedia.org/wiki/International_Phonetic_Alphabet">International Phonetic Alphabet</a> in order to make radio communications. The way I learned to do this was pretty weird. My son was a terrible sleeper in his first few months of life. I'd spend hours each night soothing him to sleep. And during this time I'm recite the phonetic alphabet like this:</p>
 <p><em>&quot;A is for Alpha, B is for Bravo...&quot;</em></p>
 <p>I'd probably do this about ten to fifteen times a night. It was a great way to get it stuck in my head.</p>
 <p>This is something you can do too, and you don't even need a baby. You can practice reciting back <a href="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom">car registration plates</a> as you walk or drive past other cars. Or maybe when you give people your post code you can use the phonetics. Even your Google meet ID or Health Insurance number is an opportunity to practice it.</p>
-<h2>Clouds</h2>
+<h2 id="clouds">Clouds</h2>
 <p>You also need to memorise different types of <a href="https://www.metoffice.gov.uk/weather/learn-about/weather/types-of-weather/clouds">clouds</a>, what weather they typically accompany, and how high in the sky they are. There is a whole exam about it, so this one is important.</p>
 <p>I started memorising this by creating a note on my phone with pictures.</p>
 <p>Each day I'd look at the sky and try and guess what clouds I could see. Then I'd check my phone. It took me about a month to learn the whole set of common clouds.</p>
-<h2>Don't rush</h2>
+<h2 id="dont-rush">Don't rush</h2>
 <p>There is a temptation to rush past all the early lesson to accrue hours.</p>
 <p>Don’t do this.</p>
 <p>Enjoy those first few lessons. They will feel mundane, only learning about one simple thing a lesson, but the pacing is ideal for gaining the core skills. So relax, be comfortable with that pace. Don’t rush. Because soon it’ll be too much.</p>
-<h2>Information Saturation</h2>
+<h2 id="information-saturation">Information Saturation</h2>
 <p>Soon you’ll find lessons overload your brain and you’ll get lost. Your hands will turn to jelly and you’ll forget what to say. This is <a href="https://en.wikipedia.org/wiki/Information_overload">information saturation</a> and it happens when you learn a new complex skill.</p>
 <p>Let your flight instructor know when this happens and remember: they are there to keep you safe and teach you. They will support you, so don’t feel worried.</p>
-<h2>Healthy use of Flight Sims</h2>
+<h2 id="healthy-use-of-flight-sims">Healthy use of Flight Sims</h2>
 <p>Flight simulators <em>can</em> benefit your training. But they cannot replace it and they cannot help you maintain currency. For certain aspects they are beneficial, especially if you cannot get lessons regularly.</p>
 <p>I use <a href="https://www.flightsimulator.com/">Microsoft Flight Simulator</a> with a <a href="https://www.turtlebeach.com/pages/velocity-one-flight">yoke and throttle</a> to complement my training. Specifically, I use it for:</p>
 <ul>
@@ -156,14 +219,14 @@
 <li>The &quot;feel&quot; of the engine RPM as it changes.</li>
 </ul>
 <p>You need to learn these things to become a great pilot, especially during the more complex parts of flying, and simulators cannot replicate them.</p>
-<h2>Revise often</h2>
+<h2 id="revise-often">Revise often</h2>
 <p>At the end of each lesson I'll take my de-brief notes from my instructor and write up a summary of the lesson in a book.</p>
 <p>Before each lesson, I'll read through the notes and remind myself of the key learnings, any acronyms, or procedures.</p>
 <p>Between lessons I would try and set aside a few revision sessions with the technical manuals needed for the theoretical exams.</p>
-<h2>Take photos!</h2>
+<h2 id="take-photos">Take photos!</h2>
 <p>There are a few times in your pilot life you get to be a tourist - very early in your career, and very late.</p>
 <p>In your first few lessons don't feel afraid to ask your Flight Instructor if you can take photos and enjoy the scenery a moment. You won't get the opportunity to do it much once the lessons get more intense, and not again really until you've got your licence. So enjoy those early lessons and take photos!</p>
-<h2>The next 35 hours</h2>
+<h2 id="the-next-35-hours">The next 35 hours</h2>
 <p>Thanks for reading this article, if you'd like to get in touch you can reach me through:</p>
 <ul>
 <li><a href="https://fosstodon.org/@proteanmachine">Fosstodon</a></li>
@@ -187,6 +250,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/lessons-from-10-hours-of-flight-training/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 
   </main>

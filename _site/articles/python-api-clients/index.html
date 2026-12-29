@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/python-api-clients/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/python-api-clients/social.png">
+  <meta property="og:image:alt"   content="A different way to think about Python API Clients">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="A different way to think about Python API Clients">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/python-api-clients/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,71 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#the-missing-half-of-the-python-http-api-story">The Missing Half of the Python HTTP API Story</a></li>
+      
+      <li class="toc-depth-0"><a href="#python-http-api-server-code-feels-declarative-and-mature">Python HTTP API server code feels declarative and mature</a></li>
+      
+      <li class="toc-depth-0"><a href="#the-http-api-client-problem">The HTTP API Client problem</a></li>
+      
+      <li class="toc-depth-0"><a href="#but-we-have-openapi">“But we have OpenAPI…”</a></li>
+      
+      <li class="toc-depth-0"><a href="#inspiration-from-api-server-frameworks">Inspiration from API server frameworks</a></li>
+      
+      <li class="toc-depth-0"><a href="#clientele-is-a-different-way-to-think-about-python-api-clients">Clientele is a different way to think about Python API clients</a></li>
+      
+      <li class="toc-depth-0"><a href="#decorators">Decorators</a></li>
+      
+      <li class="toc-depth-0"><a href="#why-we-need-better-api-client-tools">Why we need better API Client tools</a></li>
+      
+      <li class="toc-depth-0"><a href="#closing-thoughts">Closing thoughts</a></li>
+      
+      <li class="toc-depth-0"><a href="#your-thoughts">Your thoughts</a></li>
+      
+      <li class="toc-depth-0"><a href="#test-it-out">Test it out</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +173,9 @@
     <time datetime="2026-01-01T00:00:00">01 January 2026</time>
     <span class="reading-time">9 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/Software/" class="tag">Software</a>
@@ -123,12 +192,12 @@
 <hr />
 <p>I've spent a lot of my free time in the past few months working on <a href="https://github.com/phalt/clientele">Clientele</a>, which is a project I started way back in 2023. I've always had big ambitions for this project but I have been constrained by a lack of time and not being able to accurately articulate the problem I am trying to solve.</p>
 <p>I recently read Sir Tim Berners-Lee's biography <a href="https://thisisforeveryone.timbl.com/">This is for everyone</a> and it rekindled an enthusiasm and love for software that I had lost. So I decided to put that enthusiasm into Clientele and making it into the project I've always wanted it to be: accumulating all my insights and knowledge of Python HTTP APIs into a framework and tool that can (hopefully) massively reduce the time it takes to confidently integrate with an API service.</p>
-<h2>The Missing Half of the Python HTTP API Story</h2>
+<h2 id="the-missing-half-of-the-python-http-api-story">The Missing Half of the Python HTTP API Story</h2>
 <p>I've spent years <em>talking</em> about HTTP APIs in python (You can see a playlist of my talks <a href="https://www.youtube.com/playlist?list=PLg_YNMBmzvRu_dnZsD07FV9ZG_ex9afht">here</a>). I've also <em>worked</em> in tech start ups for the past decade in London, San Francisco and New Zealand. I've also <em>built</em> some <a href="https://pokeapi.co">very popular API services</a> and tested and used at least one hundred others.</p>
 <p>The one frustration I keep seeing again and again with APIs is the client integration story.</p>
 <p>I often refer to it as the &quot;last mile problem&quot; - building and creating the API service is often very easy in Python. But the integration on the client side is always slow and difficult. Even when you own both services (in a micro-service like architecture) it feels like 80% of the effort is on the client to properly connect, use, and maintain a reliable integration.</p>
 <p>Why is this? And what do I think we need to do about it?</p>
-<h2>Python HTTP API server code feels declarative and mature</h2>
+<h2 id="python-http-api-server-code-feels-declarative-and-mature">Python HTTP API server code feels declarative and mature</h2>
 <p>Here is a <a href="https://fastapi.tiangolo.com/">FastAPI</a> code snippet that provides a complete HTTP API server with declarative inputs and outputs:</p>
 <div class="code-block" data-lang="Python"><div class="code-header"><span class="code-lang">Python</span><button class="code-copy-btn" aria-label="Copy code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
@@ -161,7 +230,7 @@
 <li>CORS</li>
 <li>Hydration from request bodies to typed objects</li>
 </ul>
-<h2>The HTTP API Client problem</h2>
+<h2 id="the-http-api-client-problem">The HTTP API Client problem</h2>
 <p>When you compare this to the other side of the integration - the client - the developer experience is very different.</p>
 <p>The “equivalent” code for an API client is usually just the developer's or project's preferred HTTP client making requests.</p>
 <p>This example shows an <a href="https://www.python-httpx.org/">httpx</a> request to the same API server we just wrote:</p>
@@ -176,7 +245,7 @@
 <p>The project or developer may put in more effort and wrap the HTTP response in a typed model instead of returning the JSON dictionary. Or they may maintain a list of endpoints instead of hard coding strings. Every developer and project has it's own way of dealing with integration.</p>
 <p>The same level of abstraction for HTTP API clients just doesn't exist like it does for HTTP API servers.</p>
 <p>It would be the equivalent of everyone today building API servers with <a href="https://github.com/django/asgiref">asgi</a> or Starlette directly and rolling their own ORM, routing, and views layer.</p>
-<h2>“But we have OpenAPI…”</h2>
+<h2 id="but-we-have-openapi">“But we have OpenAPI…”</h2>
 <p>Yes, we do.</p>
 <p><a href="https://www.openapis.org/">OpenAPI</a> provides an abstract representation of an API service that a client could in theory integrate comfortably with. OpenAPI's adoption on the server side is mature as it can be - all the major Python HTTP API frameworks produce compliant OpenAPI schemas for free.</p>
 <p>On the client side, nearly everything we have available for turning OpenAPI schemas into client integration is just code generators. These generated clients often generate obtuse and confusing code like this:</p>
@@ -188,7 +257,7 @@
 <p>My personal experience with OpenAPI code generators is so poor that I never bother. I've tried plenty and always get the same - the generated code still takes a long time to understand and integrate because of the size of it, the &quot;not quite how we write python&quot;-ness for the client project, the fact that it produces a full stack of code down to the raw http transport which the developer then has to maintain.</p>
 <p>In fact, this experience was why I originally started Clientele - I was so frustrated that client generators were so poor I took my &quot;ideal&quot; client and worked backwards to make a code generator that produced the sort of code I liked.</p>
 <p>A big part of Clientele's generated code is abstracting away a lot of boiler plate into one place and maintaining a few modules that were considered clean and the only modules a developer needed to use. Clientele is focussed on the developer experience first.</p>
-<h2>Inspiration from API server frameworks</h2>
+<h2 id="inspiration-from-api-server-frameworks">Inspiration from API server frameworks</h2>
 <p>So to refocus: we have very mature and amazing HTTP API server frameworks.</p>
 <p>These frameworks, particularly FastAPI, have taught us that:</p>
 <ul>
@@ -200,7 +269,7 @@
 <blockquote>
 <p>Can we make API clients that act like this too?</p>
 </blockquote>
-<h2>Clientele is a different way to think about Python API clients</h2>
+<h2 id="clientele-is-a-different-way-to-think-about-python-api-clients">Clientele is a different way to think about Python API clients</h2>
 <p>Instead of writing code like this:</p>
 <div class="code-block" data-lang="python"><div class="code-header"><span class="code-lang">python</span><button class="code-copy-btn" aria-label="Copy code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="highlight"><pre><span></span><span class="n">httpx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://api.example.com/users/123&quot;</span><span class="p">)</span>
 </pre></div>
@@ -211,7 +280,7 @@
 </div>
 <p>So that we can have a framework where the function declares intent, and the framework handles transport, hydration, validation etc.</p>
 <p>I think we might be able to do this elegantly with <a href="https://wiki.python.org/moin/PythonDecorators#What_is_a_Decorator">decorators</a>.</p>
-<h2>Decorators</h2>
+<h2 id="decorators">Decorators</h2>
 <p>I'm going to pull the rug out from under your feet now: I am already working on this idea.</p>
 <p>The changes below are available on the <a href="https://github.com/phalt/clientele">main branch</a> of Clientele where I am building this exact framework and I've been able to get it working pretty reliably.
 You can see a working example client <a href="https://github.com/phalt/clientele/blob/main/server_examples/fastapi/client/client.py">here</a></p>
@@ -261,21 +330,21 @@ You can see a working example client <a href="https://github.com/phalt/clientele
 <p><strong>Working with OpenAPI</strong></p>
 <p>With this framework we create clients from scratch, but it's real potential opens up when we use OpenAPI to provide scaffolding. I am updating Clientele's generator to provide the framework-style version when provided with an OpenAPI Schema.</p>
 <p>This would mean that we could have an OpenAPI client generator that didn't just produce a load of low-level boilerplate, but instead a high-level abstraction with pre-generated operations and schemas for us to use - all neatly typed and declarative.</p>
-<h2>Why we need better API Client tools</h2>
+<h2 id="why-we-need-better-api-client-tools">Why we need better API Client tools</h2>
 <p>I genuinely believe that API client ergonomics matter as much as API server ergonomics, if not more. We need to remember that APIs are products, HTTP is a medium for connectivity. The current effort involved in integration causes a lot of friction, which consumes developer's time from the real hard problems.</p>
 <p>Right now Python API servers feel very modern, but Python API clients feel like they've stagnated since 2015, the only real innovation has been support for async.</p>
-<h2>Closing thoughts</h2>
+<h2 id="closing-thoughts">Closing thoughts</h2>
 <p>I want to stress that this isn't about replacing httpx / requests or hiding HTTP.</p>
 <p>It’s about choosing the right abstraction level that offers a brilliant developer experience and equal productivity for API creation / consumption.</p>
 <p>I want clients to feel as intentional as servers, to be treated as first-class Python code.</p>
 <p>I am going to continue building the Clientele framework and testing it out, because I think there is some real untapped value in this space.</p>
-<h2>Your thoughts</h2>
+<h2 id="your-thoughts">Your thoughts</h2>
 <ul>
 <li>Should client code mirror server code like this?</li>
 <li>Are decorators the right abstraction?</li>
 <li>What would your “FastAPI of clients” look like?</li>
 </ul>
-<h2>Test it out</h2>
+<h2 id="test-it-out">Test it out</h2>
 <p>⭐️ A beta release of this tool is <a href="https://github.com/phalt/clientele/discussions/130">now available to download and use</a></p>
 <hr />
 <p>Thanks for reading this article, if you'd like to get in touch you can reach me through:</p>
@@ -301,6 +370,20 @@ You can see a working example client <a href="https://github.com/phalt/clientele
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/python-api-clients/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 <script>
   document.addEventListener('click', function(e) {

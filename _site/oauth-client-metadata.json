@@ -1,0 +1,19 @@
+{
+  "client_id": "https://paulwrites.software/oauth-client-metadata.json",
+  "client_name": "Paul Writes Software",
+  "client_uri": "https://paulwrites.software",
+  "redirect_uris": [
+    "https://paulwrites.software/comments-sign-in/"
+  ],
+  "scope": "atproto repo:software.paulwrites.annotation?action=create&action=delete repo:software.paulwrites.annotationHide?action=create&action=delete",
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "application_type": "web",
+  "dpop_bound_access_tokens": true
+}

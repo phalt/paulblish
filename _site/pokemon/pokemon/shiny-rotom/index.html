@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/pokemon/pokemon/shiny-rotom/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/pokemon/pokemon/shiny-rotom/social.png">
+  <meta property="og:image:alt"   content="Shiny Rotom Hunt">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Shiny Rotom Hunt">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/pokemon/pokemon/shiny-rotom/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,69 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#background">Background</a></li>
+      
+      <li class="toc-depth-0"><a href="#why-rotom">Why Rotom?</a></li>
+      
+      <li class="toc-depth-1"><a href="#other-random-trivia">Other random trivia</a></li>
+      
+      <li class="toc-depth-0"><a href="#my-shiny-journey">My shiny journey</a></li>
+      
+      <li class="toc-depth-0"><a href="#shiny-hunting-rotom">Shiny hunting Rotom</a></li>
+      
+      <li class="toc-depth-0"><a href="#current-progress">Current Progress</a></li>
+      
+      <li class="toc-depth-1"><a href="#current-goal">Current goal:</a></li>
+      
+      <li class="toc-depth-1"><a href="#updates">Updates</a></li>
+      
+      <li class="toc-depth-2"><a href="#20122024">20/12/2024</a></li>
+      
+      <li class="toc-depth-1"><a href="#goal-completed">Goal completed!</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +171,9 @@
     <time datetime="2024-12-20T00:00:00">20 December 2024</time>
     <span class="reading-time">7 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/games/" class="tag">games</a>
@@ -118,7 +185,7 @@
 
   
   <div class="article-body">
-    <h1>Background</h1>
+    <h1 id="background">Background</h1>
 <p><a href="https://pokemondb.net/pokedex/rotom">Rotom</a>, my favourite Pokémon.</p>
 <p>Ever since I heard about this mysterious ghost in the <a href="https://bulbapedia.bulbagarden.net/wiki/Old_Chateau">Old Chateau</a> I've been intrigued.</p>
 <p>My favourite type of Pokémon is the <a href="https://pokemondb.net/type/ghost">Ghost</a> type.</p>
@@ -131,7 +198,7 @@
 <p>Then, out of the screen jumped...</p>
  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/479.gif" title="A wild Rotom appeared!" />
 <p>A mischievous ghost of an electric motor that haunts household appliances!</p>
-<h1>Why Rotom?</h1>
+<h1 id="why-rotom">Why Rotom?</h1>
 <p>Well, if the story above hadn't shown you how much I like Rotom, then maybe these points will.</p>
 <ul>
 <li>It is an electric/ghost type - the only one with this type combination.</li>
@@ -154,13 +221,13 @@
 </ul>
 </li>
 </ul>
-<h2>Other random trivia</h2>
+<h2 id="other-random-trivia">Other random trivia</h2>
 <p>These other things make Rotom really unique:</p>
 <ul>
 <li>When encountered in the Old Chateau, the Legendary Pokémon music plays, even though Rotom is not a legendary Pokémon. There are no other instances of this happening.</li>
 <li><a href="https://bulbapedia.bulbagarden.net/wiki/Ken_Sugimori">Ken Sugimori</a> personally designed Rotom to be based on <a href="https://en.wikipedia.org/wiki/Pulseman">Pulseman</a>.</li>
 </ul>
-<h1>My shiny journey</h1>
+<h1 id="my-shiny-journey">My shiny journey</h1>
 <p>I've never caught a shiny Pokémon.</p>
 <p>Yes, really. I know what you're thinking. Surely, after over 25 years - I should have encountered <em>at least one</em> shiny Pokémon. And you know what? I probably have.</p>
 <p>Here's the thing. Remember earlier, I mentioned about the whole hearsay era? I grew up in that - a time when information was unevenly distributed. I didn't know what a shiny Pokémon even was until 2008-ish.</p>
@@ -190,7 +257,7 @@
 </table>
 <p>So do I have any now? Yes, I do. But they're either from events, or from games like <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_GO">Pokémon Go</a> where the shiny odds are so low and all you do all day in that game is catch 'mons. So those don't count.</p>
 <p>I have never, until this day caught a shiny on a main series game through a random encounter or an egg.</p>
-<h1>Shiny hunting Rotom</h1>
+<h1 id="shiny-hunting-rotom">Shiny hunting Rotom</h1>
 <p>After being my favourite Pokémon for over 16 years, and having never obtained a shiny Pokémon on a main series game by myself, I decided in December 2024 I set myself a goal 2025:</p>
 <p><strong>Obtain a shiny Rotom</strong></p>
 <p>But, there are tonnes of ways and tonnes of <a href="https://rotomlabs.net/shiny-rates">different odds</a> for catching and hatching shiny Pokémon. Which will I choose?</p>
@@ -203,7 +270,7 @@
 <p>As a time-poor Dad, this would help me a lot in my quest.</p>
 <p>So here I go, setting out on my quest. The current date is 20th December 2024. I wonder how long it'll take me before I see the elusive shiny Rotom...</p>
 <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/shiny/479.gif" title="A shiny Rotom appeared!" />
-<h1>Current Progress</h1>
+<h1 id="current-progress">Current Progress</h1>
 <ul>
 <li>Start date: 20/12/2024</li>
 <li>Non-English language Ditto obtained: ✅</li>
@@ -213,10 +280,10 @@
 <li>⭐ Goal completed! ⭐</li>
 </ul>
 <p>The <a href="https://dazzabound.github.io/shiny-odds/">odds calculator</a> is really handy.</p>
-<h2>Current goal:</h2>
+<h2 id="current-goal">Current goal:</h2>
 <p>Completed!</p>
-<h2>Updates</h2>
-<h3>20/12/2024</h3>
+<h2 id="updates">Updates</h2>
+<h3 id="20122024">20/12/2024</h3>
 <ul>
 <li>Started the journey, and wrote this article.</li>
 <li>Posted on pkmnclassic.net forums to try and source a foreign-language Ditto.</li>
@@ -225,7 +292,7 @@
 <li>Eggs hatched: 63</li>
 </ul>
 <p>I GOT IT!</p>
-<h2>Goal completed!</h2>
+<h2 id="goal-completed">Goal completed!</h2>
 <p>On the 63rd egg hatched, I hatched my shiny Rotom!</p>
 <p>According to the Shiny Odds calculator, only 4.5% of trainers would have hatched a shiny at this rate. I'm really happy that it only took me one day - I'd say around 5 hours of hatching.</p>
 <p>I think my next goal will be to figure out a way to train Rotom up with good <a href="https://bulbapedia.bulbagarden.net/wiki/Effort_values">EVs</a> so he can become a key member of my forever team.</p>
@@ -247,6 +314,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/pokemon/pokemon/shiny-rotom/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 
   </main>

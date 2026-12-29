@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/remembering-stuff/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/remembering-stuff/social.png">
+  <meta property="og:image:alt"   content="How I remember stuff">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="How I remember stuff">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/remembering-stuff/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,75 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#so-how-do-i-remember-stuff">So how do I remember stuff?</a></li>
+      
+      <li class="toc-depth-0"><a href="#short-term-actionable-things">Short term / actionable things</a></li>
+      
+      <li class="toc-depth-1"><a href="#apple-reminders">Apple reminders</a></li>
+      
+      <li class="toc-depth-1"><a href="#kanban-board">Kanban board</a></li>
+      
+      <li class="toc-depth-1"><a href="#apple-health">Apple Health</a></li>
+      
+      <li class="toc-depth-0"><a href="#long-term-knowledge-and-attention-support">Long term knowledge and attention support</a></li>
+      
+      <li class="toc-depth-1"><a href="#obsidian">Obsidian</a></li>
+      
+      <li class="toc-depth-1"><a href="#journals">Journals</a></li>
+      
+      <li class="toc-depth-0"><a href="#learning">Learning</a></li>
+      
+      <li class="toc-depth-1"><a href="#clipper">Clipper</a></li>
+      
+      <li class="toc-depth-1"><a href="#paperback-books">Paperback books</a></li>
+      
+      <li class="toc-depth-1"><a href="#podcasts">Podcasts</a></li>
+      
+      <li class="toc-depth-0"><a href="#what-do-you-use">What do you use?</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +177,9 @@
     <time datetime="2023-10-25T00:00:00">25 October 2023</time>
     <span class="reading-time">6 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/Productivity/" class="tag">Productivity</a>
@@ -125,41 +198,41 @@
 <p>When was I supposed to do that chore at home, the one my partner asked me to do?</p>
 <p>When is friends birthday?</p>
 <p>The famous words of <a href="https://en.wikipedia.org/wiki/Ferris_Bueller's_Day_Off">Ferris Bueller</a> - <em>&quot;Life moves pretty fast, if you don't stop and look around once in a while, you might just miss it&quot;</em> are absolutely true for me. So much goes on day to day, that I often forget what is important, and I fill my brain with the stupidest of things.</p>
-<h2>So how do I remember stuff?</h2>
+<h2 id="so-how-do-i-remember-stuff">So how do I remember stuff?</h2>
 <p>I've taken to using technology to remember stuff for me. I've built a habit of noting down everything, and setting myself regular reminds, to <em>augment</em> my ability to remember stuff.</p>
 <p>This is a break down of the tools I use to remember stuff for me.</p>
-<h2>Short term / actionable things</h2>
+<h2 id="short-term-actionable-things">Short term / actionable things</h2>
 <p>Things I need to action soon, in the next week, for example, or short term to-dos that I need remind myself of. These things require very low friction to be useful to me, otherwise I will avoid making a note of it, and the task or action will get forgotten.</p>
-<h3><a href="https://www.icloud.com/reminders">Apple reminders</a></h3>
+<h3 id="apple-reminders"><a href="https://www.icloud.com/reminders">Apple reminders</a></h3>
 <p>I've set up Apple Reminders with Siri to make a note of something when I am currently busy with another task.</p>
 <p>A typical situation might occur like this:</p>
 <p>I am washing the dishes, and my partner reminds me that I need to clean the bathroom tomorrow. I'll grab my phone, open Siri and say something like:</p>
 <p><em>&quot;Remind me to clean the bathroom tomorrow at 9am&quot;</em>.</p>
 <p>I can then put down my phone and forget about it until the action is required.</p>
-<h3><a href="https://github.com/mgmeyers/obsidian-kanban">Kanban board</a></h3>
+<h3 id="kanban-board"><a href="https://github.com/mgmeyers/obsidian-kanban">Kanban board</a></h3>
 <p>I use Obsidian's Kanban board plugin for actions I need to take at work. I am a software developer, and so most of my TODO list is shared amongst the team in the form of tickets. But there are actions outside of software development that I need to take at work, so my work kanban helps me cover that basis.</p>
 <p>If I am in a meeting and someone asks me to do something - I will always have Obsidian open, and the kanban pinned to the top of the app, so I just write a quick todo and stick it in the TODO column.</p>
-<h3><a href="https://support.apple.com/en-gb/guide/iphone/iph811670c81/ios">Apple Health</a></h3>
+<h3 id="apple-health"><a href="https://support.apple.com/en-gb/guide/iphone/iph811670c81/ios">Apple Health</a></h3>
 <p>This is another form of reminders for me, but this is for regular, re-occurring things related to my health. Specifically, I am pretty poor at remembering to drink water. I also take <a href="https://en.wikipedia.org/wiki/Omega-3_fatty_acid">Omega-3</a> to help supplement my vegetarian diet and because I have a pretty severe dry eyes, which fish oil is supposed to help.</p>
 <p>Setting this up with the new medication feature was easy. 5 times a day I a reminded to drink a cup of water, and then at night I take my Omega-3.</p>
-<h2>Long term knowledge and attention support</h2>
+<h2 id="long-term-knowledge-and-attention-support">Long term knowledge and attention support</h2>
 <p>Okay, so short term I have things solved. I am reminded about day to day things in a week thanks to these apps, but what about long term?</p>
 <p>For me, remembering stuff long term really is about making sure I am exercising my attention properly to keep it refined. That way - important moments in life, or things I am learning (more on that below) stick in my brain longer.</p>
 <p>I manage my long term knowledge and attention support in two ways.</p>
-<h3><a href="https://obsidian.md/">Obsidian</a></h3>
+<h3 id="obsidian"><a href="https://obsidian.md/">Obsidian</a></h3>
 <p>Obsidian a configurable note taking app. The reason I started using it was, after I did an <a href="https://blackmill.co/workshops/leading-engineering-teams">engineering leadership</a> course, and they recommended I note down everything.</p>
 <p>I picked Obsidian because it reminded me of an IDE like <a href="https://code.visualstudio.com/">VS Code</a>, but for plain text notes. My adoption of it was gradual; just installing the plugins that I needed, as I needed them.</p>
 <p>Talking to other users, I found that the most success for user adoption was to take it slow and install only what you need. People who download it then configure it with all sorts of addons get overwhelmed and leave.</p>
 <p>With Obsidian, I can organise thoughts, take meeting notes, use shortcuts to help with my day-to-day records, and use a form of <a href="https://paulwrites.software/articles/hypermedia-in-technology/">hypermedia</a> to link related notes together.</p>
 <p>This website is also powered by it - the content you are reading is just a few notes in my &quot;vault&quot; that I've published on the web.</p>
-<h3>Journals</h3>
+<h3 id="journals">Journals</h3>
 <p>My personal notes on life events, my mental health, and what I do with my family (not work stuff, basically) are documented in a hand-written journal.</p>
 <p>I find the process of journaling with a <a href="https://www.lamy.com/en/lamy-safari/">nice pen</a>, often in a cafe, to be a meditative and calming experience. Half of the reason I journal is to just enjoy those moments.</p>
 <p>The other half is to improve my attention - to be really mindful about my experiences and the things I am doing with my life. To reflect on them, and force those memories to imprint into my brain.</p>
-<h2>Learning</h2>
+<h2 id="learning">Learning</h2>
 <p>I also use technology to help me learn stuff, which is a form of remembering.</p>
 <p>Most of the way I learn is by reading, and then going and doing. The doing part is highly contextual, but for the reading portion I use the following to learn:</p>
-<h3><a href="%5Bhttps://omnivore.app%5D(https://obsidian.md/clipper)">Clipper</a></h3>
+<h3 id="clipper"><a href="%5Bhttps://omnivore.app%5D(https://obsidian.md/clipper)">Clipper</a></h3>
 <p>I read articles on websites, and store the best ones in Obsidian using Clipper.</p>
 <p>The websites I visit the most often include:</p>
 <ul>
@@ -169,11 +242,11 @@
 </ul>
 <p>I often queue up a bunch of articles to read under a <a href="https://blog.google/products-and-platforms/products/chrome/manage-tabs-with-google-chrome/">grouped tab</a> and use <a href="https://bsky.app/profile/stephango.com/post/3mim5iav74k2l">reading mode</a> with Clipper to read the articles in a consistent UX.</p>
 <p>Any articles that I love (including <a href="https://bsky.app/profile/stephango.com/post/3mgure23qxs2r">Youtube video transcripts</a>) that I want to save and refer to in my notes; I use Clipper to save them to my Obsidian Vault.</p>
-<h3>Paperback books</h3>
+<h3 id="paperback-books">Paperback books</h3>
 <p>Another distraction free, infinitely available technology. Paperback books offer me a way to focus on learning, and a small comfort away from the force of monitors and phone screens. No batteries required, works anywhere there is visible light, smells great.</p>
-<h3>Podcasts</h3>
+<h3 id="podcasts">Podcasts</h3>
 <p>I use Podcasts in the same way as paperback books. Not to distract myself, but to give myself a safe space to listen and learn. I absolutely love to hear people converse and discuss a topic. A great podcast with a journalistic narrative and insightful discovery is just my cup of tea.</p>
-<h2>What do you use?</h2>
+<h2 id="what-do-you-use">What do you use?</h2>
 <p>Is there something here that inspired you? Is there a tool you think I should be using that I'm not? Let me know.</p>
 <p>Paul</p>
 
@@ -192,6 +265,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/remembering-stuff/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 
   </main>

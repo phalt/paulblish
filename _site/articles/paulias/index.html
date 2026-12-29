@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/paulias/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/paulias/social.png">
+  <meta property="og:image:alt"   content="Turn a single markdown file into your own URL shortener">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Turn a single markdown file into your own URL shortener">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/paulias/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,63 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#url-shorteners-what-are-they-for">URL shorteners, what are they for?</a></li>
+      
+      <li class="toc-depth-0"><a href="#why-build-your-own">Why build your own?</a></li>
+      
+      <li class="toc-depth-0"><a href="#okay-whats-the-tool-and-how-does-it-work">Okay, what&#39;s the tool and how does it work?</a></li>
+      
+      <li class="toc-depth-1"><a href="#installation">Installation</a></li>
+      
+      <li class="toc-depth-1"><a href="#set-up-and-adding-links">Set up and adding links</a></li>
+      
+      <li class="toc-depth-1"><a href="#deploying">Deploying</a></li>
+      
+      <li class="toc-depth-0"><a href="#wrapping-up">Wrapping up</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +165,9 @@
     <time datetime="2026-05-13T00:00:00">13 May 2026</time>
     <span class="reading-time">8 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/Software/" class="tag">Software</a>
@@ -124,7 +185,7 @@
 <p>Ever since I realised that <a href="https://paulwrites.software/articles/hyps/">I can use LLM coding agents to build lots of little bits of personal software</a> I've been on a roll <a href="https://paulwrites.software/articles/gb-eng-cli/">creating</a> a <a href="https://paulwrites.software/articles/paulblish-features/">tonne</a> of <a href="https://paulwrites.software/articles/pauldot/">tools</a> just for my own use.</p>
 <p>I am finding this moment in the trajectory of the software industry quite joyful. I am not blind to the ethical issues being raised about these tools, and the potential risks to our industry. But I am cautiously optimistic that if we apply them correctly, like another tool in our tool belt, we can actually find real genuine use for them. The caveat being that coding agents are probably the biggest <a href="https://en.wiktionary.org/wiki/footgun">foot gun</a> in the history of foot guns.</p>
 <p>Anyway, back to the tools I am building.</p>
-<h2>URL shorteners, what are they for?</h2>
+<h2 id="url-shorteners-what-are-they-for">URL shorteners, what are they for?</h2>
 <p>I am 99% sure they were originally built to save characters on Twitter. Back when Twitter had a <a href="https://en.wikipedia.org/wiki/Character_limit">160 character limit</a>. Back when Twitter was actually Twitter. However the <a href="https://en.wikipedia.org/wiki/URL_shortening#History">wiki says they've been around in some form since 2001</a>.</p>
 <p>There has always been a vanity aspect to it - popular words or names were often snapped up by accounts (a bit like domains) and sat on, or used as a vanity metric. Presentations in tech would often end with a short URL that is memorable (people didn't always have camera phones back then).</p>
 <div class="callout callout-faq" data-callout="faq">
@@ -136,7 +197,7 @@
 <p>So how do they work?</p>
 <p>There is no secret sauce - they're just a look up table with an HTTP 301 response to the forwarded URL. A few services tried to monetise themselves by offering things like analytics, customisable paths, domain forwarding, etc. But they didn't really do much at all.</p>
 <p>Remember: this was the early Web 2.0 era, back when SaaS was booming and &quot;the moat&quot; was inertia, the effort already put in to build something, and adoption by large online communities.</p>
-<h2>Why build your own?</h2>
+<h2 id="why-build-your-own">Why build your own?</h2>
 <p>I have got to admit: seeing someone share their own custom domain and short link this way was <em>so cool</em>. You knew back in the 00's and 10's if someone had their own custom shortener domain they were <em>real techies</em>.</p>
 <p>And so, I always wanted my own. But I didn't want to pay for it 🙈</p>
 <p>If we combine this desire with the realisation I had earlier about LLMs being able to build a lot of the scaffolding for stuff like this now, then you can start to see how this idea came around.</p>
@@ -194,12 +255,12 @@ about: &quot;Hello. I am [<span class="nt">Paul Hallett</span>](<span class="na"
 </div>
 <p>This would translate to the <code>/short</code> path on my website, and redirect to <code>destination.com</code>.</p>
 <p>This format is already an <a href="https://www.markdownguide.org/basic-syntax/#reference-style-links">established part of markdown syntax</a> so not some silly made up format that I invented.</p>
-<h2>Okay, what's the tool and how does it work?</h2>
+<h2 id="okay-whats-the-tool-and-how-does-it-work">Okay, what's the tool and how does it work?</h2>
 <p>Now the fun part, introducing the new tool.</p>
 <p>Given these tools are intended primarily for me (but I don't mind if you want to use it yourself) I have leaned heavily into <em>pun names</em> that still give off some hint as to what they do.</p>
 <p>So this one is called... <strong>Paulias</strong>. Paul (me). Alias. Geddit? 😆</p>
 <p>Paulias works a bit like other static site generators - you install the CLI tool, then use it within a git repository to generate the html pages.</p>
-<h3>Installation</h3>
+<h3 id="installation">Installation</h3>
 <p>Paulias is available as a <a href="https://pypi.org/project/paulias/">pypi package</a> and I recommend installing it with <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>:</p>
 <div class="code-block" data-lang="shell"><div class="code-header"><span class="code-lang">shell</span><button class="code-copy-btn" aria-label="Copy code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="highlight"><pre><span></span>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>paulias
 </pre></div>
@@ -218,7 +279,7 @@ Usage:<span class="w"> </span>paulias<span class="w"> </span><span class="o">[</
 <span class="w">  </span>Paulias.<span class="w"> </span>Version:<span class="w"> </span><span class="m">0</span>.1.0
 </pre></div>
 </div>
-<h3>Set up and adding links</h3>
+<h3 id="set-up-and-adding-links">Set up and adding links</h3>
 <p>Within your git repo, start by running <code>paulias init</code> to create a new <code>paulias.md</code> file:</p>
 <div class="code-block" data-lang="sh"><div class="code-header"><span class="code-lang">sh</span><button class="code-copy-btn" aria-label="Copy code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="highlight"><pre><span></span>paulias<span class="w"> </span>init
 </pre></div>
@@ -256,7 +317,7 @@ me<span class="w">         </span>https://paulwrites.software
 <p>You don't have to deploy a static site. Paulias can act as a CLI bookmark tool for you. Just run <code>paulias open PATH</code> to open the target URL in your default browser. You can use paulias to keep track of common links for a project (such as the Jira or Bugzilla board) by shipping a <code>paulias.md</code> file along with your project.</p>
 </div>
 </div>
-<h3>Deploying</h3>
+<h3 id="deploying">Deploying</h3>
 <p>Paulias has a <code>deploy</code> command that will build the static files and then push to your git remote branch. It is built to work directly with <a href="https://docs.github.com/en/pages">Github Pages</a> but should work for other simple static hosting sites too.</p>
 <p>You will need to do a bit of configuration to the Github repository to get this last bit to work:</p>
 <ol>
@@ -269,7 +330,7 @@ me<span class="w">         </span>https://paulwrites.software
 </pre></div>
 </div>
 <p>There is also a <code>paulias serve</code> command if you want to run the site locally to test it out.</p>
-<h2>Wrapping up</h2>
+<h2 id="wrapping-up">Wrapping up</h2>
 <p>That's it! You now have a statically hosted URL shortener!</p>
 <p>You can see mine here: <a href="https://paulias.dev">paulias.dev</a></p>
 <p>The links work like short URLs for example <a href="https://paulias.dev/gh">paulias.dev/gh</a> redirects you to my GitHub page.</p>
@@ -293,6 +354,20 @@ me<span class="w">         </span>https://paulwrites.software
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/paulias/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 <script>
   document.addEventListener('click', function(e) {

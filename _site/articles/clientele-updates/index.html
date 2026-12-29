@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/clientele-updates/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/clientele-updates/social.png">
+  <meta property="og:image:alt"   content="Clientele Updates">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Clientele Updates">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/clientele-updates/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,63 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#numbers">Numbers</a></li>
+      
+      <li class="toc-depth-0"><a href="#features">Features</a></li>
+      
+      <li class="toc-depth-0"><a href="#logo-website">Logo &amp; website</a></li>
+      
+      <li class="toc-depth-0"><a href="#documentation">Documentation</a></li>
+      
+      <li class="toc-depth-0"><a href="#contributors">Contributors</a></li>
+      
+      <li class="toc-depth-0"><a href="#where-next">Where next?</a></li>
+      
+      <li class="toc-depth-0"><a href="#talks">Talks?</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +165,9 @@
     <time datetime="2026-01-19T00:00:00">19 January 2026</time>
     <span class="reading-time">3 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/Software/" class="tag">Software</a>
@@ -120,9 +181,9 @@
   <div class="article-body">
     <p>It's been a productive month in the Clientele project.</p>
 <p>At the time of writing we have just shipped version <a href="https://github.com/phalt/clientele/releases/tag/1.7.0">1.7.0</a> and we're preparing the <a href="https://github.com/phalt/clientele/discussions/181">1.8.0</a> release.</p>
-<h2>Numbers</h2>
+<h2 id="numbers">Numbers</h2>
 <p>I've merged 82 pull requests and seen nearly 40,000 lines of code written (mostly tests and documentation).</p>
-<h2>Features</h2>
+<h2 id="features">Features</h2>
 <p>During the last month I have shipped the following major features:</p>
 <ul>
 <li><strong>Logging support</strong></li>
@@ -143,21 +204,21 @@
 <li>Many little odd bug fixes</li>
 <li>Refactoring and deleting redundant tests</li>
 </ul>
-<h2>Logo &amp; website</h2>
+<h2 id="logo-website">Logo &amp; website</h2>
 <p>I settled on a logo that I like!</p>
 <p><img src="https://raw.githubusercontent.com/phalt/clientele/refs/heads/main/docs/clientele_header.png" alt="https://raw.githubusercontent.com/phalt/clientele/refs/heads/main/docs/clientele_header.png" /></p>
 <p>I also bought <a href="https://clientele.dev">clientele.dev</a> to host the project and the splash page has a very simple example of the code, because I think demonstrating with code is a great way to show how it works.</p>
-<h2>Documentation</h2>
+<h2 id="documentation">Documentation</h2>
 <p>I have spent a large part of my time writing decent documentation. It is a skill to write documentation that is clear and easy to understand, but also thorough when it needs to be.</p>
 <p>I am particularly proud of the <a href="https://docs.clientele.dev/api-examples/">examples page</a> which is just lots and lots of common things you can do with the Clientele-style formatting.</p>
-<h2>Contributors</h2>
+<h2 id="contributors">Contributors</h2>
 <p>I'm really happy to see over 120 new GitHub stars 🌟 since I first shared the new decorator concept through my original blog post.</p>
 <p>I have also been lucky to have five contributors give their time and expertise to help improve the project, contributing great features like logging and helping to design the http backend protocol.</p>
-<h2>Where next?</h2>
+<h2 id="where-next">Where next?</h2>
 <p>I think my next goal is to work towards a <code>2.0.0</code> release, which is mostly the point at which I'll drop a lot of the original boilerplate code and poorly named cli commands from before I started down the decorator path.</p>
 <p>You can read the <a href="https://github.com/phalt/clientele/discussions/174">2.0.0 deprecation notice here</a> to see what is being dropped.</p>
 <p>Don't worry though - all of the new decorator style of writing will remain stable between versions.</p>
-<h2>Talks?</h2>
+<h2 id="talks">Talks?</h2>
 <p>I am going to give a small talk at my work about my project, and if that lands well I will refine the talk and potentially give it at a larger conference (if I can get my talk accepted).</p>
 <hr />
 <p>Thanks for reading this article, if you'd like to get in touch you can reach me through:</p>
@@ -183,6 +244,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/clientele-updates/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 
   </main>

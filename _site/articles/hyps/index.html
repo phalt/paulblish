@@ -12,19 +12,20 @@
   <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   <meta property="og:url"         content="https://paulwrites.software/articles/hyps/">
   
-  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta property="og:image"       content="https://paulwrites.software/articles/hyps/social.png">
+  <meta property="og:image:alt"   content="Hyper Personal Software">
   
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Hyper Personal Software">
   <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
   
-  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  <meta name="twitter:image"       content="https://paulwrites.software/articles/hyps/social.png">
   
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
   
-  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.43c743ba.css">
   <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
   
 </head>
@@ -85,6 +86,71 @@
 
   <main>
     
+
+
+
+<div class="toc">
+  <nav aria-labelledby="toc-title">
+    <p class="toc-title" id="toc-title">Contents</p>
+    <ul>
+      
+      <li class="toc-depth-0"><a href="#what-is-hyper-personal-software">What is hyper personal software?</a></li>
+      
+      <li class="toc-depth-0"><a href="#a-combination-of-existing-ideas">A combination of existing ideas</a></li>
+      
+      <li class="toc-depth-0"><a href="#the-manifesto">The manifesto</a></li>
+      
+      <li class="toc-depth-1"><a href="#build-for-yourself">Build for yourself.</a></li>
+      
+      <li class="toc-depth-1"><a href="#forget-the-rules-of-professional-software">Forget the rules of professional software.</a></li>
+      
+      <li class="toc-depth-1"><a href="#use-simple-technologies">Use simple technologies.</a></li>
+      
+      <li class="toc-depth-1"><a href="#store-data-in-simple-formats">Store data in simple formats.</a></li>
+      
+      <li class="toc-depth-1"><a href="#if-you-stop-enjoying-it-stop-building-it">If you stop enjoying it, stop building it.</a></li>
+      
+      <li class="toc-depth-0"><a href="#what-llms-unlock-for-the-professional-tier">What LLMs unlock for the professional tier</a></li>
+      
+      <li class="toc-depth-0"><a href="#remember-why-you-loved-software">Remember why you loved software</a></li>
+      
+      <li class="toc-depth-0"><a href="#the-point">The point</a></li>
+      
+    </ul>
+  </nav>
+</div>
+<script>
+  // Mark the section being read
+  document.addEventListener('DOMContentLoaded', function() {
+    var nav = document.querySelector('.toc nav');
+    var links = Array.from(nav.querySelectorAll('a'));
+    var headings = links.map(function(link) { return document.getElementById(decodeURIComponent(link.hash.slice(1))); });
+    var current = null;
+
+    function update() {
+      var root = document.documentElement;
+      // 40px: just below where a clicked heading lands (scroll-margin-top in style.css)
+      var index = headings.findLastIndex(function(h) { return h.getBoundingClientRect().top <= 40; });
+      // The last sections can be too short to reach the top of the window
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = links.length - 1;
+      var link = links[index] || null;
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = link;
+      if (!link) return;
+      link.setAttribute('aria-current', 'location');
+      // A long list scrolls by itself: keep the marked entry in view
+      var box = nav.getBoundingClientRect(), item = link.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop -= box.top - item.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
 <article>
   <header class="article-meta">
     <h1>
@@ -107,6 +173,9 @@
     <time datetime="2026-05-01T00:00:00">01 May 2026</time>
     <span class="reading-time">8 min read</span>
     
+    <span class="comments-hint" hidden></span>
+    
+    
     <div class="tags">
       
         <a href="https://paulwrites.software/tags/hyper-personal-software/" class="tag">hyper-personal-software</a>
@@ -125,7 +194,7 @@
 <p>Then you go home, and you might want to write some code for yourself.</p>
 <p>And the muscle memory kicks in. You start sketching out a config system. You think about how someone else might want to use it. You wonder if you should put it on GitHub with a proper README. You write tests for the thing you built in twenty minutes for an audience of one. You wonder to yourself: is this going to make me a millionaire? Is it worth the time and effort?</p>
 <p>And <strong>hyper personal software</strong> is an idea I've been forming to help release me from this trap, and find new joy and love for the software I write for myself.</p>
-<h2>What is hyper personal software?</h2>
+<h2 id="what-is-hyper-personal-software">What is hyper personal software?</h2>
 <p>Hyper personal software is custom software you build for yourself, to solve your own specific problems, with no compromises and no audience.</p>
 <p>It it was an emoji it would be 🦛, and if it was an abbreviation it would be <em>HYPS</em> (pronounced &quot;hips&quot;).</p>
 <p>It's not explicitly open source software (though it can be).  It's not a side project that might one day be a startup (though that wouldn't hurt). It's not portfolio content (though it can help).</p>
@@ -134,7 +203,7 @@
 <p>I want to argue for the inverse.</p>
 <p>Hyper personal software is what happens when professionals deliberately focus down. When senior+ engineers, the ones who know how to architect distributed systems and run incident reviews, decide to spend their evenings building something that will only ever have one user - themselves.</p>
 <p>It's like a restaurant chef going home and making beans on toast for their kid, and finding that more satisfying than the tasting menu they have at work.</p>
-<h2>A combination of existing ideas</h2>
+<h2 id="a-combination-of-existing-ideas">A combination of existing ideas</h2>
 <p>HYPS isn't a new idea.</p>
 <p>It's an elegant dance of four overlapping movements that have been quietly converging for years:</p>
 <ul>
@@ -152,31 +221,31 @@
 <li><strong>Agency</strong> — building your own tools, tending your own garden, cooking your own meals, etc.</li>
 </ol>
 <p><em>HYPS</em> is what you get when you take all five values seriously and apply them to your own projects.</p>
-<h2>The manifesto</h2>
+<h2 id="the-manifesto">The manifesto</h2>
 <p>Here are my five rules for writing hyper personal software.</p>
 <p>They're for me, but you can have them too if you like.</p>
-<h3><strong>Build for yourself.</strong></h3>
+<h3 id="build-for-yourself"><strong>Build for yourself.</strong></h3>
 <p>No compromises, no bloat, no unused features. No &quot;what if someone wants to...&quot; No extension frameworks. No plugin architecture. If you ever need it to do something else, you can extend it because you wrote it.</p>
-<h3><strong>Forget the rules of professional software.</strong></h3>
+<h3 id="forget-the-rules-of-professional-software"><strong>Forget the rules of professional software.</strong></h3>
 <p>No tests unless you want them. No CI unless it makes you happy. No documentation beyond what you'll need in six months when you've forgotten how it works. No PR templates. No issue tracker. No roadmap. The pressure to make hobby code &quot;correct&quot; is the pressure that kills it. You don't even have to open source your work if you don't want to (though sharing is a delight).</p>
-<h3><strong>Use simple technologies.</strong></h3>
+<h3 id="use-simple-technologies"><strong>Use simple technologies.</strong></h3>
 <p>SQLite. Plain HTML. A Python script. The boring tools that have outlasted many generations of frameworks will probably work in a hundred years time. Unless you specifically want to play with something new - in which case, go ahead. The point is the choice is yours.</p>
-<h3><strong>Store data in simple formats.</strong></h3>
+<h3 id="store-data-in-simple-formats"><strong>Store data in simple formats.</strong></h3>
 <p>Markdown. JSON. CSV. SQLite. Because if your software breaks then you still have your data. If you rebuild it differently next year, there's no migration and your files just work with the new thing.</p>
-<h3><strong>If you stop enjoying it, stop building it.</strong></h3>
+<h3 id="if-you-stop-enjoying-it-stop-building-it"><strong>If you stop enjoying it, stop building it.</strong></h3>
 <p>This is the most important rule. The whole point is the joy. The moment it becomes a chore then you've reinvented your day job. Let it go. Delete the repo. Start something else. The data was in plain files, so nothing is really lost.</p>
-<h2>What LLMs unlock for the professional tier</h2>
+<h2 id="what-llms-unlock-for-the-professional-tier">What LLMs unlock for the professional tier</h2>
 <p>For the near-professional tier Appleton describes, LLMs are a force multiplier and they let people who couldn't quite ship a working app now ship one. That's wonderful, and it's also the framing every AI company is shouting about.</p>
 <p>For hyper personal software, LLMs provide something different.</p>
 <p>We don't need help writing the web server, or the markdown-to-HTML pipeline, or the database schema, or the OAuth flow. We've done those a hundred times. They're the <em>boring</em> parts. They're also the parts that, after a long day of work, are exactly the things that drain the will to keep going on a personal project.</p>
 <p>LLMs can let us skip them. Hand them the solved problems and keep the interesting ones for ourselves. Spend the hour you have after the kid's in bed on the bit that's actually yours: the weird domain logic, the personal taxonomy, the specific workflow that only makes sense to you.</p>
 <p>There's an environmental and ethical conversation to be had about this, and I'm not going to pretend it away. But on the narrow question of <em>what LLMs do for hyper personal software</em>, the answer is: they let tired professionals build the things they actually want to build, instead of stalling out on the third yak shave of the evening.</p>
 <p>And like everything with the <em>HYPS</em> manifesto: if you don't want to use LLMs at home, that's okay.</p>
-<h2>Remember why you loved software</h2>
+<h2 id="remember-why-you-loved-software">Remember why you loved software</h2>
 <p>Most of us got into this because building things felt like magic. You typed something into a text editor and the machine <em>did</em> what you said. There was no product manager (no shade - I love you folks). There was no quarterly planning cycle. There was just you, the problem, and the satisfaction of solving it.</p>
 <p>Somewhere along the way, that got lost. Not by anything villainous - just the slow accumulation of writing software professionally for a living. Standups, sprint planning, design reviews, RFC documents, post-incident reports, the constant distraction and &quot;everything is a priority&quot;-ism. All of that is necessary, and all of it is real work. But eventually you find yourself unable to see the joy.</p>
 <p><em>HYPS</em> is an opportunity to remember. To open a blank file on a Saturday afternoon and write something nobody asked for but yourself, that solves a problem only you have, in whatever way that works for you. To build things badly if you want, to cut corners, to embrace the rough edges, to over-engineer for the fun of it if you want to. To delete it on Thursday because you got bored. The work is its own reward.</p>
-<h2>The point</h2>
+<h2 id="the-point">The point</h2>
 <p>The point is sovereignty in the small. A handful of tools that are entirely yours, sitting on your own machine, reading and writing your own files. They won't get redesigned. They won't start showing ads. They won't pivot. They won't be deprecated by a Series B board meeting. They won't hold your data hostage when their pricing model changes. They'll do exactly what you wrote them to do, no more and no less, until you decide otherwise.</p>
 <p>Every tool you build for yourself is one less subscription, one less account, one less platform that owns a piece of your daily life. That's worth something on its own. But the bigger thing is this: each one is a small reminder that you can still do this. That the magic is still there. That the machine still does what you tell it to, when you ask it nicely, in a language you've spent years learning to speak.</p>
 <p>Go and write hyper personal software 🦛</p>
@@ -196,6 +265,20 @@
     </div>
   </nav>
 </article>
+
+
+<link rel="stylesheet" href="https://paulwrites.software/static/comments.fea7c8c5.css">
+<section class="comments" aria-label="Comments"
+  data-site="paulwrites.software"
+  data-path="/articles/hyps/"
+  data-owner="did:plc:kcdfeq447izcyu2kddv66ewz"
+  data-auth="https://paulwrites.software/static/comments-auth.0926c032.js">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="https://paulwrites.software/static/comments.3681115c.js"></script>
+
 
 
   </main>

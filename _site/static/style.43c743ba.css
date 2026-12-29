@@ -223,7 +223,83 @@ a:visited {
     color: var(--accent-amber);
 }
 
+/* === Table of contents === */
+/* Sits in the left margin beside the 720px column, so it needs a window with room for it. The right margin stays free. */
+.toc {
+    display: none;
+}
+
+@media screen and (min-width: 1200px) {
+    main:has(> .toc) {
+        position: relative;
+    }
+
+    /* As tall as the page column, so the nav inside can stick for the whole article */
+    .toc {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 100%;
+        width: min(15rem, calc(50vw - 360px - 1.5rem));
+    }
+
+    .toc nav {
+        position: sticky;
+        top: 0;
+        max-height: 100vh;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        padding: 2rem 0;
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+}
+
+.toc-title {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+
+.toc ul {
+    list-style: none;
+    border-left: 1px solid var(--border);
+}
+
+.toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.25rem 0 0.25rem 0.75rem;
+    border-left: 1px solid transparent;
+    color: var(--text);
+    overflow-wrap: break-word;
+}
+
+.toc .toc-depth-1 a {
+    padding-left: 1.5rem;
+}
+
+.toc .toc-depth-2 a {
+    padding-left: 2.25rem;
+}
+
+.toc a:hover {
+    color: var(--accent-teal);
+    text-decoration: none;
+}
+
+.toc a[aria-current] {
+    color: var(--accent-teal);
+    border-left-color: var(--accent-teal);
+}
+
 /* === Article body === */
+.article-body :is(h1, h2, h3)[id] {
+    scroll-margin-top: 1.5rem;
+}
+
 .article-body {
     line-height: 1.7;
 }
