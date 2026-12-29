@@ -1693,6 +1693,7 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 - A quote is matched exactly, with runs of whitespace as one space, and never against buttons, embedded tools or program output. The context picks between repeated passages. A quote that is missing or still ambiguous goes in a list below the article.
 - Highlights use the CSS Custom Highlight API, so the article's HTML does not change.
 - The article header shows "Select text to comment", or the number of comments as a link to the first one. With a mouse, a button beside the paragraph under the pointer starts a comment on all of it.
+- Highlights, dots, buttons and the hint share one colour, `--comment` in `comments.css`, that the rest of the theme does not use.
 - From 1200px, threads are in the right margin, the mirror of the table of contents. Below that, a numbered dot opens them in a sheet.
 
 **Writing:**
