@@ -353,3 +353,21 @@ A coffee brew ratio tool that uses a slider, a segmented control, stats and a ga
 })();
 </script>
 ```
+
+## Runnable Python
+
+Not an embed: a ` ```python run ` block gets a Run button and runs in the browser with Pyodide. The first run downloads about 6 MB. The value of the last line is shown, like the REPL.
+
+```python run title="Brew ratios"
+beans = 18
+for ratio in (15, 16, 17):
+    print(f"1:{ratio}  {beans * ratio} g water")
+
+f"{beans * 16 / 240:.1f} cups at 1:16"
+```
+
+````markdown
+```python run title="Brew ratios"
+print("hello")
+```
+````

@@ -152,6 +152,9 @@ class TestWidgetFixture:
         assert embeds
         assert all("title=" in attrs for attrs in embeds)
 
+    def test_fixture_has_a_runnable_python_block(self):
+        assert 'class="code-block python-run"' in _fixture_html()
+
     def test_fixture_shows_source_for_each_widget(self):
         # Every live embed is paired with a plain ```html block showing what to write,
         # except the final "All together" demo
