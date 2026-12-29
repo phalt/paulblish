@@ -67,6 +67,7 @@ Key modules:
 - `manifest.py` — incremental build manifest (load/save `.pb-manifest.json`)
 - `llms.py` — root `llms.md` -> `/llms.txt` (see spec 8.15): wikilinks and the `{{ articles }}` list, no HTML rendering
 - `public.py` — copies `public/` to the site root (see spec 8.16)
+- `plugins/toc.py` — ids for h1-h3 and `Article.toc` (see spec 8.18), shown by `templates/_toc.html`
 - `cv/` — CV pages (see spec 8.14): `layout: cv` files split into intro, main column and sidebar (`build.py`), written
   as a web page (`templates/cv_page.html`) and a one-page A4 PDF via WeasyPrint (`templates/cv.html`). Both share
   `templates/_cv.html` and `templates/static/cv.css`. The web page never gets the phone number.

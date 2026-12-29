@@ -293,6 +293,10 @@ vault/
 
 reveal.js and its plugins load from jsDelivr, pinned to the versions in the plugin's 1.20.0 release and integrity-checked. The plugin's own themes and layout CSS are vendored in `templates/reveal/` (see `VENDOR.md` there) and copied to `_site/static/reveal/` when you have decks. The chalkboard, menu, pointer and timer plugins and the `mattropolis` theme are not included.
 
+## Table of Contents
+
+An article with two or more `#`, `##` or `###` headings gets a table of contents in the left margin on wide screens (1200px and up). It needs no configuration. Each heading also has an `id`, so you can link straight to a section: `## Getting started` is `#getting-started`.
+
 ## Runnable Python
 
 Add `run` to a Python code block to give it a **Run** button:

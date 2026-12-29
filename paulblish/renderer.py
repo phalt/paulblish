@@ -17,6 +17,7 @@ from paulblish.models import Article
 from paulblish.plugins.callouts import callouts_plugin
 from paulblish.plugins.embeds import embeds_plugin
 from paulblish.plugins.highlights import highlights_plugin
+from paulblish.plugins.toc import toc_plugin
 from paulblish.plugins.wikilinks import wikilinks_plugin
 
 _formatter = HtmlFormatter(cssclass="highlight", nowrap=False)
@@ -117,11 +118,13 @@ embeds_plugin(_md)
 highlights_plugin(_md)
 footnote_plugin(_md)
 callouts_plugin(_md)
+toc_plugin(_md)
 
 
 def render(article: Article, path_map: dict[str, str] | None = None, base_url: str = "") -> Article:
-    """Render an article's body_markdown to body_html. Returns the article with body_html populated."""
-    env: dict = {}
+    """Render an article's body_markdown to body_html. Returns the article with body_html and toc populated."""
+    article.toc = []
+    env: dict = {"toc": article.toc}
     if path_map:
         env["path_map"] = path_map
     if base_url:

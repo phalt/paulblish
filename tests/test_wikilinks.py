@@ -92,6 +92,6 @@ class TestWikilinkWithSurroundingMarkdown:
     def test_wikilink_preserves_other_rendering(self):
         md = "# Heading\n\nSome text with [[Simple Article]] and `code`."
         article = render(_make_article(md), path_map=SAMPLE_PATH_MAP)
-        assert "<h1>Heading</h1>" in article.body_html
+        assert '<h1 id="heading">Heading</h1>' in article.body_html
         assert "<code>code</code>" in article.body_html
         assert '<a href="/simple-article/">Simple Article</a>' in article.body_html
