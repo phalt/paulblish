@@ -202,3 +202,20 @@ def test_replies_are_in_date_order_and_need_their_first_comment():
 )
 def test_moderation_labels(labels, moderated):
     assert _js("(p) => js.isModerated(p)", {"did": "did:me", "labels": labels}) is moderated
+
+
+@needs_node
+def test_own_recent_changes_win_over_a_late_index():
+    uri = f"at://{DID}/{COLLECTION}/"
+    old, value = {"uri": uri + "old"}, {"subject": PAGE}
+    recent = [
+        {"uri": uri + "new", "at": 1_000_000, "cid": "c", "value": value},
+        {"uri": uri + "old", "at": 1_000_000},
+        {"uri": uri + "expired", "at": 0, "value": value},
+        {"uri": uri + "elsewhere", "at": 1_000_000, "value": {"subject": "https://example.com/b/"}},
+        {"uri": f"at://{DID}/{HIDE_COLLECTION}/x", "at": 1_000_000, "value": value},
+    ]
+    options = {"collection": COLLECTION, "subject": PAGE, "now": 1_000_001}
+    records = _js("(...a) => js.applyRecent(...a)", [old], recent, options)
+    assert records == [{"uri": uri + "new", "cid": "c", "did": DID, "value": value}]
+    assert _js("(...a) => js.applyRecent(...a)", [old], recent, options | {"did": "did:plc:other"}) == [old]

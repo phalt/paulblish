@@ -10,6 +10,7 @@ const PROFILES = "https://public.api.bsky.app"; // names, avatars, moderation la
 const CONTEXT = 64;
 const MAX_QUOTE = 1000;
 const MAX_TEXT = 3000;
+const RECENT_MS = 10 * 60 * 1000; // how long the index may take to show a change
 const MAX_RECORDS = 500; // per page of the site
 const WIDE = "(min-width: 1200px)"; // room for the margin column, same as the table of contents
 
@@ -72,6 +73,18 @@ export function buildThreads(comments) {
   return [...threads.values()];
 }
 
+// The index can lag behind a reader's own changes. recent is [{ uri, at, cid, value }], without value for a deletion.
+export function applyRecent(records, recent, { collection, subject, did, now }) {
+  const byUri = new Map(records.map((record) => [record.uri, record]));
+  for (const { uri, at, cid, value } of recent) {
+    const [author, type] = uri.slice("at://".length).split("/");
+    if (now - at > RECENT_MS || type !== collection || (did && author !== did)) continue;
+    if (!value) byUri.delete(uri);
+    else if (value.subject === subject) byUri.set(uri, { uri, cid, did: author, value });
+  }
+  return [...byUri.values()];
+}
+
 // Labels an account puts on itself are not moderation
 export function isModerated(profile) {
   return (profile.labels ?? []).some((label) => label.src !== profile.did && !label.neg);
@@ -112,7 +125,16 @@ async function linkedRecords(collection, subject, onlyDid) {
       }
     }),
   );
-  return records.filter(Boolean);
+  const options = { collection, subject, did: onlyDid, now: Date.now() };
+  return applyRecent(records.filter(Boolean), readRecent(), options);
+}
+
+const readRecent = () => JSON.parse(localStorage.getItem("comments-recent") ?? "[]");
+
+function remember(change) {
+  const now = Date.now();
+  const kept = readRecent().filter(({ uri, at }) => uri !== change.uri && now - at <= RECENT_MS);
+  localStorage.setItem("comments-recent", JSON.stringify([...kept, { ...change, at: now }]));
 }
 
 async function loadProfiles(dids) {
@@ -235,11 +257,16 @@ function start(root) {
     }
   }
 
-  const create = (collection, record) =>
-    write("createRecord", collection, {
-      record: { $type: collection, subject, ...record, createdAt: new Date().toISOString() },
-    });
-  const remove = (collection, uri) => write("deleteRecord", collection, { rkey: uri.split("/").pop() });
+  async function create(collection, fields) {
+    const value = { $type: collection, subject, ...fields, createdAt: new Date().toISOString() };
+    const { uri, cid } = await write("createRecord", collection, { record: value });
+    remember({ uri, cid, value });
+    return { uri, cid, did: me.did, value };
+  }
+  async function remove(collection, uri) {
+    await write("deleteRecord", collection, { rkey: uri.split("/").pop() });
+    remember({ uri });
+  }
 
   async function post() {
     const text = draft.text.trim();
@@ -252,11 +279,9 @@ function start(root) {
       const ref = ({ uri, cid }) => ({ uri, cid });
       record.reply = { root: ref(thread.root), parent: ref(thread.replies.at(-1) ?? thread.root) };
     }
-    const { uri, cid } = await create(COLLECTION, record);
-    const value = { subject, ...record, createdAt: new Date().toISOString() };
-    const comment = parseComment({ uri, cid, did: me.did, value }, subject);
+    const comment = parseComment(await create(COLLECTION, record), subject);
     comments.push(comment);
-    active = [comment.root ?? uri];
+    active = [comment.root ?? comment.uri];
     draft = null;
     sessionStorage.removeItem("comments-draft");
     place();
