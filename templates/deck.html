@@ -17,6 +17,10 @@
     <meta property="og:title" content="{{ title | e }}" />
     <meta property="og:description" content="{{ (deck.description or site.description) | e }}" />
     <meta property="og:url" content="{{ site.base_url }}{{ deck.url_path }}" />
+    {% if site.social_image %}
+    <meta property="og:image" content="{{ site.social_image | e }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {% endif %}
     {% if site.emoji_favicon %}
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.emoji_favicon }}</text></svg>">
     {% endif %}

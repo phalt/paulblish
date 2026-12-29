@@ -13,15 +13,16 @@
   <meta property="og:title"       content="{{ page_title }}">
   <meta property="og:description" content="{{ page_description }}">
   <meta property="og:url"         content="{{ page_url }}">
-  {% if site.avatar %}
-  <meta property="og:image"       content="{{ site.base_url }}/assets/{{ site.avatar | basename }}">
+  {% if page_image %}
+  <meta property="og:image"       content="{{ page_image | e }}">
+  <meta property="og:image:alt"   content="{{ page_title | e }}">
   {% endif %}
   <!-- Twitter Card -->
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="{{ 'summary_large_image' if page_image else 'summary' }}">
   <meta name="twitter:title"       content="{{ page_title }}">
   <meta name="twitter:description" content="{{ page_description }}">
-  {% if site.avatar %}
-  <meta name="twitter:image"       content="{{ site.base_url }}/assets/{{ site.avatar | basename }}">
+  {% if page_image %}
+  <meta name="twitter:image"       content="{{ page_image | e }}">
   {% endif %}
   {% if site.emoji_favicon %}
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.emoji_favicon }}</text></svg>">

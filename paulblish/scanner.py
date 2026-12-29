@@ -1,4 +1,5 @@
 import math
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -52,6 +53,17 @@ def _resolve_date(metadata: dict, file_path: Path) -> datetime:
 
 def _resolve_layout(metadata: dict) -> str:
     return str(metadata.get("layout") or "").strip().lower()
+
+
+def _resolve_image(metadata: dict) -> str:
+    """The share image: a path, a URL or an Obsidian link. Unquoted, YAML reads [[pic.png]] as nested lists."""
+    image = metadata.get("image")
+    while isinstance(image, list):
+        image = image[0] if image else None
+    text = str(image or "").strip()
+    if match := re.fullmatch(r"!?\[\[(.+?)\]\]", text):
+        text = match.group(1).split("|")[0].strip()
+    return text
 
 
 def _is_home(file_path: Path, source_dir: Path) -> bool:
@@ -138,6 +150,7 @@ def scan(
             body_markdown=post.content,
             tags=metadata.get("tags") or [],
             description=str(metadata.get("description", "")),
+            image=_resolve_image(metadata),
             is_home=is_home,
             layout=_resolve_layout(metadata),
             comments=metadata.get("comments") is not False,

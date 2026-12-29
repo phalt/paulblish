@@ -1,5 +1,6 @@
 """Tests for Open Graph and Twitter Card meta tag injection (8.3)."""
 
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
@@ -104,32 +105,29 @@ class TestTwitterCard:
 
 
 class TestOGImage:
-    def test_og_image_absent_without_avatar(self, tmp_path):
-        article = _make_article("post")
-        write([article], tmp_path, site=SITE)
+    def test_absent_without_social_image(self, tmp_path):
+        write([_make_article("post")], tmp_path, site=SITE_WITH_AVATAR)
         html = (tmp_path / "post" / "index.html").read_text()
         assert "og:image" not in html
         assert "twitter:image" not in html
+        assert "me.jpg" not in html
 
-    def test_og_image_present_with_avatar(self, tmp_path):
-        article = _make_article("post")
-        write([article], tmp_path, site=SITE_WITH_AVATAR)
+    def test_article_image(self, tmp_path):
+        article = _make_article("post", title='A "quoted" title')
+        article.social_image = "https://example.com/post/social.png"
+        write([article], tmp_path, site=SITE)
         html = (tmp_path / "post" / "index.html").read_text()
-        assert 'property="og:image"' in html
-        assert "me.jpg" in html
+        assert '<meta property="og:image"       content="https://example.com/post/social.png">' in html
+        assert '<meta name="twitter:image"       content="https://example.com/post/social.png">' in html
+        assert 'content="summary_large_image"' in html
+        assert 'content="A &#34;quoted&#34; title"' in html
 
-    def test_twitter_image_present_with_avatar(self, tmp_path):
+    def test_other_pages_use_the_site_image(self, tmp_path):
         article = _make_article("post")
-        write([article], tmp_path, site=SITE_WITH_AVATAR)
-        html = (tmp_path / "post" / "index.html").read_text()
-        assert 'name="twitter:image"' in html
-
-    def test_og_image_uses_basename_only(self, tmp_path):
-        article = _make_article("post")
-        write([article], tmp_path, site=SITE_WITH_AVATAR)
-        html = (tmp_path / "post" / "index.html").read_text()
-        # Should use the basename, not the full path "images/me.jpg"
-        assert "https://example.com/assets/me.jpg" in html
+        article.social_image = "https://example.com/post/social.png"
+        write([article], tmp_path, site=replace(SITE, social_image="https://example.com/social.png"))
+        for page in ("all/index.html", "articles/index.html", "404.html"):
+            assert 'content="https://example.com/social.png"' in (tmp_path / page).read_text()
 
 
 class TestOGListingPages:

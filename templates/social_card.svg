@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  {# The share image of an article (see paulblish/social.py). Colours are the dark palette of style.css. #}
+  <rect width="1200" height="630" fill="#0a0b0e"/>
+  <rect x="28.5" y="28.5" width="1143" height="573" rx="6" fill="#13151a" stroke="#353a44"/>
+  <rect x="28" y="60" width="8" height="66" fill="#5fb39a"/>
+  <g font-family="JetBrains Mono" font-weight="600" font-size="{{ meta_size }}">
+    <text x="80" y="102" fill="#5fb39a">{{ kicker | join | e }}</text>
+    <text x="1120" y="102" fill="#6b717c" text-anchor="end">{{ date | e }}</text>
+    <text x="80" y="562" fill="#cfa94e">{{ tags | e }}</text>
+    <text x="1120" y="562" fill="#6b717c" text-anchor="end">{{ domain | join | e }}</text>
+  </g>
+  <g font-family="JetBrains Mono" font-weight="700" font-size="{{ title_size }}" fill="#e6e8ea">
+    {% for line in title_lines %}
+    <text x="80" y="{{ line.y }}">{{ line.text | e }}</text>
+    {% endfor %}
+  </g>
+  <g font-family="Inter" font-size="{{ summary_size }}" fill="#b4b9c1">
+    {% for line in summary_lines %}
+    <text x="80" y="{{ line.y }}">{{ line.text | e }}</text>
+    {% endfor %}
+  </g>
+</svg>
