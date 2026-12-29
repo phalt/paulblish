@@ -539,6 +539,16 @@ pre code {
     border-radius: 0;
 }
 
+/* === Highlighted lines (hl_lines) === */
+/* The negative margin stretches the band across the block's 1em padding */
+.highlight .hll {
+    display: block;
+    margin: 0 -1em;
+    padding: 0 1em 0 calc(1em - 3px);
+    background: var(--highlight);
+    border-left: 3px solid var(--accent-teal);
+}
+
 /* === Line numbers (Pygments linenos="table") === */
 /* .article-body prefix outranks the article table rules, which would box every cell */
 .article-body .highlighttable {

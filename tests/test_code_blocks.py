@@ -1,5 +1,6 @@
 """Tests for enhanced code block rendering — wrapper, header, copy button, filename, line numbers."""
 
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -93,3 +94,38 @@ class TestLineNumbers:
         article = render(_make_article('```python linenos title="app.py"\nx = 1\n```'))
         assert "highlighttable" in article.body_html
         assert 'class="code-lang">app.py<' in article.body_html
+
+
+class TestHighlightedLines:
+    CODE = "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\n"
+
+    def test_listed_lines_are_marked(self):
+        article = render(_make_article(f'```python hl_lines="2 4"\n{self.CODE}```'))
+        assert article.body_html.count('class="hll"') == 2
+        marked = re.findall(r'<span class="hll">.*?</span>\n', article.body_html, re.S)
+        assert "b" in marked[0] and "d" in marked[1]
+
+    def test_range(self):
+        article = render(_make_article(f'```python hl_lines="2-4"\n{self.CODE}```'))
+        assert article.body_html.count('class="hll"') == 3
+
+    def test_single_quotes_and_mixed(self):
+        article = render(_make_article(f"```python hl_lines='1 3-4'\n{self.CODE}```"))
+        assert article.body_html.count('class="hll"') == 3
+
+    def test_no_option_no_marks(self):
+        article = render(_make_article(f"```python\n{self.CODE}```"))
+        assert 'class="hll"' not in article.body_html
+
+    def test_with_title_linenos_and_run(self):
+        article = render(_make_article(f'```python run title="app.py" linenos hl_lines="1"\n{self.CODE}```'))
+        html = article.body_html
+        assert html.count('class="hll"') == 1
+        assert "highlighttable" in html
+        assert 'class="code-lang">app.py<' in html
+        assert "python-run" in html
+
+    def test_invalid_value_is_ignored(self):
+        article = render(_make_article(f'```python hl_lines="two"\n{self.CODE}```'))
+        assert 'class="hll"' not in article.body_html
+        assert 'class="code-block"' in article.body_html

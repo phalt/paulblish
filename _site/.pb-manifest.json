@@ -19,6 +19,11 @@
     "output": "articles/clientele-updates/index.html",
     "excerpt": "It's been a productive month in the Clientele project. At the time of writing we have just shipped version 1.7.0 and we're preparing the 1.8.0 release. Numbers I've merged 82 pull requests and seen\u2026"
   },
+  "Articles/Clientele and the death of software for humans.md": {
+    "mtime": 1798548664.6370914,
+    "output": "articles/death-of-software-for-humans/index.html",
+    "excerpt": "I released Clientele 4.0 this week. It's the biggest release I've ever done and I'm proud of it. But whilst I was writing the release notes I kept getting stuck on one question: who am I writing this\u2026"
+  },
   "Articles/How I remember stuff.md": {
     "mtime": 1775556876.8565526,
     "output": "articles/remembering-stuff/index.html",

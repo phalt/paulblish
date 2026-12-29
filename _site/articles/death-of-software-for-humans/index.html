@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientele and the death of software for humans — Paul Writes Software</title>
+  
+  <!-- Open Graph -->
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Paul Writes Software">
+  <meta property="og:title"       content="Clientele and the death of software for humans">
+  <meta property="og:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
+  <meta property="og:url"         content="https://paulwrites.software/articles/death-of-software-for-humans/">
+  
+  <meta property="og:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:title"       content="Clientele and the death of software for humans">
+  <meta name="twitter:description" content="Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.">
+  
+  <meta name="twitter:image"       content="https://paulwrites.software/assets/site-logo.jpeg">
+  
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨🏻‍💻</text></svg>">
+  
+  <link rel="stylesheet" href="https://paulwrites.software/static/style.e52bf899.css">
+  <link rel="alternate" type="application/rss+xml" title="Paul Writes Software" href="https://paulwrites.software/feed.xml">
+  
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="https://paulwrites.software/" class="nav-title">Paul Writes Software</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+<div class="nav-links">
+  <a href="https://paulwrites.software/articles/">Articles</a>
+  <a href="https://paulwrites.software/tools/">Tools</a>
+  <a href="https://paulwrites.software/slides/">Slides</a>
+  <a href="https://paulwrites.software/all/">All Pages</a>
+</div>
+
+<div class="social-icons">
+  
+  <a href="https://github.com/phalt" class="social-icon" aria-label="GitHub" rel="noopener noreferrer" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      
+      <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+    </svg>
+  </a>
+  
+  
+  <a href="https://bsky.app/profile/paulwrites.software" class="social-icon" aria-label="Bluesky" rel="noopener noreferrer" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      
+      <path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/>
+    </svg>
+  </a>
+  
+  
+  <a href="mailto:case@hey.com" class="social-icon" aria-label="Email">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      
+      <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+    </svg>
+  </a>
+  
+  
+  <a href="https://ko-fi.com/A6W12AL86B" class="social-icon" aria-label="Ko-fi" rel="noopener noreferrer" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      
+      <path d="M18 8h-1V6H3v9a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-1h1a3 3 0 0 0 0-6zm0 4h-1v-2h1a1 1 0 0 1 0 2zM5 2h2v3H5zm4 0h2v3H9zm4 0h2v3h-2zM2 20h17v2H2z"/>
+    </svg>
+  </a>
+  
+</div>
+
+<label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <rect y="3" width="20" height="2" rx="1"/>
+    <rect y="9" width="20" height="2" rx="1"/>
+    <rect y="15" width="20" height="2" rx="1"/>
+  </svg>
+</label>
+  </nav>
+
+  <main>
+    
+<article>
+  <header class="article-meta">
+    <h1>
+      Clientele and the death of software for humans
+      <button class="copy-url-btn" title="Copy URL to article" aria-label="Copy URL to article">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+      </button>
+    </h1>
+    <script>
+      document.querySelector('.copy-url-btn').addEventListener('click', function() {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          this.classList.add('copied');
+          setTimeout(() => this.classList.remove('copied'), 2000);
+        });
+      });
+    </script>
+    <time datetime="2026-12-29T00:00:00">29 December 2026</time>
+    <span class="reading-time">7 min read</span>
+    
+    <div class="tags">
+      
+        <a href="https://paulwrites.software/tags/Software/" class="tag">Software</a>
+      
+    </div>
+    
+    
+  </header>
+
+  
+  <div class="article-body">
+    <p>I released Clientele 4.0 this week. It's the biggest release I've ever done and I'm proud of it. But whilst I was writing the release notes I kept getting stuck on one question: who am I writing this for now?</p>
+<h2>I built Clientele for people</h2>
+<p>When I <a href="https://paulwrites.software/articles/python-api-clients/">first wrote about Clientele</a>, the whole pitch was developer experience. You write a function, stick a decorator on it, annotate the response type, and you've got an API integration. No fussing with HTTP code or writing serialisation by hand.</p>
+<p>The bit I enjoyed most was making it nice to use. I spent weeks on how the decorator reads and what your editor suggests when you type <code>get_user(</code>.</p>
+<p>I <em>crafted</em> the software.</p>
+<p>When a library feels good to use, it tells you someone has thought hard about it.</p>
+<h2>Nobody reads the code now</h2>
+<p>A couple of days ago Armin Ronacher wrote <a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">Endings and Beginnings</a>, and it says a lot of what I'd been thinking. His argument is that people don't write or review most code any more. Agents do, and we're no longer the thing slowing projects down. At one point he just asks, &quot;Why are we still looking at code?&quot; He also says tools and docs are being rebuilt for agents, to the point where the docs become &quot;terse and unreadable&quot; to a person.</p>
+<p>I read that the day after I finished rewriting all of Clientele's docs. For humans.</p>
+<p>And I agree with him. Coding agents write most of the code that calls APIs now. They wrote most of Clientele 4.0 too. I directed the work and reviewed it, but I didn't type it. So if nobody types <code>get_user(</code> any more, all the care I put into that moment is for a reader who isn't there.</p>
+<h2>What is lost</h2>
+<p>Well crafted software had a flow; it felt like poetry to read and to write.</p>
+<p>Developer experience was a way of being kind to the next developer. A good error message or a clear name saved them time, and a small abstraction meant they could fit the whole thing in their head. An agent doesn't need any of that kindness. It needs less ambiguity and a quick way to check its work.</p>
+<p>Taste used to count for something too. Anyone could make an HTTP client, but making one that felt good took time and judgement, and people noticed. Armin makes the point that when anyone can build impressive software in a weekend, &quot;it hardly impresses.&quot; I think polish goes the same way. If an agent can knock out a pleasant API in an afternoon, a pleasant API doesn't say much about the person who made it any more.</p>
+<p>Open source loses something as well. People used to learn by reading each other's projects. Clientele's library code went from 5,576 lines in 2.0 to 10,662 in 4.0, and agents wrote most of the new half. I honestly doubt a newcomer is going to read through that to learn anything.</p>
+<h2>What's left is still positive</h2>
+<p>Armin also says that checking the work is now the slow part. Agents write code faster than anyone can verify it, so the tools that matter are the ones that catch mistakes early. Strong types and clear contracts do exactly that.</p>
+<p>And that's what Clientele has been doing all along; so I still think there is a reason for me to keep working on it.</p>
+<p>An API integration has a lot of fiddly details: URLs, headers, auth, retries, pagination, parsing and errors. An agent can get all of them right, but it'll write them a little differently every time, and you (or an agent) has to review every one of those differences. Clientele boils all of that down to a function signature. The decorator has the path, the annotation has the response type, and a pydantic model has the contract with the API. Your type checker catches a wrong call before it runs, and pydantic catches a wrong response when it comes back.</p>
+<p>So I think small libraries with good abstractions over complicated things actually get <em>more</em> useful when agents write the code, because the abstraction is small enough to verify. Sure, an agent could write a bespoke client for every API you use. But then you, or another agent, have to check every single one of them.</p>
+<p>The same goes for agents calling APIs themselves. A typed Clientele function with a docstring is already a tool definition. The agent calls <code>search_books(q=&quot;Dune&quot;)</code> and gets a validated model back, rather than a blob of JSON it has to make sense of.</p>
+<p>So Clientele can shift its audience from the developer to the developer's agent, and most of what I built still applies. I just have to accept that the parts I enjoyed most, the parts that were for people, matter less now.</p>
+<h2>What's in 4.0</h2>
+<p>Enough of my thoughts, let's actually talk about what shipped in 4.0, and how Clientele + Pydantic AI is now the perfect combination for building tool integrations in Python!</p>
+<p>The <a href="https://github.com/phalt/clientele/blob/main/CHANGELOG.md#400">changelog</a> has every change, but here are the big ones:</p>
+<ul>
+<li><strong>Server-sent events.</strong> <code>streaming_response=SSE()</code> reads a <code>text/event-stream</code> response as typed events, and reconnects if the connection drops. This is how LLM APIs and MCP servers stream, so you can use it to integrate with them directly. <a href="https://docs.clientele.dev/api-stream/#server-sent-events-sse">Read more about server-sent events</a>.</li>
+<li><strong>WebSockets.</strong> <code>@client.websocket(path)</code> gives you a type for each direction, so your type checker knows what you can send and what you'll get back. <a href="https://docs.clientele.dev/api-websocket/">Read more about WebSockets</a>.</li>
+<li><strong>Security fixes.</strong> I pointed agents at the generator and the runtime and asked them to break things. They found some real bugs. This is one of the best reasons for AI software: it will find and fix big problems for you. Human-written-only software is actually a liability. An OpenAPI document could sneak code into a generated client, and the cache could hand one user's response to another. <a href="https://github.com/phalt/clientele/blob/main/CHANGELOG.md#security">Read the full list of security fixes</a>.</li>
+<li><strong>LLM tools.</strong> A Clientele function already has a name, a docstring and typed parameters, which is everything an agent framework needs to describe a tool to a model. Stick <code>@agent.tool_plain</code> on top of a Clientele decorator and the API call becomes a Pydantic AI tool, with responses validated before the model ever sees them. <a href="https://docs.clientele.dev/api-llm-tools/">Read more about LLM tools</a>.</li>
+</ul>
+<div class="code-block" data-lang="python"><div class="code-header"><span class="code-lang">bookshop.py</span><button class="code-copy-btn" aria-label="Copy code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">clientele</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+<span class="hll"><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic_ai</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span>
+</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">APIClient</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.clientele.dev&quot;</span><span class="p">)</span>
+<span class="hll"><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="s2">&quot;anthropic:claude-opus-5-6&quot;</span><span class="p">)</span>
+</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Book</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">in_stock</span><span class="p">:</span> <span class="nb">bool</span>
+
+
+<span class="hll"><span class="nd">@agent</span><span class="o">.</span><span class="n">tool_plain</span>
+</span><span class="nd">@client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/books&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">search_books</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Book</span><span class="p">],</span> <span class="n">q</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Book</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Search the bookshop by words in the title.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<span class="hll"><span class="nb">print</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">run_sync</span><span class="p">(</span><span class="s2">&quot;Is Dune in stock?&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">output</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>Pydantic AI builds the tool from the function's name, docstring and <code>q: str</code>. It never sees <code>result</code>, because Clientele takes it out of the signature.</p>
+<h2>An API to test against</h2>
+<p>I've also shipped <a href="https://api.clientele.dev">api.clientele.dev</a>, a little bookshop of classic science fiction. It supports everything Clientele does: REST with <code>GET</code>, <code>POST</code>, <code>PUT</code> and <code>DELETE</code>, streams, server-sent events, WebSockets, GraphQL and an MCP endpoint.</p>
+<p>It doesn't store anything. A write returns what a real API would, and the next read has no idea it happened. Every stream and WebSocket ends on its own, and the server sends CORS headers so it works from a browser too. Anyone can point Clientele at it and get real responses back without signing up for anything.</p>
+<p>Honestly, I built it for agents as much as for people. An agent writing a Clientele integration can test it against a real server, with real streams and real errors, instead of writing its own mock. Every pull request to Clientele runs the docs examples against it as well, so the docs stay correct.</p>
+<p><img src="https://paulwrites.software/assets/clientele-example-api-docs.png" alt="clientele-example-api-docs.png"></p>
+<h2>New docs, written for humans</h2>
+<p>I've rewritten all the docs at <a href="https://docs.clientele.dev">docs.clientele.dev</a>. They match the design of <a href="https://clientele.dev">clientele.dev</a> now, and most of the examples have a Run button that calls the example API.</p>
+<p><img src="https://paulwrites.software/assets/clientele-docs-home.png" alt="clientele-docs-home.png"></p>
+<p><img src="https://paulwrites.software/assets/clientele-docs-run.png" alt="clientele-docs-run.png"></p>
+<p>I know an agent is going to read these docs more often than a person will. I wrote them for people anyway. There's also a new guide to <a href="https://docs.clientele.dev/api-llm-tools/">using Clientele functions as LLM tools</a>, and I suspect that's the page agents will read the most.</p>
+<p>As always, if you've got feature requests, bugs or contributions, <a href="https://github.com/phalt/clientele">check out the GitHub project</a>!</p>
+
+  </div>
+
+  <nav class="article-nav">
+    <div class="article-nav-prev">
+      
+      <a href="https://paulwrites.software/articles/gamedev/">← Older: I'm making a game!</a>
+      
+    </div>
+    <div class="article-nav-next">
+      
+    </div>
+  </nav>
+</article>
+
+<script>
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('.code-copy-btn');
+    if (!btn) return;
+    var block = btn.closest('.code-block');
+    var pre = block.querySelector('td.code pre') || block.querySelector('pre');
+    navigator.clipboard.writeText(pre.textContent).then(function() {
+      btn.classList.add('copied');
+      setTimeout(function() { btn.classList.remove('copied'); }, 2000);
+    });
+  });
+</script>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Paul Writes Software — built with <a href="https://github.com/phalt/paulblish">Paulblish</a></p>
+    
+<div class="social-icons">
+  
+  <a href="https://github.com/phalt" class="social-icon" aria-label="GitHub" rel="noopener noreferrer" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      
+      <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+    </svg>
+  </a>
+  
+  
+  <a href="https://bsky.app/profile/paulwrites.software" class="social-icon" aria-label="Bluesky" rel="noopener noreferrer" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      
+      <path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/>
+    </svg>
+  </a>
+  
+  
+  <a href="mailto:case@hey.com" class="social-icon" aria-label="Email">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      
+      <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+    </svg>
+  </a>
+  
+  
+  <a href="https://ko-fi.com/A6W12AL86B" class="social-icon" aria-label="Ko-fi" rel="noopener noreferrer" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      
+      <path d="M18 8h-1V6H3v9a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-1h1a3 3 0 0 0 0-6zm0 4h-1v-2h1a1 1 0 0 1 0 2zM5 2h2v3H5zm4 0h2v3H9zm4 0h2v3h-2zM2 20h17v2H2z"/>
+    </svg>
+  </a>
+  
+</div>
+
+    
+    <p class="kofi">
+      <a href="https://ko-fi.com/A6W12AL86B" class="kofi-button" rel="noopener noreferrer" target="_blank">Support me on Ko-fi</a>
+    </p>
+    
+    <p class="footer-links">
+      <a href="https://paulwrites.software/feed.xml">RSS</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://paulwrites.software/sitemap.xml">Sitemap</a>
+    </p>
+  </footer>
+  
+  
+</body>
+</html>

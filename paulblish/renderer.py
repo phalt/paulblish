@@ -20,9 +20,6 @@ from paulblish.plugins.highlights import highlights_plugin
 from paulblish.plugins.toc import toc_plugin
 from paulblish.plugins.wikilinks import wikilinks_plugin
 
-_formatter = HtmlFormatter(cssclass="highlight", nowrap=False)
-_formatter_linenos = HtmlFormatter(cssclass="highlight", nowrap=False, linenos="table")
-
 _COPY_ICON = (
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
     'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -36,6 +33,18 @@ def _parse_title(attrs: str) -> str | None:
     """Extract title="..." or title='...' from a fenced code info string."""
     m = re.search(r'title=["\']([^"\']+)["\']', attrs)
     return m.group(1) if m else None
+
+
+def _parse_hl_lines(attrs: str) -> list[int]:
+    """hl_lines="2 4-6" -> [2, 4, 5, 6]. A value that isn't numbers and ranges highlights nothing."""
+    m = re.search(r"""hl_lines=(["'])(.*?)\1""", attrs)
+    if not m or not re.fullmatch(r"\s*\d+(-\d+)?(\s+\d+(-\d+)?)*\s*", m.group(2)):
+        return []
+    lines: list[int] = []
+    for part in m.group(2).split():
+        start, _, end = part.partition("-")
+        lines.extend(range(int(start), int(end or start) + 1))
+    return lines
 
 
 def _code_header(label: str) -> str:
@@ -90,7 +99,12 @@ def _highlight(code: str, lang: str, attrs: str) -> str:
 
     title = _parse_title(attrs)
     label = title if title else lang
-    formatter = _formatter_linenos if "linenos" in attrs else _formatter
+    formatter = HtmlFormatter(
+        cssclass="highlight",
+        nowrap=False,
+        linenos="table" if "linenos" in attrs else False,
+        hl_lines=_parse_hl_lines(attrs),
+    )
     highlighted = highlight(code, lexer, formatter)
     # _python.html adds the Run button, so readers without JS (and the feed) get a plain code block
     css_class = "code-block python-run" if _is_runnable(lang, attrs) else "code-block"

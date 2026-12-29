@@ -370,6 +370,21 @@ The code runs in the reader's browser with [Pyodide](https://pyodide.org). It wo
 
 - `input()`, plots and access to the web page are not supported.
 
+## Highlighted Lines
+
+Add `hl_lines` to a code block to highlight some of its lines. Give line numbers and ranges, counted from 1:
+
+````markdown
+```python title="app.py" hl_lines="1 3-4"
+from clientele import api
+client = api.APIClient(base_url="https://api.example.com")
+@client.get("/users/{id}")
+def get_user(result: dict, id: int) -> dict: ...
+```
+````
+
+It works with `title`, `linenos` and `run`. A value that isn't numbers and ranges highlights nothing.
+
 ## CV Pages
 
 A markdown file with `layout: cv` is a CV. `pb build` writes it as a web page in the site chrome, styled as a white A4 sheet with a **Download PDF** link, and as a one-page A4 PDF next to it: `/cv/index.html` and `/cv/Paul-Hallett-CV.pdf` for the example below.

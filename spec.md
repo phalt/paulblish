@@ -169,6 +169,7 @@ class SiteConfig:
 | Highlights | `==text==` | `<mark>text</mark>` | P1 |
 | Fenced code blocks | ` ```python ` | `<pre><code>` with Pygments highlighting | P0 |
 | Runnable Python | ` ```python run ` | Highlighted block with a Run button (executed client-side by [Pyodide](https://pyodide.org)) | P2 |
+| Highlighted lines | ` ```python hl_lines="1 3-4" ` | Those lines wrapped in `<span class="hll">` | P2 |
 | Mermaid blocks | ` ```mermaid ` | `<pre class="mermaid">` (rendered client-side by [Pele](https://pele.run)) | P2 |
 | LaTeX inline | `$E=mc^2$` | `<span class="math">` (KaTeX client-side) | P2 |
 | LaTeX block | `$$\sum_{i=1}^{n}$$` | `<div class="math">` (KaTeX client-side) | P2 |
@@ -1163,6 +1164,7 @@ A collection of high-value improvements and two larger features (light/dark mode
 - [x] **8.18** Table of contents: the h1, h2 and h3 headings of an article, in the left margin on wide screens.
 - [x] **8.19** Comments on highlighted text, stored in readers' AT Protocol accounts, with sign-in in the browser and no server.
 - [x] **8.20** Social cards: a generated share image for every article, or the article's own `image`.
+- [x] **8.21** Highlighted lines: `hl_lines="1 3-4"` on a fenced code block highlights those lines.
 
 **Milestone:** All pages include social sharing meta tags, are discoverable by crawlers, have a working 404, support light/dark theming, large vaults can be rebuilt incrementally in a fraction of the full build time, and the site displays the author's social presence via icons in the nav and footer.
 
@@ -1732,3 +1734,20 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 **Tests:** `tests/test_social.py`, `tests/test_opengraph.py`.
 
 **Documentation:** README "Social Cards" section, `CHANGELOG.md`.
+
+---
+
+#### 8.21 — Highlighted Lines
+
+**What:** `hl_lines="1 3-4"` in a fenced code block's info string highlights those lines. Line numbers count from 1.
+
+**Requirements:**
+
+- The value is line numbers and ranges separated by spaces, in single or double quotes. Any other value highlights nothing.
+- Pygments' `hl_lines` wraps each line in `<span class="hll">`. `style.css` gives it the `--highlight` background and a teal left border.
+- It works with `title`, `linenos` and `run`. The Run and copy buttons read the code's text, so the spans don't change what they get.
+- No new Python dependencies.
+
+**Tests:** `TestHighlightedLines` in `tests/test_code_blocks.py`.
+
+**Documentation:** README "Highlighted Lines" section, `CHANGELOG.md`.

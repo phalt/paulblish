@@ -4,7 +4,14 @@
     <title>Paul Writes Software</title>
     <link>https://paulwrites.software</link>
     <description>Paul Hallett is a software engineer with 15+ years experience working in tech. He builds tools with Python and HTTP. He loves file-over-app, local-first, and smallweb software. He blogs way too much.</description>
-    <lastBuildDate>Sun, 15 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Clientele and the death of software for humans</title>
+      <link>https://paulwrites.software/articles/death-of-software-for-humans/</link>
+      <guid>https://paulwrites.software/articles/death-of-software-for-humans/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>I released Clientele 4.0 this week. It's the biggest release I've ever done and I'm proud of it. But whilst I was writing the release notes I kept getting stuck on one question: who am I writing this…</description>
+    </item>
     <item>
       <title>I'm making a game!</title>
       <link>https://paulwrites.software/articles/gamedev/</link>
@@ -137,13 +144,6 @@
       <guid>https://paulwrites.software/articles/remembering-stuff/</guid>
       <pubDate>Wed, 25 Oct 2023 00:00:00 +0000</pubDate>
       <description>I struggle to remember things. Not everything. I remember the phonetic alphabet (which I need for flying). And I can name nearly every single Pokemon off by heart. I can recite various algorithms and…</description>
-    </item>
-    <item>
-      <title>Hypermedia isn't just for HTML</title>
-      <link>https://paulwrites.software/articles/hypermedia-in-technology/</link>
-      <guid>https://paulwrites.software/articles/hypermedia-in-technology/</guid>
-      <pubDate>Wed, 25 Oct 2023 00:00:00 +0000</pubDate>
-      <description>The concept of Hypermedia is a bit fluffy. It's an abstract concept in computing and information architecture. It deals with the concept of nonlinear connections of information in a computer system.…</description>
     </item>
   </channel>
 </rss>
