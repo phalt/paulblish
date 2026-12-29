@@ -140,6 +140,7 @@ def scan(
             description=str(metadata.get("description", "")),
             is_home=is_home,
             layout=_resolve_layout(metadata),
+            comments=metadata.get("comments") is not False,
             reading_time_minutes=reading_time,
         )
         articles.append(article)

@@ -1,0 +1,333 @@
+/* Comments on highlighted text (spec 8.19) */
+
+::highlight(comment) {
+    background-color: rgb(207 169 78 / 0.22);
+}
+
+::highlight(comment-open) {
+    background-color: rgb(207 169 78 / 0.5);
+    color: #fff;
+}
+
+main:has(> .comments) {
+    position: relative;
+}
+
+.comments-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+}
+
+.comments button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent-teal);
+    font: 600 0.75rem/1.5 var(--font-body);
+    cursor: pointer;
+}
+
+.comments button:hover {
+    text-decoration: underline;
+}
+
+.comments button:disabled {
+    opacity: 0.5;
+}
+
+.comments small {
+    color: var(--text-dim);
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
+}
+
+/* === Threads === */
+.comment-thread {
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* In the right margin, the mirror of the table of contents */
+.comments-layer .comment-thread {
+    position: absolute;
+    left: 100%;
+    width: min(15rem, calc(50vw - 360px - 1.5rem));
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.comments-layer .comment-open {
+    z-index: 1;
+    border-color: var(--accent-amber);
+    cursor: auto;
+}
+
+.comments-layer .comment-thread:not(.comment-open) p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+}
+
+.comment + .comment,
+.comment + .comment-form {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border);
+}
+
+.comment p {
+    margin: 0.2rem 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-hidden {
+    opacity: 0.55;
+}
+
+.comment-author {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.comment-author a {
+    overflow: hidden;
+    color: var(--text-bright);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.comment-author time {
+    flex: none;
+    margin-left: auto;
+    color: var(--text-dim);
+    font-size: 0.7rem;
+}
+
+.comment-author :is(img, i),
+.comment-handle li :is(img, i) {
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: var(--border-strong);
+    color: var(--text-bright);
+    font: 600 0.65rem/1.3rem var(--font-heading);
+    text-align: center;
+}
+
+.comment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.8rem;
+    margin-top: 0.3rem;
+}
+
+.comments .comment-reply {
+    margin-top: 0.5rem;
+}
+
+.comments .comment-error {
+    color: var(--accent-pink);
+    font-size: 0.75rem;
+}
+
+/* === Writing === */
+.comment-form textarea,
+.comment-handle input {
+    width: 100%;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text-bright);
+    font: inherit;
+    resize: vertical;
+}
+
+.comments .comment-primary {
+    padding: 0.15rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent-teal);
+    color: var(--bg);
+}
+
+.comment-sign-in {
+    max-width: 20rem;
+    font-size: 0.8rem;
+}
+
+.comment-handle {
+    position: relative;
+    margin: 0.3rem 0 0.5rem;
+}
+
+.comment-handle ul {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    list-style: none;
+}
+
+.comment-handle li {
+    display: grid;
+    grid-template-columns: 1.3rem 1fr;
+    align-items: center;
+    column-gap: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.comment-handle li > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.comment-handle li > :first-child {
+    grid-row: 1 / 3;
+}
+
+.comment-handle li b {
+    color: var(--text-bright);
+}
+
+.comment-handle li span {
+    color: var(--text);
+    font-size: 0.7rem;
+}
+
+.comment-handle li:hover,
+.comment-handle li[aria-selected="true"] {
+    background: var(--highlight);
+}
+
+.comments .comment-tip {
+    position: absolute;
+    z-index: 2;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent-teal);
+    color: var(--bg);
+    transform: translate(-50%, calc(-100% - 6px));
+}
+
+/* Phones show their own menu at the selection */
+@media (pointer: coarse) {
+    .comments .comment-tip {
+        position: fixed;
+        top: auto !important;
+        bottom: 1.2rem;
+        left: 50% !important;
+        padding: 0.6rem 1.4rem;
+        font-size: 1rem;
+        transform: translateX(-50%);
+    }
+}
+
+/* === Narrow screens === */
+.comments .comment-dot {
+    position: absolute;
+    width: 32px;
+    height: 24px;
+    margin: -5px 0 0 -16px;
+}
+
+.comment-dot b {
+    display: block;
+    width: fit-content;
+    min-width: 14px;
+    margin: 0 auto 10px;
+    padding: 0 4px;
+    border-radius: 7px;
+    background: var(--accent-amber);
+    color: var(--bg);
+    font: 700 10px/14px var(--font-heading);
+}
+
+.comments-sheet {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 40rem;
+    max-height: 70dvh;
+    margin: 0 auto;
+    padding: 1rem 1.2rem 1.4rem;
+    overflow: auto;
+    border: 1px solid var(--border-strong);
+    border-width: 1px 0 0;
+    border-radius: 14px 14px 0 0;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.comments-sheet::backdrop {
+    background: rgb(0 0 0 / 0.5);
+}
+
+.comments-sheet header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.7rem;
+    color: var(--text-bright);
+}
+
+.comments-sheet .comment-thread,
+.comments-sheet .comment-sign-in {
+    font-size: 0.95rem;
+}
+
+/* iOS zooms in on fields with smaller text */
+.comments-sheet :is(textarea, input) {
+    font-size: 16px;
+}
+
+.comments-sheet button {
+    font-size: 0.9rem;
+}
+
+.comments blockquote {
+    margin: 0 0 0.7rem;
+    padding-left: 0.6rem;
+    border-left: 2px solid var(--accent-amber);
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.comment-thread + blockquote {
+    margin-top: 1.4rem;
+}
+
+/* === Below the article === */
+.comments-footer {
+    margin-top: 1.5rem;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+}
+
+.comments-footer h2 {
+    margin: 1.5rem 0 0.8rem;
+    font-size: 1rem;
+}
+
+@media print {
+    .comments {
+        display: none;
+    }
+}

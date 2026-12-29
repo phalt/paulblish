@@ -1,0 +1,13 @@
+{# Comments on highlighted text (spec 8.19). data-site has no https://, so `pb serve` does not rewrite it: a comment
+   always belongs to the published URL. #}
+<link rel="stylesheet" href="{{ site.base_url }}/static/{{ static_url('comments.css') }}">
+<section class="comments" aria-label="Comments"
+  data-site="{{ site.base_url | replace('https://', '', 1) | e }}"
+  data-path="{{ article.url_path | e }}"
+  data-owner="{{ site.comments | e }}"
+  data-auth="{{ site.base_url }}/static/{{ static_url('comments-auth.js') }}">
+  <div class="comments-layer"></div>
+  <div class="comments-footer"></div>
+  <dialog class="comments-sheet" aria-label="Comments"></dialog>
+</section>
+<script type="module" src="{{ site.base_url }}/static/{{ static_url('comments.js') }}"></script>

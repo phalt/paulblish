@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- Comments on highlighted text. Set `comments` to your AT Protocol DID, and readers can select text in an article, sign in with Bluesky or another AT Protocol account, and start a thread. Comments are records in the readers' own accounts (`software.paulwrites.annotation`, see `lexicons/`), so there is no server. Threads show in the right margin, or behind a numbered dot on narrow screens. The site owner can hide comments.
+- Top-level `.js` files in `templates/static/` get a content hash in their name, like stylesheets.
 - Table of contents. Articles with two or more h1, h2 or h3 headings list them in the left margin on windows 1200px or wider, with the current section marked. Headings now have an `id`, so you can link to a section (`/articles/post/#section`).
 - Runnable Python. A ` ```python run ` block gets a Run button that executes it in the reader's browser with [Pyodide](https://pyodide.org) (Python 3.14). Pyodide loads on the first click, only on pages that use it.
 - `llms.txt` support. A published `llms.md` in the root of the source directory becomes [`/llms.txt`](https://llmstxt.org). It stays Markdown: the frontmatter is removed, wikilinks become absolute links, and an optional `{{ articles }}` line becomes a list of your published articles with their descriptions.

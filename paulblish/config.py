@@ -1,3 +1,4 @@
+import re
 import tomllib
 from pathlib import Path
 
@@ -71,9 +72,28 @@ def _validate_and_build(site: dict, source_label: str, **overrides: str) -> Site
         email=site.get("email", ""),
         kofi=site.get("kofi", ""),
         emoji_favicon=site.get("emoji_favicon", ""),
+        comments=_comments_owner(site.get("comments"), base_url, source_label),
         slides_directory=_slides_directory(site.get("slides_directory")),
         slides_css=_slides_css(site.get("slides_css")),
     )
+
+
+def _comments_owner(value, base_url: str, source_label: str) -> str:
+    """The owner's DID. Handles are refused, because they can move to another account."""
+    owner = str(value or "").strip()
+    if not owner:
+        return ""
+    if not re.fullmatch(r"did:(plc:[a-z2-7]{24}|web:[A-Za-z0-9.-]+)", owner):
+        raise SystemExit(
+            f"Error: 'comments' in {source_label} must be your AT Protocol DID, not '{owner}'\n"
+            '       It looks like "did:plc:" and 24 letters and digits. Find yours at https://pdsls.dev'
+        )
+    if not re.fullmatch(r"https://[^/:]+(/.*)?", base_url):
+        raise SystemExit(
+            f"Error: 'comments' in {source_label} needs a base_url with https:// and no port, not '{base_url}'\n"
+            "       AT Protocol sign-in does not work without it."
+        )
+    return owner
 
 
 def _slides_directory(value) -> str:

@@ -3,6 +3,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
+from paulblish.comments import SCOPE
 from paulblish.models import Article, SiteConfig
 
 DEFAULT_TEMPLATES = Path(__file__).parent.parent / "templates"
@@ -125,6 +126,16 @@ def render_404(
     env = _create_env(templates_dir, static_files=static_files)
     template = env.get_template("404.html")
     return template.render(site=site, **_og_context(site))
+
+
+def render_comments_sign_in(
+    site: SiteConfig,
+    templates_dir: Path | None = None,
+    static_files: dict[str, str] | None = None,
+) -> str:
+    """Render the page that readers return to after they sign in to comment."""
+    env = _create_env(templates_dir, static_files=static_files)
+    return env.get_template("comments_sign_in.html").render(site=site, scope=SCOPE, **_og_context(site))
 
 
 def render_all_pages(

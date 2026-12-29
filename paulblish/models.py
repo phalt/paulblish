@@ -30,6 +30,7 @@ class Article:
     toc: list[Heading] = field(default_factory=list)
     is_home: bool = False
     layout: str = ""
+    comments: bool = True
     reading_time_minutes: int = 0
     assets: list[Path] = field(default_factory=list)
     prev_article: Article | None = field(default=None)
@@ -49,6 +50,8 @@ class SiteConfig:
     email: str = ""
     kofi: str = ""
     emoji_favicon: str = ""
+    # DID of the site owner. Set: articles have comments on highlighted text, and this account can hide them
+    comments: str = ""
     # Slide decks (Advanced Slides format): source folder, and site-wide stylesheets for every deck
     slides_directory: str = "slides"
     slides_css: list[str] = field(default_factory=list)
