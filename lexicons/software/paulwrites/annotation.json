@@ -1,0 +1,48 @@
+{
+  "lexicon": 1,
+  "id": "software.paulwrites.annotation",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A comment on a passage of a web page, or a reply to one.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["subject", "text", "createdAt"],
+        "properties": {
+          "subject": {
+            "type": "string",
+            "format": "uri",
+            "description": "Canonical URL of the page. Replies have it too, so one lookup finds a page's threads."
+          },
+          "target": {
+            "type": "ref",
+            "ref": "#quote",
+            "description": "The passage. Present on the first comment of a thread, absent on replies."
+          },
+          "reply": { "type": "ref", "ref": "#replyRef" },
+          "text": { "type": "string", "minLength": 1, "maxLength": 30000, "maxGraphemes": 3000 },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    },
+    "quote": {
+      "type": "object",
+      "description": "A W3C TextQuoteSelector. Runs of whitespace are single spaces.",
+      "required": ["exact"],
+      "properties": {
+        "exact": { "type": "string", "minLength": 1, "maxLength": 10000, "maxGraphemes": 1000 },
+        "prefix": { "type": "string", "maxLength": 1000, "maxGraphemes": 100 },
+        "suffix": { "type": "string", "maxLength": 1000, "maxGraphemes": 100 }
+      }
+    },
+    "replyRef": {
+      "type": "object",
+      "required": ["root", "parent"],
+      "properties": {
+        "root": { "type": "ref", "ref": "com.atproto.repo.strongRef" },
+        "parent": { "type": "ref", "ref": "com.atproto.repo.strongRef" }
+      }
+    }
+  }
+}

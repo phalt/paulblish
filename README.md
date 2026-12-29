@@ -125,6 +125,7 @@ github      = ""   # optional — GitHub profile URL
 bluesky     = ""   # optional — Bluesky profile URL
 email       = ""   # optional — email address
 kofi        = ""   # optional — Ko-fi page ID, e.g. "A6W12AL86B"
+comments    = ""   # optional — your AT Protocol DID, turns on comments
 ```
 
 ### Method 2: `Home.md` frontmatter
@@ -158,6 +159,7 @@ kofi: ""     # optional
 | `bluesky` | no | Bluesky profile URL — icon in nav and footer |
 | `email` | no | Email address — `mailto:` icon in nav and footer |
 | `kofi` | no | Ko-fi page ID (the part after `ko-fi.com/`) — coffee icon in nav and footer, plus a "Support me on Ko-fi" button in the footer. No Ko-fi JavaScript is loaded. |
+| `comments` | no | Your AT Protocol DID, e.g. `did:plc:…`. Turns on comments on highlighted text. See [Comments](#comments). |
 | `slides_directory` | no | Folder of slide decks (default `slides`). Read from `Home.md` frontmatter even when you use `site.toml`. See [Slide Decks](#slide-decks). |
 | `slides_css` | no | Stylesheet path(s) added to every deck: one path, comma-separated, or a list. Read from `Home.md` frontmatter even when you use `site.toml`. |
 
@@ -296,6 +298,27 @@ reveal.js and its plugins load from jsDelivr, pinned to the versions in the plug
 ## Table of Contents
 
 An article with two or more `#`, `##` or `###` headings gets a table of contents in the left margin on wide screens (1200px and up). It needs no configuration. Each heading also has an `id`, so you can link straight to a section: `## Getting started` is `#getting-started`.
+
+## Comments
+
+Readers can select text in an article and comment on it. They sign in with Bluesky or another AT Protocol account, and each comment is stored in the reader's own account. You need no server and no database.
+
+To turn comments on, set `comments` to your DID in the [site configuration](#site-configuration). A DID is the permanent ID of your account. To find it, search for your handle on [pdsls.dev](https://pdsls.dev). `base_url` must start with `https://`.
+
+```toml
+comments = "did:plc:abcdefghijklmnopqrstuvwx"
+```
+
+- **Wide windows** show the threads in the right margin. Narrower windows show a numbered dot under the text.
+- **Hide a comment:** sign in below any article with the account in `comments`. Each comment then has a Hide button. You still see hidden comments, and you can show them again.
+- **Moderation:** new comments show immediately. Comments from accounts with a Bluesky moderation label do not show.
+- **Edited articles:** when the text of a comment is no longer in the article, the thread moves below the article.
+- **One article without comments:** add `comments: false` to its frontmatter.
+- **Moved articles:** comments belong to the URL of the article. If the URL changes, they do not show.
+
+To try it locally, run `pb serve` and open `http://127.0.0.1:8000`, not `localhost`. Comments that you post there are real, and belong to the published URL.
+
+Reading uses three public services: [Constellation and Slingshot](https://www.microcosm.blue/), which are community projects, and the Bluesky API. If one is down, the article shows a short message in place of comments.
 
 ## Runnable Python
 

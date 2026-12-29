@@ -7,6 +7,7 @@ from rich.console import Console
 from rich.markup import escape
 
 from paulblish.assets import collect_assets, copy_assets
+from paulblish.comments import has_comments_templates
 from paulblish.config import load_config
 from paulblish.cv.build import CV_LAYOUT, NotACVError, cv_from_article, load_cv, pdf_output_path, render_cv, write_pdf
 from paulblish.linker import build_path_map
@@ -92,6 +93,9 @@ def build(
         _error(console, e.code)
         raise SystemExit(1) from None
     console.print(f"[cyan]Config:[/] {escape(config_source)} {PICKED}")
+    if config.comments and templates_dir and not has_comments_templates(templates_dir):
+        config.comments = ""
+        console.print(f"  {WARNING} [yellow]comments are off: the custom templates have no comments files[/]")
 
     # Load manifest for incremental builds (empty dicts if doing a full build)
     manifest: dict[str, float] = load_manifest(output_dir) if incremental else {}

@@ -1,7 +1,9 @@
 import hashlib
+import json
 import shutil
 from pathlib import Path
 
+from paulblish.comments import METADATA_FILE, SIGN_IN_DIR, client_metadata
 from paulblish.cv.build import cv_output_path, pdf_output_path, render_cv_page, write_pdf
 from paulblish.feed import generate_feed
 from paulblish.models import CV, Article, Deck, SiteConfig
@@ -11,6 +13,7 @@ from paulblish.templating import (
     render_404,
     render_all_pages,
     render_article,
+    render_comments_sign_in,
     render_section_listing,
     render_slides_index,
     render_tag_page,
@@ -18,7 +21,7 @@ from paulblish.templating import (
 
 DEFAULT_TEMPLATES = Path(__file__).parent.parent / "templates"
 
-HASHED_STATIC_EXTENSIONS = {".css"}
+HASHED_STATIC_EXTENSIONS = {".css", ".js"}
 
 
 def _hashed_name(path: Path) -> str:
@@ -146,6 +149,9 @@ def write(
 
     # Write robots.txt
     written.append(write_robots(output_dir, site))
+
+    # Comments: the sign-in page and the file that identifies the site to AT Protocol servers
+    written.extend(write_comments(output_dir, site, templates_dir=templates_dir, static_files=static_files))
 
     # Write 404 page
     written.append(write_404(output_dir, site, templates_dir=templates_dir, static_files=static_files))
@@ -314,6 +320,26 @@ def write_404(
     return path
 
 
+def write_comments(
+    output_dir: Path,
+    site: SiteConfig,
+    templates_dir: Path | None = None,
+    static_files: dict[str, str] | None = None,
+) -> list[Path]:
+    """Write the OAuth client metadata and the sign-in page, or remove them when comments are off."""
+    metadata_path = output_dir / METADATA_FILE
+    page_path = output_dir / SIGN_IN_DIR / "index.html"
+    if not site.comments:
+        metadata_path.unlink(missing_ok=True)
+        if page_path.exists():
+            shutil.rmtree(page_path.parent)
+        return []
+    page_path.parent.mkdir(parents=True, exist_ok=True)
+    metadata_path.write_text(json.dumps(client_metadata(site), indent=2) + "\n")
+    page_path.write_text(render_comments_sign_in(site, templates_dir=templates_dir, static_files=static_files))
+    return [metadata_path, page_path]
+
+
 def write_robots(output_dir: Path, site: SiteConfig) -> Path:
     """Write robots.txt to the output root. Allows all crawlers and links to sitemap."""
     content = f"User-agent: *\nAllow: /\n\nSitemap: {site.base_url}/sitemap.xml\n"
@@ -325,8 +351,6 @@ def write_robots(output_dir: Path, site: SiteConfig) -> Path:
 
 def write_build_meta(output_dir: Path, base_url: str) -> Path:
     """Write .pb-meta.json to the output dir so pb serve can rewrite base_url for local preview."""
-    import json
-
     path = output_dir / ".pb-meta.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"base_url": base_url}))

@@ -1161,6 +1161,7 @@ A collection of high-value improvements and two larger features (light/dark mode
 - [x] **8.16** `public/` folder: files copied unchanged to the site root, replacing generated files.
 - [x] **8.17** Runnable Python: ` ```python run ` blocks get a Run button that executes them in the browser with [Pyodide](https://pyodide.org).
 - [x] **8.18** Table of contents: the h1, h2 and h3 headings of an article, in the left margin on wide screens.
+- [x] **8.19** Comments on highlighted text, stored in readers' AT Protocol accounts, with sign-in in the browser and no server.
 
 **Milestone:** All pages include social sharing meta tags, are discoverable by crawlers, have a working 404, support light/dark theming, large vaults can be rebuilt incrementally in a fraction of the full build time, and the site displays the author's social presence via icons in the nav and footer.
 
@@ -1662,3 +1663,45 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 **Tests:** `tests/test_toc.py`.
 
 **Documentation:** README "Table of Contents" section, `CHANGELOG.md`.
+
+---
+
+#### 8.19 — Comments on Highlighted Text
+
+**What:** Readers select text in an article and start a thread on it. They sign in with an AT Protocol account, and each comment is a record in that account. The site stays static.
+
+**Build:**
+
+- `comments` in the site configuration is the owner's DID. Empty (the default) means no comments. A value that is not a DID, or a `base_url` without `https://`, exits with code 1. `comments: false` in frontmatter turns them off for one article.
+- `article.html` includes `_comments.html`. The home page, listings, CVs and slide decks have no comments.
+- `paulblish/comments.py` holds the OAuth client metadata, written to `/oauth-client-metadata.json`. Its URL is the client id. `/comments-sign-in/` is the redirect page and is not in the sitemap. Both are removed when comments are off.
+- Custom templates without the comments files turn comments off, with a warning.
+- No new Python dependencies.
+
+**Records** (`lexicons/`):
+
+- `software.paulwrites.annotation`: `subject` (canonical article URL), `text`, `createdAt`, and either `target` (the quote, with up to 64 characters before and after it) or `reply` (`root` and `parent`). Replies also have `subject`, so one lookup finds every thread on a page.
+- `software.paulwrites.annotationHide`: `subject` and `annotation` (the hidden comment). Only records in the owner's account count.
+
+**Reading** (`templates/static/comments.js`):
+
+- Constellation lists the records that link to the article URL, Slingshot returns them, and the public Bluesky API gives names, avatars and labels. Reading stops after about 500 records.
+- If any lookup fails, no comments show and a message says so. A hidden comment must never show because a lookup failed.
+- Records are untrusted: each is validated, and text is only ever set as `textContent`.
+- Comments from accounts with a moderation label, or with no Bluesky profile, show only to their author.
+- A quote is matched exactly, with runs of whitespace as one space, and never against buttons, embedded tools or program output. The context picks between repeated passages. A quote that is missing or still ambiguous goes in a list below the article.
+- Highlights use the CSS Custom Highlight API, so the article's HTML does not change.
+- From 1200px, threads are in the right margin, the mirror of the table of contents. Below that, a numbered dot opens them in a sheet.
+
+**Writing:**
+
+- `comments-auth.js` loads only to sign in or write. It is bundled from `vendor/comments-auth/` and committed, not loaded from a CDN, because it holds the session.
+- Readers are asked only for permission to create and delete `annotation` records. The owner is also asked for `annotationHide`.
+- The handle field suggests accounts while typing. A draft survives the sign-in, and is posted only when the reader clicks Post.
+- Sessions last two weeks at most, the AT Protocol limit for sites without a server.
+
+**Not supported:** editing a comment, notifications, and comments on an article's old URL after it moves.
+
+**Tests:** `tests/test_comments.py`. The tests of `comments.js` need Node.js and are skipped without it.
+
+**Documentation:** README "Comments" section, `CHANGELOG.md`.

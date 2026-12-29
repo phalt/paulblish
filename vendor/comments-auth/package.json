@@ -1,0 +1,15 @@
+{
+  "name": "comments-auth",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild auth.js --bundle --minify --format=esm --target=es2022 --legal-comments=none --outfile=../../templates/static/comments-auth.js"
+  },
+  "dependencies": {
+    "@atcute/identity-resolver": "3.0.2",
+    "@atcute/oauth-browser-client": "7.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

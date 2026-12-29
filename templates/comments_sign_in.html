@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Signing in — {{ site.title }}{% endblock %}
+
+{% block content %}
+{# Readers come here from their AT Protocol server, then go back to the article #}
+<meta name="robots" content="noindex">
+<p id="sign-in-status" role="status">Signing you in…</p>
+<script type="module">
+  const auth = await import("{{ site.base_url }}/static/{{ static_url('comments-auth.js') }}");
+  const site = "https://{{ site.base_url | replace('https://', '', 1) }}";
+  const back = sessionStorage.getItem("comments-return") ?? "/";
+  try {
+    auth.configure(site, "{{ scope }}");
+    const did = await auth.finish();
+    // comments.js replaces the DID with the handle when it loads the profile
+    localStorage.setItem("comments-account", JSON.stringify({ did, handle: did }));
+    location.replace(new URL(back, location.origin).origin === location.origin ? back : "/");
+  } catch (error) {
+    console.error(error);
+    const status = document.getElementById("sign-in-status");
+    const link = document.createElement("a");
+    link.href = back;
+    link.textContent = "Go back to the article";
+    status.replaceChildren("The sign-in did not finish. ", link, " and try again.");
+  }
+</script>
+{% endblock %}

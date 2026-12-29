@@ -57,6 +57,9 @@
     </div>
   </nav>
 </article>
+{% if site.comments and article.comments %}
+{% include "_comments.html" %}
+{% endif %}
 {% if 'code-copy-btn' in article.body_html %}
 <script>
   document.addEventListener('click', function(e) {

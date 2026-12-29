@@ -1,0 +1,20 @@
+{
+  "lexicon": 1,
+  "id": "software.paulwrites.annotationHide",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "Hides a comment on a page. A site obeys only the records in its owner's account.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["subject", "annotation", "createdAt"],
+        "properties": {
+          "subject": { "type": "string", "format": "uri", "description": "Canonical URL of the page." },
+          "annotation": { "type": "string", "format": "at-uri", "description": "The hidden comment." },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}
