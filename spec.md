@@ -1687,6 +1687,7 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 
 - Constellation lists the records that link to the article URL, Slingshot returns them, and the public Bluesky API gives names, avatars and labels. Reading stops after about 500 records.
 - If any lookup fails, no comments show and a message says so. A hidden comment must never show because a lookup failed.
+- The index can lag. The browser remembers its own changes for 10 minutes and applies them to what the index returns, so a new comment stays and a deleted one does not come back. Other readers wait for the index.
 - Records are untrusted: each is validated, and text is only ever set as `textContent`.
 - Comments from accounts with a moderation label, or with no Bluesky profile, show only to their author.
 - A quote is matched exactly, with runs of whitespace as one space, and never against buttons, embedded tools or program output. The context picks between repeated passages. A quote that is missing or still ambiguous goes in a list below the article.
