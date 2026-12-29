@@ -1,11 +1,16 @@
 /* Comments on highlighted text (spec 8.19) */
 
+/* Everything about comments is this colour, and nothing else on the site is */
+:root {
+    --comment: #a78bfa;
+}
+
 ::highlight(comment) {
-    background-color: rgb(207 169 78 / 0.22);
+    background-color: rgb(167 139 250 / 0.24);
 }
 
 ::highlight(comment-open) {
-    background-color: rgb(207 169 78 / 0.5);
+    background-color: rgb(167 139 250 / 0.5);
     color: #fff;
 }
 
@@ -25,7 +30,7 @@ main:has(> .comments) {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--accent-teal);
+    color: var(--comment);
     font: 600 0.75rem/1.5 var(--font-body);
     cursor: pointer;
 }
@@ -45,33 +50,24 @@ main:has(> .comments) {
 }
 
 /* === Hints === */
-.comments-hint {
-    color: var(--text-bright);
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-}
-
-.comments-hint::before {
-    content: "·";
-    margin: 0 0.5rem;
-    color: var(--text);
-}
-
-@media (max-width: 640px) {
-    .comments-hint:not([hidden]) {
-        display: block;
-    }
-
-    .comments-hint::before {
-        content: none;
-    }
+.comments-hint:not([hidden]) {
+    display: inline-flex;
+    vertical-align: -3px;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: 0.75rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background: var(--comment);
+    color: var(--bg);
+    font: 700 0.85rem/1.6 var(--font-heading);
 }
 
 .comments-hint button {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--accent-teal);
+    color: inherit;
     font: inherit;
     cursor: pointer;
 }
@@ -80,18 +76,26 @@ main:has(> .comments) {
     text-decoration: underline;
 }
 
+@media (max-width: 640px) {
+    .comments-hint:not([hidden]) {
+        display: flex;
+        width: fit-content;
+        margin: 0.5rem 0 0;
+    }
+}
+
 /* In the padding between the text and the margin */
 .comments .comment-add {
     display: none;
     position: absolute;
     right: 0;
     padding: 0.25rem 0.2rem;
+    color: var(--comment);
     line-height: 0;
-    opacity: 0.7;
 }
 
 .comments .comment-add:hover {
-    opacity: 1;
+    color: var(--text-bright);
 }
 
 @media (hover: hover) {
@@ -120,7 +124,7 @@ main:has(> .comments) {
 
 .comments-layer .comment-open {
     z-index: 1;
-    border-color: var(--accent-amber);
+    border-color: var(--comment);
     cursor: auto;
 }
 
@@ -213,7 +217,7 @@ main:has(> .comments) {
 .comments .comment-primary {
     padding: 0.15rem 0.7rem;
     border-radius: var(--radius-sm);
-    background: var(--accent-teal);
+    background: var(--comment);
     color: var(--bg);
 }
 
@@ -272,7 +276,7 @@ main:has(> .comments) {
 
 .comment-handle li:hover,
 .comment-handle li[aria-selected="true"] {
-    background: var(--highlight);
+    background: rgb(167 139 250 / 0.16);
 }
 
 .comments .comment-tip {
@@ -280,7 +284,7 @@ main:has(> .comments) {
     z-index: 2;
     padding: 0.3rem 0.7rem;
     border-radius: var(--radius-sm);
-    background: var(--accent-teal);
+    background: var(--comment);
     color: var(--bg);
     transform: translate(-50%, calc(-100% - 6px));
 }
@@ -313,7 +317,7 @@ main:has(> .comments) {
     margin: 0 auto 10px;
     padding: 0 4px;
     border-radius: 7px;
-    background: var(--accent-amber);
+    background: var(--comment);
     color: var(--bg);
     font: 700 10px/14px var(--font-heading);
 }
@@ -361,7 +365,7 @@ main:has(> .comments) {
 .comments blockquote {
     margin: 0 0 0.7rem;
     padding-left: 0.6rem;
-    border-left: 2px solid var(--accent-amber);
+    border-left: 2px solid var(--comment);
     color: var(--text-dim);
     font-size: 0.85rem;
 }

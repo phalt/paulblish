@@ -197,6 +197,9 @@ function quoteFromSelection(body) {
 
 // === Interface ===
 
+const ICON =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></svg>';
+
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
@@ -647,7 +650,8 @@ function start(root) {
     if (!hint) return;
     const count = placed.reduce((sum, thread) => sum + 1 + thread.replies.length, 0);
     hint.hidden = false;
-    hint.replaceChildren(
+    hint.innerHTML = ICON;
+    hint.append(
       count
         ? button(`${count} ${count === 1 ? "comment" : "comments"}`, () => {
             const [first] = placed;
@@ -735,8 +739,7 @@ function start(root) {
   // Beside the paragraph under the mouse
   const add = el("button", { type: "button", className: "comment-add", title: "Comment on this", hidden: true });
   add.setAttribute("aria-label", "Comment on this paragraph");
-  add.innerHTML =
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></svg>';
+  add.innerHTML = ICON;
   root.append(add);
   let hovered = null;
   body.addEventListener("mouseover", (event) => {
