@@ -47,11 +47,17 @@ def _code_header(label: str) -> str:
 
 
 _EMBED_KEYWORDS = frozenset({"embed", "embedded"})
+_PYTHON_LANGS = frozenset({"python", "python3", "py"})
 
 
 def _is_embed(lang: str, attrs: str) -> bool:
     """True for ```html embed (and ```html embedded, the spelling used in older docs)."""
     return lang == "html" and not _EMBED_KEYWORDS.isdisjoint(attrs.split())
+
+
+def _is_runnable(lang: str, attrs: str) -> bool:
+    """True for ```python run. A "run" inside the title doesn't count."""
+    return lang in _PYTHON_LANGS and "run" in re.sub(r"""title=(["']).*?\1""", "", attrs).split()
 
 
 def _html_embed(code: str, attrs: str) -> str:
@@ -85,7 +91,9 @@ def _highlight(code: str, lang: str, attrs: str) -> str:
     label = title if title else lang
     formatter = _formatter_linenos if "linenos" in attrs else _formatter
     highlighted = highlight(code, lexer, formatter)
-    return f'<div class="code-block" data-lang="{lang}">{_code_header(label)}{highlighted}</div>'
+    # _python.html adds the Run button, so readers without JS (and the feed) get a plain code block
+    css_class = "code-block python-run" if _is_runnable(lang, attrs) else "code-block"
+    return f'<div class="{css_class}" data-lang="{lang}">{_code_header(label)}{highlighted}</div>'
 
 
 def _render_fence(self: RendererHTML, tokens: Sequence[Token], idx: int, options: OptionsDict, env: EnvType) -> str:

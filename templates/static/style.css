@@ -379,6 +379,56 @@ pre code {
     opacity: 0.6;
 }
 
+/* Run button and output of ```python run blocks (built by _python.html) */
+.code-run-btn {
+    margin-left: auto;
+    margin-right: 0.75rem;
+    padding: 0.1rem 0.6rem;
+    background: none;
+    border: 1px solid var(--accent-teal);
+    border-radius: var(--radius-sm);
+    color: var(--accent-teal);
+    font: inherit;
+    cursor: pointer;
+}
+
+.code-run-btn:hover,
+.code-run-btn:focus-visible {
+    background: var(--accent-teal);
+    color: var(--bg);
+}
+
+.code-output {
+    padding: 0.75rem 1em;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.code-output[hidden],
+.code-output :empty {
+    display: none;
+}
+
+.code-output-status {
+    color: var(--text-dim);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+}
+
+.article-body .code-output pre {
+    max-height: 24rem;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    background: none;
+    border: none;
+    border-radius: 0;
+}
+
+.code-output-err {
+    color: var(--accent-pink);
+}
+
 .code-copy-btn {
     display: inline-flex;
     align-items: center;

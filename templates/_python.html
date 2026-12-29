@@ -1,0 +1,152 @@
+{# Runs ```python run blocks with Pyodide. Python lives in a Web Worker, so a slow snippet can't freeze the
+   page and Stop can end it. Nothing is downloaded until the first Run. Blocks on a page share one session. #}
+<script type="text/plain" id="python-worker">
+  import { loadPyodide } from "{{ pyodide_url }}";
+
+  const MAX_OUTPUT = 100000; // characters per run, so an endless print loop can't fill the page
+  const FILENAME = "snippet.py";
+  let current, left;
+
+  function send(type, text) { postMessage({ id: current, type, text }); }
+
+  function output(type, text) {
+    if (left <= 0) return;
+    send(type, text.slice(0, left));
+    left -= text.length;
+    if (left <= 0) send("err", "\n[output truncated]\n");
+  }
+
+  function stream(type) {
+    const decoder = new TextDecoder();
+    return {
+      isatty: false,
+      write(bytes) {
+        output(type, decoder.decode(bytes, { stream: true }));
+        return bytes.length;
+      },
+    };
+  }
+
+  // Drop Pyodide's own frames, which come before the first frame of the snippet
+  function cleanTraceback(message) {
+    const lines = message.split("\n");
+    const first = lines.findIndex((line) => line.includes(`File "${FILENAME}"`));
+    return first > 1 ? [lines[0], ...lines.slice(first)].join("\n") : message;
+  }
+
+  async function boot() {
+    const py = await loadPyodide();
+    py.setStdout(stream("out"));
+    py.setStderr(stream("err"));
+    // Line-buffered, so prints appear while the code runs. Like the REPL, show the last expression.
+    // Set up in a separate namespace, so snippets start with a clean one.
+    const setup = py.toPy({});
+    py.runPython(`
+import sys
+sys.stdout.reconfigure(line_buffering=True)
+sys.stderr.reconfigure(line_buffering=True)
+
+async def _pb_run(code, filename):
+    import __main__
+    from pyodide.code import eval_code_async
+    try:
+        sys.displayhook(await eval_code_async(code, __main__.__dict__, filename=filename))
+    finally:
+        sys.stdout.flush()
+        sys.stderr.flush()
+`, { globals: setup });
+    return { py, run: setup.get("_pb_run") };
+  }
+
+  let runtime;
+  async function execute({ id, code }) {
+    current = id;
+    left = MAX_OUTPUT;
+    try {
+      send("status", "Loading Python…");
+      const { py, run } = await (runtime ??= boot());
+      await py.loadPackagesFromImports(code, { messageCallback() {}, errorCallback: (text) => output("err", text + "\n") });
+      send("status", "Running…");
+      await run(code, FILENAME);
+    } catch (error) {
+      left = Math.max(left, 10000); // always show why it failed
+      output("err", cleanTraceback(error.message ?? String(error)));
+    }
+    send("done");
+  }
+
+  // One at a time, in the order they were clicked
+  let queue = Promise.resolve();
+  onmessage = ({ data }) => { queue = queue.then(() => execute(data)); };
+</script>
+<script>
+  (function() {
+    var worker = null, blocks = [], active = new Set();
+
+    function startWorker() {
+      var source = document.getElementById('python-worker').textContent;
+      var url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+      worker = new Worker(url, { type: 'module' });
+      worker.onmessage = function(e) { blocks[e.data.id].receive(e.data); };
+      // The worker script itself failed, e.g. the CDN is unreachable
+      worker.onerror = function() { stopWorker('Could not load Python.'); };
+    }
+
+    // Ending the worker is the only way to interrupt Python. It also ends the page's session.
+    function stopWorker(reason) {
+      worker.terminate();
+      worker = null;
+      Array.from(active).forEach(function(block) {
+        block.receive({ type: 'err', text: reason + '\n' });
+        block.receive({ type: 'done' });
+      });
+    }
+
+    document.querySelectorAll('.code-block.python-run').forEach(function(element, id) {
+      var source = (element.querySelector('td.code pre') || element.querySelector('pre')).textContent;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-run-btn';
+      button.textContent = 'Run';
+      element.querySelector('.code-copy-btn').before(button);
+
+      var panel = document.createElement('div');
+      panel.className = 'code-output';
+      panel.hidden = true;
+      panel.setAttribute('role', 'status');
+      var status = document.createElement('span');
+      status.className = 'code-output-status';
+      var out = document.createElement('pre');
+      panel.append(status, out);
+      element.append(panel);
+
+      var block = blocks[id] = {
+        receive: function(message) {
+          if (message.type === 'status') {
+            status.textContent = message.text;
+          } else if (message.type === 'done') {
+            active.delete(block);
+            button.textContent = 'Run';
+            status.textContent = out.textContent ? '' : 'Done, no output.';
+          } else {
+            var span = document.createElement('span');
+            span.className = 'code-output-' + message.type;
+            span.textContent = message.text;
+            out.append(span);
+          }
+        }
+      };
+
+      button.addEventListener('click', function() {
+        if (active.has(block)) return stopWorker('Stopped. Python was reset.');
+        if (!worker) startWorker();
+        active.add(block);
+        out.textContent = '';
+        status.textContent = 'Waiting…';
+        panel.hidden = false;
+        button.textContent = 'Stop';
+        worker.postMessage({ id: id, code: source });
+      });
+    });
+  })();
+</script>

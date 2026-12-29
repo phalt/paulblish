@@ -168,6 +168,7 @@ class SiteConfig:
 | Callouts | `> [!note] Title` | `<div class="callout callout-note">` | P1 |
 | Highlights | `==text==` | `<mark>text</mark>` | P1 |
 | Fenced code blocks | ` ```python ` | `<pre><code>` with Pygments highlighting | P0 |
+| Runnable Python | ` ```python run ` | Highlighted block with a Run button (executed client-side by [Pyodide](https://pyodide.org)) | P2 |
 | Mermaid blocks | ` ```mermaid ` | `<pre class="mermaid">` (rendered client-side by [Pele](https://pele.run)) | P2 |
 | LaTeX inline | `$E=mc^2$` | `<span class="math">` (KaTeX client-side) | P2 |
 | LaTeX block | `$$\sum_{i=1}^{n}$$` | `<div class="math">` (KaTeX client-side) | P2 |
@@ -1158,6 +1159,7 @@ A collection of high-value improvements and two larger features (light/dark mode
 - [x] **8.14** CV pages: a `layout: cv` file becomes a web page in the site chrome and a one-page A4 PDF (WeasyPrint), with sidebar sections, a PDF-only phone number, and `pb pdf` for bespoke CVs.
 - [x] **8.15** `llms.txt`: a published `llms.md` at the source root becomes `/llms.txt`, with wikilinks resolved and an optional `{{ articles }}` list.
 - [x] **8.16** `public/` folder: files copied unchanged to the site root, replacing generated files.
+- [x] **8.17** Runnable Python: ` ```python run ` blocks get a Run button that executes them in the browser with [Pyodide](https://pyodide.org).
 
 **Milestone:** All pages include social sharing meta tags, are discoverable by crawlers, have a working 404, support light/dark theming, large vaults can be rebuilt incrementally in a fraction of the full build time, and the site displays the author's social presence via icons in the nav and footer.
 
@@ -1616,3 +1618,26 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 **Tests:** `tests/test_public.py`.
 
 **Documentation:** README "Public Files" section, `CHANGELOG.md`.
+
+---
+
+#### 8.17 — Runnable Python
+
+**What:** A ` ```python run ` block (also `py` and `python3`) gets a **Run** button. The code runs in the reader's browser with [Pyodide](https://pyodide.org), CPython compiled to WebAssembly. Nothing runs at build time and there is no server.
+
+**Requirements:**
+
+- The renderer only adds the class `python-run` to the normal `code-block`. `title` and `linenos` still work. `run` inside a title does not count.
+- `base.html` includes `_python.html` only on pages with a runnable block (articles, tools and `Home.md`). It adds the button and output panel, so without JavaScript the block is plain highlighted code. In slide decks and CVs `run` has no effect.
+- Pyodide loads from the pinned `PYODIDE_URL` on the first click, never on page load. It is about 6 MB. A module import in a worker can't carry an integrity hash.
+- Python runs in a Web Worker. The button becomes **Stop** during a run; Stop ends the worker, which also resets the session.
+- Blocks on a page share one session and run one at a time, in click order.
+- Output shows stdout, stderr, the value of the last expression (like the REPL) and tracebacks without Pyodide's own frames. It is cut at 100,000 characters per run.
+- Imports of packages that Pyodide ships (numpy, pandas, …) are installed automatically. Other pure-Python packages need `await micropip.install("name")`.
+- No new Python dependencies.
+
+**Not supported:** editing the code, `input()`, plots, and access to the page (`js.document`), because a worker has no DOM.
+
+**Tests:** `tests/test_python_run.py`.
+
+**Documentation:** README "Runnable Python" section, `CHANGELOG.md`.
