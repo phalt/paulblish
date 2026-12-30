@@ -480,23 +480,13 @@ Future additions (tag index, RSS icon) can be added to the nav bar, but v1 ships
 
 When `Home.md` is rendered as the site index page, the template includes two additional elements **above** the `Home.md` body content:
 
-**1. ASCII Art Banner**
+**1. Site Title**
 
-A pre-formatted ASCII art rendering of the word "Hello" is displayed at the top of the home page inside a `<pre class="ascii-banner">` block. This is hardcoded in the home page template (not in the markdown file). Example:
-
-```
- _   _      _ _
-| | | | ___| | | ___
-| |_| |/ _ \ | |/ _ \
-|  _  |  __/ | | (_) |
-|_| |_|\___|_|_|\___/
-```
-
-The ASCII art uses the monospace heading font and muted teal colour (`#5e9e91`). It is purely decorative and should be wrapped in an `aria-hidden="true"` attribute for accessibility.
+`<p class="home-title">` shows `site.title` in the lettering of article titles (`--font-title`, red with a cream outline). It is as large as the space beside the avatar allows, on a phone too. It is not a heading, because `Home.md` has its own.
 
 **2. Author Avatar**
 
-If `site.avatar` is configured in `site.toml`, a square image is rendered below the ASCII banner and above the page content:
+If `site.avatar` is configured in `site.toml`, a square image is rendered beside the site title and above the page content:
 
 ```html
 <div class="home-avatar">

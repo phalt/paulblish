@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 
 - New theme, Night Flight: a painted 1980s anime sky with a slowly turning planet, a ship with a flickering engine, a space station in the footer, race-team lettering and cut-corner panels. It covers articles, listings, tools, comments, callouts and social cards. The pictures don't move for readers who ask for reduced motion. The names of the colour variables have not changed, so tools in your articles take the new colours. After the upgrade, run a full build (without `--incremental`).
+- The home page shows the site title in large lettering. It replaces the block-character banner, which was fixed in the template.
 - New vendored fonts: Dela Gothic One, Zen Dots and Saira (from Fontsource, SIL Open Font License). Inter and JetBrains Mono stay for the CV and for code.
 
 ## [Unreleased]
