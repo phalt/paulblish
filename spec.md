@@ -200,59 +200,58 @@ Resolution rules:
 
 ### 5.4 Syntax Highlighting
 
-Fenced code blocks with a language identifier are highlighted at build time using **Pygments**. The output uses CSS classes (not inline styles) so the colour scheme is controlled by the site stylesheet. The Pygments theme must complement the cyberpunk colour palette (see §6.1).
+Fenced code blocks with a language identifier are highlighted at build time using **Pygments**. The output uses CSS classes (not inline styles) so the colour scheme is controlled by the site stylesheet. The Pygments theme must complement the colour palette (see §6.1).
 
 ---
 
 ## 6. Theme & Templates
 
-### 6.1 Visual Design: Cyberpunk Brutalist
+### 6.1 Visual Design: Night Flight
 
-The site uses a **cyberpunk / brutalist web 2.0** aesthetic inspired by the muted, worn tones of Cyberpunk 2077's UI — Night City grime, not arcade neon. The following design constraints apply:
+The site looks like a painted sky from 1980s space anime, mixed with cyberpunk: race-team lettering and cut-corner cockpit panels on deep indigo. The HTML has no theme markup. The look is CSS, fonts and pictures only.
 
 **Colour palette:**
 
 | Role | Variable | Hex | Usage |
 |---|---|---|---|
-| Background | `--bg` | `#0a0b0e` | Page background |
-| Surface | `--surface` | `#13151a` | Code blocks, callout backgrounds, tool pads |
-| Border | `--border` | `#262a31` | Dividers, borders |
-| Strong border | `--border-strong` | `#353a44` | Form control edges inside tools |
-| Primary text | `--text` | `#b4b9c1` | Body text, readable at length |
-| Bright text | `--text-bright` | `#e6e8ea` | Headings, article titles, emphasis |
-| Dim text | `--text-dim` | `#6b717c` | Code comments |
-| Teal | `--accent-teal` | `#5fb39a` | Primary accent: links, nav highlights, tool controls |
-| Amber | `--accent-amber` | `#cfa94e` | Secondary accent: tags, tool results |
-| Pink | `--accent-pink` | `#d0607a` | Dead wikilinks, errors, danger callouts |
-| Rose | `--accent-rose` | `#7a3b4e` | Decorative only: too dark for text |
-| Green | `--accent-green` | `#6bcb77` | Tip/success callouts |
-| Yellow | `--accent-yellow` | `#f5c451` | Warning callouts, highlights |
-| Subtle highlight | `--highlight` | `#14241f` | Hover backgrounds, active states |
+| Background | `--bg` | `#110c26` | Page background, and text on cream, red, amber and teal |
+| Surface | `--surface` | `#1d1640` | Code blocks, callouts, tools |
+| Raised surface | `--surface-raised` | `#2f2660` | Header strips, list rows |
+| Border | `--border` | `#3b3266` | Dividers |
+| Strong border | `--border-strong` | `#8176ab` | Form control edges inside tools |
+| Primary text | `--text` | `#ddd6e6` | Body text, readable at length |
+| Bright text | `--text-bright` | `#fff4e0` | Cream: headings, tags, and the fill of whatever is selected or current |
+| Dim text | `--text-dim` | `#aca2c4` | Code comments, dates |
+| Red | `--accent-red` | `#f2452f` | Page titles, buttons |
+| Teal | `--accent-teal` | `#5fe0d2` | Links, tool controls |
+| Amber | `--accent-amber` | `#ffc23c` | Small headings, tool results |
+| Pink | `--accent-pink` | `#ff8f9f` | Dead wikilinks, errors |
+| Green | `--accent-green` | `#b9e36a` | Tip and success callouts |
+| Highlight | `--highlight` | `#3a2a4c` | Highlighted lines, hover backgrounds |
 
-Every colour in `style.css` comes from these variables, including the styles for embedded tools. The neutrals and the brighter teal and amber lean slightly towards the [rundot.dev](https://rundot.dev) palette.
+`--accent-yellow` is the same as `--accent-amber`: tools in published articles use the name. Every colour of the embedded tools comes from these variables. Violet (`--comment` in `comments.css`) is only for comments.
 
-Accent colours are used sparingly for interactive elements and structural markers — never for body text. The overall feel should evoke dusty neon signage seen through rain, not a rave.
+**Typography** (vendored in `templates/static/fonts/`):
 
-**Typography:**
+- Page titles and h2: Dela Gothic One (`--font-title`). Page titles are red with a cream outline.
+- Small headings, navigation and other UI: Zen Dots (`--font-heading`).
+- Body text: Saira (`--font-body`), 17px and up. Code: JetBrains Mono (`--font-mono`).
 
-- Headings and UI elements: monospace font stack (`'JetBrains Mono', 'Fira Code', 'Courier New', monospace`).
-- Body text: sans-serif (`'Inter', 'system-ui', sans-serif`). Size 16–18px, line-height 1.6–1.7 for readability.
+**Pictures and motion** (`templates/static/images/`):
 
-**Layout:**
+- `sky` is behind the top of every page, `sky-phone` replaces it up to 640px. The planet turns slowly.
+- `kestrel.webp` is the ship above the title: four frames of the same drawing, in which only the engine flame differs.
+- `station` is behind the footer: a turning ring station.
+- Each moving picture is an animated AVIF, a loop without a visible seam, on top of a WebP of its first frame. The WebP shows while the AVIF loads, and in browsers that can't play it.
+- Nothing moves with `prefers-reduced-motion: reduce`. The AVIF files are then not loaded.
+- The footer has `content-visibility: auto`, so its picture loads when the footer comes near the window.
 
-- Brutalist grid sensibility. Visible 1px borders. Boxes (code blocks, tools, callouts) use `--radius` / `--radius-sm`; tags and the avatar stay square. Generous use of whitespace.
-- Max content width ~720px for article text.
+**Layout and components:**
 
-**Component styles:**
-
-- **Links:** Teal (`--accent-teal`), no underline by default, underline on hover. Visited links use a slightly desaturated variant.
-- **Code blocks:** Surface background (`--surface`), monospace text. Syntax highlighting via Pygments using a palette-aligned theme (e.g. `monokai` with adjusted token colours).
-- **Tags:** Small bordered pills with amber text and border (`--accent-amber`).
-- **Callouts:** Surface-coloured boxes with a muted teal left border.
-- **Article metadata block:** Clearly separated from body text with a border-top or distinct surface background.
-- **Dead wikilinks:** Pink (`--accent-pink`), dashed underline, to indicate a broken link without being distracting.
-
-The design must remain **readable first**. The cyberpunk aesthetic is expressed through colour choices, typography, and structural elements — not through illegibility, excessive animation, or visual noise.
+- Reading comes first, on a phone as much as on a desktop. Text stands on `--bg` or on a surface, not on the bright parts of the sky.
+- Max content width 760px (`--main-width`).
+- Code blocks, tools and callouts are panels without their top right and bottom left corners (`--cut`). Buttons use `--cut-small`, tags lean (`--lean`).
+- Three leaning stripes in red, amber and teal (`--livery`) mark h2 headings, the site title and tools.
 
 ### 6.2 Templating Engine
 
@@ -505,7 +504,7 @@ If `site.avatar` is configured in `site.toml`, a square image is rendered below 
 </div>
 ```
 
-The avatar is displayed as a square image (e.g. 120×120px), styled with a 1px border in the muted teal accent colour. No border-radius — sharp corners, consistent with the brutalist aesthetic.
+The avatar is displayed as a square image (e.g. 120×120px), with two cut corners and a red shadow.
 
 If `site.avatar` is not configured, the avatar section is simply omitted — no placeholder, no broken image.
 
@@ -1165,6 +1164,7 @@ A collection of high-value improvements and two larger features (light/dark mode
 - [x] **8.19** Comments on highlighted text, stored in readers' AT Protocol accounts, with sign-in in the browser and no server.
 - [x] **8.20** Social cards: a generated share image for every article, or the article's own `image`.
 - [x] **8.21** Highlighted lines: `hl_lines="1 3-4"` on a fenced code block highlights those lines.
+- [x] **8.22** Night Flight theme: a new look for all pages and social cards, in CSS, fonts and pictures only (see §6.1).
 
 **Milestone:** All pages include social sharing meta tags, are discoverable by crawlers, have a working 404, support light/dark theming, large vaults can be rebuilt incrementally in a fraction of the full build time, and the site displays the author's social presence via icons in the nav and footer.
 
@@ -1723,6 +1723,7 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 - `paulblish/social.py` owns the feature. It fills `templates/social_card.svg` (1200×630) with the site title, article title, summary, tags, date and domain. Social sites do not accept SVG, so the card is saved as PNG, `social.png`, next to the page.
 - The summary is `description`, or the opening paragraphs of the body.
 - The PNG is drawn with [resvg](https://github.com/linebender/resvg) and the vendored fonts, so the same input gives the same file on every machine. System fonts are used only for characters that the vendored fonts lack (emoji, Japanese).
+- `templates/social_card.webp` is the picture behind the text: the sky, planet and ship of the site. The SVG links to it by file name, relative to the default templates.
 - Text is wrapped in Python, because SVG has no line wrapping. The title shrinks to fit three lines, then is cut with an ellipsis.
 - Frontmatter `image` replaces the card: a vault path, an Obsidian link or a URL. A vault SVG is converted to `social.png`; other files are copied to `/assets/`. A missing or invalid file gives a build warning and the generated card.
 - Pages that are not articles use one site card, `/social.png`, or the `image` of `Home.md`. `avatar` is only shown on the home page.

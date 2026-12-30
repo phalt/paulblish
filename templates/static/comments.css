@@ -2,16 +2,16 @@
 
 /* Everything about comments is this colour, and nothing else on the site is */
 :root {
-    --comment: #a78bfa;
+    --comment: #c4a1ff;
 }
 
 ::highlight(comment) {
-    background-color: rgb(167 139 250 / 0.24);
+    background-color: rgb(166 120 255 / 0.36);
 }
 
 ::highlight(comment-open) {
-    background-color: rgb(167 139 250 / 0.5);
-    color: #fff;
+    background-color: #c4a1ff; /* var() does not work here in every browser */
+    color: #110c26;
 }
 
 main:has(> .comments) {
@@ -31,7 +31,7 @@ main:has(> .comments) {
     border: 0;
     background: none;
     color: var(--comment);
-    font: 600 0.75rem/1.5 var(--font-body);
+    font: 600 0.82rem/1.5 var(--font-body);
     cursor: pointer;
 }
 
@@ -45,7 +45,7 @@ main:has(> .comments) {
 
 .comments small {
     color: var(--text-dim);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
     overflow-wrap: anywhere;
 }
 
@@ -57,10 +57,9 @@ main:has(> .comments) {
     gap: 0.4rem;
     margin-left: 0.75rem;
     padding: 0.1rem 0.6rem;
-    border-radius: var(--radius-sm);
-    background: var(--comment);
-    color: var(--bg);
-    font: 700 0.85rem/1.6 var(--font-heading);
+    background: var(--bg);
+    color: var(--comment);
+    font: 400 0.85rem/1.6 var(--font-heading);
 }
 
 .comments-hint button {
@@ -106,25 +105,25 @@ main:has(> .comments) {
 
 /* === Threads === */
 .comment-thread {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     line-height: 1.5;
 }
 
 /* In the right margin, the mirror of the table of contents */
 .comments-layer .comment-thread {
     position: absolute;
-    left: 100%;
-    width: min(15rem, calc(50vw - 360px - 1.5rem));
-    padding: 0.7rem 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    left: calc(100% + 0.75rem);
+    width: min(15rem, calc(50vw - var(--main-width) / 2 - 1.5rem));
+    padding: 0.8rem 0.9rem 1rem;
+    /* A cut corner without a clip path, which would hide the list of accounts at sign-in */
+    background: linear-gradient(45deg, transparent 9px, var(--card, var(--surface)) 9.5px);
+    border-top: 4px solid var(--comment);
     cursor: pointer;
 }
 
 .comments-layer .comment-open {
     z-index: 1;
-    border-color: var(--comment);
+    --card: color-mix(in srgb, var(--comment) 14%, var(--surface));
     cursor: auto;
 }
 
@@ -170,7 +169,7 @@ main:has(> .comments) {
     flex: none;
     margin-left: auto;
     color: var(--text-dim);
-    font-size: 0.7rem;
+    font-size: 0.76rem;
 }
 
 .comment-author :is(img, i),
@@ -178,7 +177,6 @@ main:has(> .comments) {
     flex: none;
     width: 1.3rem;
     height: 1.3rem;
-    border-radius: 50%;
     background: var(--border-strong);
     color: var(--text-bright);
     font: 600 0.65rem/1.3rem var(--font-heading);
@@ -276,7 +274,7 @@ main:has(> .comments) {
 
 .comment-handle li:hover,
 .comment-handle li[aria-selected="true"] {
-    background: rgb(167 139 250 / 0.16);
+    background: rgb(196 161 255 / 0.16);
 }
 
 .comments .comment-tip {
@@ -313,13 +311,13 @@ main:has(> .comments) {
 .comment-dot b {
     display: block;
     width: fit-content;
-    min-width: 14px;
+    min-width: 18px;
     margin: 0 auto 10px;
     padding: 0 4px;
-    border-radius: 7px;
+    border-radius: 9px;
     background: var(--comment);
     color: var(--bg);
-    font: 700 10px/14px var(--font-heading);
+    font: 700 11px/18px var(--font-heading);
 }
 
 .comments-sheet {
@@ -330,9 +328,8 @@ main:has(> .comments) {
     margin: 0 auto;
     padding: 1rem 1.2rem 1.4rem;
     overflow: auto;
-    border: 1px solid var(--border-strong);
-    border-width: 1px 0 0;
-    border-radius: 14px 14px 0 0;
+    border: 0;
+    border-top: 6px solid var(--comment);
     background: var(--surface);
     color: var(--text);
 }
@@ -383,7 +380,7 @@ main:has(> .comments) {
 
 .comments-footer h2 {
     margin: 1.5rem 0 0.8rem;
-    font-size: 1rem;
+    font-size: 1.1rem;
 }
 
 @media print {

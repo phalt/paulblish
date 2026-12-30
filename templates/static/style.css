@@ -1,40 +1,63 @@
-/* Paulblish — Cyberpunk Brutalist Theme */
+/* Paulblish — Night Flight theme: a painted 1980s anime sky, race-team lettering and cockpit panels */
 
 /* === Fonts === */
 /* latin-ext is a separate family: same-family + unicode-range broke "Māori" in WeasyPrint (see cv.css) */
-@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Inter Ext"; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-ext-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/inter-latin-400-italic.woff2) format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); }
-@font-face { font-family: "Inter Ext"; font-weight: 600; font-display: swap; src: url(fonts/inter-latin-ext-600-normal.woff2) format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url(fonts/inter-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Saira"; font-weight: 400; font-display: swap; src: url(fonts/saira-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Saira Ext"; font-weight: 400; font-display: swap; src: url(fonts/saira-latin-ext-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Saira"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/saira-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Saira"; font-weight: 600; font-display: swap; src: url(fonts/saira-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Saira Ext"; font-weight: 600; font-display: swap; src: url(fonts/saira-latin-ext-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Zen Dots"; font-weight: 400; font-display: swap; src: url(fonts/zen-dots-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Zen Dots Ext"; font-weight: 400; font-display: swap; src: url(fonts/zen-dots-latin-ext-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Dela Gothic One"; font-weight: 400; font-display: swap; src: url(fonts/dela-gothic-one-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Dela Gothic One Ext"; font-weight: 400; font-display: swap; src: url(fonts/dela-gothic-one-latin-ext-400-normal.woff2) format("woff2"); }
+/* Only the kana that this file draws. For other words, subset the font again (see DelaGothicOne-OFL.txt). */
+@font-face { font-family: "Dela Gothic One Kana"; font-weight: 400; font-display: swap; src: url(fonts/dela-gothic-one-kana-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 600; font-display: swap; src: url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 700; font-display: swap; src: url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
 
 /* === Palette === */
 :root {
-    /* Neutrals: cool near-blacks and greys */
-    --bg: #0a0b0e;
-    --surface: #13151a;
-    --border: #262a31;
-    --border-strong: #353a44;
-    --text: #b4b9c1;
-    --text-bright: #e6e8ea;
-    --text-dim: #6b717c;
-    /* Accents: teal is the primary (links, controls), amber the secondary (tags, results) */
-    --accent-teal: #5fb39a;
-    --accent-amber: #cfa94e;
-    --accent-rose: #7a3b4e; /* too dark for text on --bg: use --accent-pink */
-    --accent-pink: #d0607a;
-    --accent-green: #6bcb77;
-    --accent-yellow: #f5c451;
-    --highlight: #14241f;
-    --radius: 6px;
-    --radius-sm: 4px;
-    --font-heading: "JetBrains Mono", "Fira Code", "Courier New", monospace;
-    --font-body: "Inter", "Inter Ext", "system-ui", sans-serif;
+    color-scheme: dark;
+    --bg: #110c26; /* also the text colour on cream, red, yellow and teal */
+    --surface: #1d1640;
+    --surface-raised: #2f2660;
+    --border: #3b3266;
+    --border-strong: #8176ab;
+    --text: #ddd6e6;
+    --text-bright: #fff4e0; /* cream: also the fill of whatever is selected or current */
+    --text-dim: #aca2c4;
+    /* Red is for titles and buttons, teal for links and controls, amber for small headings and results */
+    --accent-red: #f2452f;
+    --accent-amber: #ffc23c;
+    --accent-yellow: var(--accent-amber);
+    --accent-teal: #5fe0d2;
+    --accent-pink: #ff8f9f;
+    --accent-green: #b9e36a;
+    --highlight: #3a2a4c;
+    --radius: 0px;
+    --radius-sm: 0px;
+    --font-title: "Dela Gothic One", "Dela Gothic One Ext", "Dela Gothic One Kana", "Arial Black", sans-serif;
+    --font-heading: "Zen Dots", "Zen Dots Ext", "Saira", sans-serif;
+    --font-body: "Saira", "Saira Ext", "system-ui", sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+    /* Clip paths: a panel or a button without its top right and bottom left corners, and a leaning tag */
+    --cut: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    --cut-small: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+    --lean: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    /* Three leaning stripes, like the paint on a racing ship */
+    --livery: linear-gradient(
+        108deg,
+        transparent 6%,
+        var(--accent-red) 6.5% 32%,
+        transparent 32.5% 37%,
+        var(--accent-amber) 37.5% 63%,
+        transparent 63.5% 68%,
+        var(--accent-teal) 68.5% 94%,
+        transparent 94.5%
+    );
+    --main-width: 760px;
 }
 
 /* === Reset === */
@@ -50,9 +73,17 @@
 html {
     font-size: 17px;
     line-height: 1.65;
+    -webkit-text-size-adjust: 100%; /* iOS enlarges some blocks when the phone turns sideways */
+}
+
+/* The sky and the ship may reach past the edge of the window */
+html,
+body {
+    overflow-x: clip;
 }
 
 body {
+    position: relative;
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-body);
@@ -63,10 +94,10 @@ body {
 
 main {
     flex: 1;
-    max-width: 720px;
+    max-width: var(--main-width);
     width: 100%;
     margin: 0 auto;
-    padding: 2rem 1.5rem;
+    padding: 2.5rem 2.5rem 3rem;
 }
 
 /* === Typography === */
@@ -81,20 +112,41 @@ h6 {
     line-height: 1.3;
     margin-top: 1.5em;
     margin-bottom: 0.5em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
 }
 
 h1 {
-    font-size: 1.8rem;
+    font-family: var(--font-title);
+    font-size: clamp(2.2rem, 1.3rem + 4vw, 4rem);
+    font-weight: 400;
+    line-height: 1.12;
 }
 h2 {
-    font-size: 1.4rem;
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.25;
 }
 h3 {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--accent-amber);
 }
 
 p {
     margin-bottom: 1em;
+}
+
+p,
+li {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-amber);
+    outline-offset: 2px;
 }
 
 /* === Links === */
@@ -108,7 +160,7 @@ a:hover {
 }
 
 a:visited {
-    color: color-mix(in srgb, var(--accent-teal) 80%, var(--bg));
+    color: var(--accent-teal);
 }
 
 /* === Dead wikilinks === */
@@ -118,10 +170,123 @@ a:visited {
     text-decoration-style: dashed;
 }
 
+/* === Sky: a painted sky behind the top of every page, with a ship above the title ===
+   sky.avif is the same picture with the planet turning, a loop of 60 seconds. It lies on top of the still
+   picture, which shows until the loop has loaded, and in browsers that can't play it. */
+body::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 37rem;
+    background:
+        linear-gradient(rgb(17 12 38 / 0) 45%, rgb(17 12 38 / 0.8) 80%, var(--bg)),
+        url(images/sky.webp) 60% 0 / max(128vw, 1500px) auto no-repeat,
+        url(images/sky.webp) 60% 0 / max(128vw, 1500px) auto no-repeat;
+}
+
+.article-meta,
+.home,
+:is(.listing, .not-found) {
+    position: relative;
+}
+
+:is(.article-meta, .home, .listing, .not-found)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -1rem;
+    left: 53%;
+    width: min(34rem, 68vw);
+    aspect-ratio: 1000 / 347;
+    background: url(images/kestrel.webp) 0 0 / 100% 400% no-repeat; /* four frames, only the flame differs */
+    pointer-events: none;
+}
+
+.article-meta::before {
+    top: 0;
+    left: 45%;
+}
+
+.home::before {
+    top: -3rem;
+    left: 23%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body::before {
+        background-image:
+            linear-gradient(rgb(17 12 38 / 0) 45%, rgb(17 12 38 / 0.8) 80%, var(--bg)),
+            image-set(url(images/sky.avif) type("image/avif"), url(images/sky.webp) type("image/webp")),
+            url(images/sky.webp);
+    }
+
+    :is(.article-meta, .home, .listing, .not-found)::before {
+        animation:
+            fly-in 1.1s cubic-bezier(0.1, 0.8, 0.2, 1) backwards,
+            flame 0.44s steps(4, jump-none) infinite;
+    }
+
+    @keyframes flame {
+        to {
+            background-position-y: 100%;
+        }
+    }
+
+    @keyframes fly-in {
+        from {
+            transform: translate(-60vw, 21vw);
+        }
+    }
+}
+
+@media (max-width: 1199px) {
+    :is(.article-meta, .listing, .not-found)::before {
+        left: auto;
+        right: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    body::before {
+        height: 34rem;
+        background:
+            linear-gradient(rgb(17 12 38 / 0) 40%, var(--bg) 92%),
+            url(images/sky-phone.webp) 80% 0 / auto 36rem no-repeat,
+            url(images/sky-phone.webp) 80% 0 / auto 36rem no-repeat;
+    }
+
+    :is(.article-meta, .listing, .not-found)::before {
+        top: 1rem;
+        width: 20rem;
+    }
+
+    .home::before {
+        top: -1rem;
+        left: 20%;
+    }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+    body::before {
+        background-image:
+            linear-gradient(rgb(17 12 38 / 0) 40%, var(--bg) 92%),
+            image-set(url(images/sky-phone.avif) type("image/avif"), url(images/sky-phone.webp) type("image/webp")),
+            url(images/sky-phone.webp);
+    }
+}
+
+@media print {
+    body::before,
+    :is(.article-meta, .home, .listing, .not-found)::before,
+    .site-footer {
+        display: none;
+    }
+}
+
 /* === Navigation === */
 .site-nav {
     font-family: var(--font-heading);
-    border-bottom: 1px solid var(--border);
     padding: 1rem 1.5rem;
     display: flex;
     gap: 1.5rem;
@@ -129,60 +294,141 @@ a:visited {
 }
 
 .site-nav a {
-    color: var(--text);
-    font-size: 0.9rem;
+    color: var(--text-bright);
+    font-size: 0.85rem;
+    white-space: nowrap;
 }
 
 .site-nav a:hover {
-    color: var(--accent-teal);
+    color: var(--accent-amber);
     text-decoration: none;
 }
 
 .site-nav .nav-title {
-    color: var(--text-bright);
-    font-size: 1rem;
-    font-weight: bold;
+    padding: 0.65rem 1.6rem;
+    background: var(--bg);
+    font-size: 0.95rem;
+    clip-path: var(--cut-small);
+}
+
+.site-nav .nav-title::before {
+    content: "";
+    display: inline-block;
+    width: 2.1em;
+    height: 0.8em;
+    margin-right: 0.8em;
+    background: var(--livery);
+}
+
+.site-nav .nav-title:hover {
+    background: var(--text-bright);
+    color: var(--bg);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.6rem;
+}
+
+/* The links fit on a phone, so the menu button of _nav.html is not needed */
+.nav-toggle-input,
+.nav-toggle-label {
+    display: none;
+}
+
+/* The icons are in the footer too */
+@media (max-width: 960px) {
+    .site-nav .social-icons {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-nav {
+        flex-wrap: wrap;
+        gap: 0;
+        padding: 0;
+    }
+
+    .site-nav .nav-title {
+        width: 100%;
+        padding: 0.9rem 1.25rem;
+        font-size: 0.9rem;
+        clip-path: none;
+    }
+
+    .nav-links {
+        justify-content: space-between;
+        column-gap: 0.5rem;
+        width: 100%;
+        padding: 0 1.25rem;
+        background: rgb(17 12 38 / 0.75);
+    }
+
+    .nav-links a {
+        padding: 0.85rem 0;
+        font-size: clamp(0.66rem, 3.4vw, 0.78rem);
+    }
+}
+
+/* === Page titles: red with a thick cream outline === */
+.article-meta h1,
+:is(.listing, .not-found) h1,
+.home > .article-body > h1:first-child {
+    color: var(--accent-red);
+    -webkit-text-stroke: 0.17em var(--text-bright);
+    paint-order: stroke fill; /* the outline goes behind the letters */
+    filter: drop-shadow(3px 4px 0 var(--bg));
+}
+
+:is(.listing, .not-found) {
+    padding-top: 6rem;
+}
+
+:is(.listing, .not-found) h1 {
+    margin: 0 0 0.7em;
+}
+
+@media (max-width: 640px) {
+    :is(.listing, .not-found) {
+        padding-top: 7rem;
+    }
 }
 
 /* === Article metadata === */
 .article-meta {
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 1.5rem;
-    margin-bottom: 2rem;
+    padding-top: 9.5rem; /* room for the ship */
+    margin-bottom: 2.75rem;
+    color: var(--text-bright);
 }
 
 .article-meta h1 {
-    margin-top: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
+    margin: 0 0 0.45em;
 }
 
+/* Follows the last word of the title */
 .copy-url-btn {
     display: inline-flex;
-    align-items: center;
+    vertical-align: middle;
     background: none;
     border: none;
-    padding: 0;
+    padding: 0.4rem;
     cursor: pointer;
     color: var(--text-bright);
-    opacity: 0.35;
+    opacity: 0.6;
     transition: opacity 0.15s;
-    flex-shrink: 0;
 }
 
 .copy-url-btn:hover,
 .copy-url-btn.copied {
-    opacity: 0.9;
+    opacity: 1;
 }
 
 .article-meta time,
 .reading-time {
     display: inline-block;
     font-family: var(--font-heading);
-    font-size: 0.85rem;
-    color: var(--text);
     margin-top: 0.25rem;
 }
 
@@ -192,9 +438,15 @@ a:visited {
 }
 
 .article-meta .description {
-    margin-top: 0.75rem;
-    font-style: italic;
-    color: var(--text);
+    margin: 1.1rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+    .article-meta {
+        padding-top: 8.2rem;
+    }
 }
 
 /* === Tags === */
@@ -205,30 +457,57 @@ a:visited {
     margin-top: 0.5rem;
 }
 
-.tag {
-    font-family: var(--font-heading);
-    font-size: 0.75rem;
-    color: var(--accent-amber);
-    border: 1px solid var(--accent-amber);
-    padding: 0.15em 0.5em;
-    text-decoration: none;
+.tag,
+.tag:visited {
+    padding: 0.2em 1.1em;
+    background: var(--text-bright);
+    color: var(--bg);
+    font-size: 0.9rem;
+    font-weight: 600;
+    clip-path: var(--lean);
 }
 
 .tag:hover {
-    background: var(--highlight);
+    background: var(--accent-amber);
     text-decoration: none;
 }
 
-.tag:visited {
+/* === Table of contents === */
+.toc nav {
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.toc-title {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
     color: var(--accent-amber);
 }
 
-/* === Table of contents === */
-/* Sits in the left margin beside the 720px column, so it needs a window with room for it. The right margin stays free. */
-.toc {
-    display: none;
+.toc ul {
+    list-style: none;
 }
 
+.toc a,
+.toc a:visited {
+    display: block;
+    color: var(--text);
+}
+
+.toc a:hover {
+    color: var(--accent-amber);
+    text-decoration: none;
+}
+
+.toc a[aria-current] {
+    background: var(--text-bright);
+    color: var(--bg);
+    font-weight: 600;
+}
+
+/* In the left margin, where there is room for it: it starts on the dark side of the sky.
+   Comments use the right margin. */
 @media screen and (min-width: 1200px) {
     main:has(> .toc) {
         position: relative;
@@ -236,12 +515,11 @@ a:visited {
 
     /* As tall as the page column, so the nav inside can stick for the whole article */
     .toc {
-        display: block;
         position: absolute;
         top: 0;
         bottom: 0;
-        right: 100%;
-        width: min(15rem, calc(50vw - 360px - 1.5rem));
+        right: calc(100% + 0.75rem);
+        width: min(15rem, calc(50vw - var(--main-width) / 2 - 1.5rem));
     }
 
     .toc nav {
@@ -251,63 +529,145 @@ a:visited {
         overflow-y: auto;
         scrollbar-width: thin;
         padding: 2rem 0;
-        font-size: 0.8rem;
-        line-height: 1.4;
+    }
+
+    .toc ul {
+        border-left: 1px solid rgb(255 244 224 / 0.3); /* cream, on the sky and on the page */
+    }
+
+    .toc a {
+        margin-left: -1px;
+        padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+        overflow-wrap: break-word;
+    }
+
+    .toc .toc-depth-1 a {
+        padding-left: 1.5rem;
+    }
+
+    .toc .toc-depth-2 a {
+        padding-left: 2.25rem;
+    }
+
+    .toc a[aria-current] {
+        clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
     }
 }
 
-.toc-title {
-    margin-bottom: 0.5rem;
-    font-family: var(--font-heading);
-    font-size: 0.75rem;
-    color: var(--text-dim);
+/* Narrower windows and phones: a strip that stays at the top while you read, and scrolls sideways */
+@media screen and (max-width: 1199px) {
+    /* The strip joins the navigation */
+    main:has(> .toc) {
+        padding-top: 0;
+    }
+
+    .toc {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        margin: 0 -2.5rem;
+        background: var(--bg);
+        border-bottom: 3px solid var(--accent-red);
+    }
+
+    .toc nav {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .toc-title {
+        display: none;
+    }
+
+    .toc ul {
+        display: flex;
+        width: max-content;
+    }
+
+    /* The current section is always in view: it stops at the edge that it would scroll past */
+    .toc li:has([aria-current]) {
+        position: sticky;
+        left: 0;
+        right: 0;
+        z-index: 1;
+    }
+
+    .toc a {
+        max-width: 17rem;
+        padding: 0 0.85rem;
+        line-height: 40px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* A heading you jump to lands under the strip, and _toc.html counts it as current from 40px */
+    .article-body :is(h1, h2, h3)[id] {
+        scroll-margin-top: 36px;
+        padding-top: 0.5rem;
+    }
 }
 
-.toc ul {
-    list-style: none;
-    border-left: 1px solid var(--border);
+@media (max-width: 640px) {
+    .toc {
+        margin: 0 -1.25rem;
+    }
 }
 
-.toc a {
-    display: block;
-    margin-left: -1px;
-    padding: 0.25rem 0 0.25rem 0.75rem;
-    border-left: 1px solid transparent;
-    color: var(--text);
-    overflow-wrap: break-word;
-}
-
-.toc .toc-depth-1 a {
-    padding-left: 1.5rem;
-}
-
-.toc .toc-depth-2 a {
-    padding-left: 2.25rem;
-}
-
-.toc a:hover {
-    color: var(--accent-teal);
-    text-decoration: none;
-}
-
-.toc a[aria-current] {
-    color: var(--accent-teal);
-    border-left-color: var(--accent-teal);
+@media print {
+    .toc {
+        display: none;
+    }
 }
 
 /* === Article body === */
-.article-body :is(h1, h2, h3)[id] {
-    scroll-margin-top: 1.5rem;
+.article-body {
+    font-size: 1.06rem;
+    line-height: 1.7;
 }
 
-.article-body {
-    line-height: 1.7;
+@media screen and (min-width: 1200px) {
+    .article-body :is(h1, h2, h3)[id] {
+        scroll-margin-top: 1.5rem;
+    }
+}
+
+.article-body p {
+    margin-bottom: 1.15em;
+}
+
+.article-body a:not(.footnote-backref) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.article-body a:hover {
+    background: var(--accent-teal);
+    color: var(--bg);
+    text-decoration: none;
 }
 
 .article-body h2,
 .article-body h3,
 .article-body h4 {
     margin-top: 2em;
+}
+
+.article-body h2 {
+    position: relative;
+    padding-left: 2.5em;
+}
+
+.article-body h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0.32em;
+    width: 2.1em;
+    height: 0.72em;
+    background: var(--livery);
 }
 
 .article-body ul,
@@ -320,12 +680,55 @@ a:visited {
     margin-bottom: 0.25em;
 }
 
+.article-body ul {
+    list-style: none;
+}
+
+.article-body ul > li {
+    position: relative;
+}
+
+.article-body ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.4em;
+    top: 0.5em;
+    width: 0.8em;
+    height: 0.8em;
+    background: var(--accent-amber);
+    /* a four-point star */
+    clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+
+.article-body ol > li::marker {
+    color: var(--accent-amber);
+    font-family: var(--font-heading);
+    font-size: 0.85em;
+}
+
+/* A line of dialogue: a cream card with a red top */
 .article-body blockquote {
-    border-left: 3px solid var(--accent-teal);
-    margin: 1.5rem 0;
-    color: var(--text);
-    background: var(--surface);
-    padding: 0.75em 1em;
+    margin: 2rem 0;
+    padding: 1.9rem 1.8rem 1.4rem;
+    background: linear-gradient(var(--accent-red), var(--accent-red)) 0 0 / 100% 10px no-repeat, var(--text-bright);
+    color: var(--bg);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.4;
+    clip-path: var(--cut);
+}
+
+/* Links and code keep their contrast on cream */
+.article-body blockquote :is(a, a:visited, code) {
+    color: inherit;
+}
+
+.article-body blockquote code {
+    background: rgb(17 12 38 / 0.1);
+}
+
+.article-body blockquote p:last-child {
+    margin-bottom: 0;
 }
 
 .article-body img {
@@ -337,26 +740,53 @@ a:visited {
     width: 100%;
     border-collapse: collapse;
     margin: 1.5rem 0;
+    font-size: 0.95rem;
 }
 
 .article-body th,
 .article-body td {
-    border: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     padding: 0.5em 0.75em;
     text-align: left;
 }
 
 .article-body th {
-    background: var(--surface);
-    color: var(--text-bright);
+    background: var(--text-bright);
+    color: var(--bg);
     font-family: var(--font-heading);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+@media (max-width: 640px) {
+    main {
+        padding: 1.75rem 1.25rem 2.5rem;
+    }
+
+    /* The stripes go above the heading, which gets the whole line */
+    .article-body h2 {
+        padding-left: 0;
+        font-size: 1.35rem;
+    }
+
+    .article-body h2::before {
+        position: static;
+        display: block;
+        margin-bottom: 0.4rem;
+    }
+
+    /* A wide table scrolls by itself, not the page */
+    .article-body table:not(.highlighttable) {
+        display: block;
+        overflow-x: auto;
+    }
 }
 
 /* === Rules and footnotes === */
 hr {
+    height: 12px;
     border: 0;
-    border-top: 1px solid var(--border);
+    background: var(--livery) 0 0 / 34px 100%;
     margin: 2rem 0;
 }
 
@@ -376,7 +806,7 @@ hr + .footnotes-sep {
 
 /* === Inline code === */
 code {
-    font-family: var(--font-heading);
+    font-family: var(--font-mono);
     font-size: 0.9em;
     background: var(--surface);
     padding: 0.15em 0.35em;
@@ -385,6 +815,7 @@ code {
 
 /* Plain pre/code blocks (no language specified) */
 pre {
+    font-family: var(--font-mono);
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -404,14 +835,14 @@ pre code {
     --pele-bg: var(--bg);
     --pele-fg: var(--text-bright);
     --pele-muted: var(--text);
-    --pele-line: var(--text);
+    --pele-line: var(--accent-amber);
     --pele-surface: var(--surface);
     --pele-surface-alt: var(--highlight);
-    --pele-border: var(--accent-teal);
-    --pele-accent: var(--accent-amber);
+    --pele-border: var(--text-bright);
+    --pele-accent: var(--accent-red);
     --pele-critical: var(--accent-pink);
     --pele-font: var(--font-heading);
-    --pele-font-mono: var(--font-heading);
+    --pele-font-mono: var(--font-mono);
     --pele-radius: 0;
     /* Pele's zoom buttons default to a column over the top-right corner, which covers the end of
        wide LR diagrams. Put them in a row in a strip under the diagram instead. */
@@ -432,9 +863,7 @@ pre code {
 
 /* === Fenced code block wrapper (language-highlighted blocks) === */
 .code-block {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
+    clip-path: var(--cut);
     margin: 1.5rem 0;
     background: var(--surface);
 }
@@ -443,35 +872,33 @@ pre code {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.35rem 0.75rem;
-    background: color-mix(in srgb, var(--surface) 50%, var(--border));
-    border-bottom: 1px solid var(--border);
+    padding: 0.45rem 1rem;
+    background: var(--surface-raised);
     font-family: var(--font-heading);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
 }
 
 .code-lang {
-    color: var(--text);
-    opacity: 0.6;
+    color: var(--text-bright);
 }
 
 /* Run button and output of ```python run blocks (built by _python.html) */
 .code-run-btn {
+    min-height: 2rem;
     margin-left: auto;
     margin-right: 0.75rem;
-    padding: 0.1rem 0.6rem;
-    background: none;
-    border: 1px solid var(--accent-teal);
-    border-radius: var(--radius-sm);
-    color: var(--accent-teal);
+    padding: 0.1rem 1.1rem;
+    background: var(--accent-red);
+    border: 0;
+    color: var(--bg);
     font: inherit;
     cursor: pointer;
+    clip-path: var(--cut-small);
 }
 
 .code-run-btn:hover,
 .code-run-btn:focus-visible {
-    background: var(--accent-teal);
-    color: var(--bg);
+    background: var(--text-bright);
 }
 
 .code-output {
@@ -488,10 +915,11 @@ pre code {
 .code-output-status {
     color: var(--text-dim);
     font-family: var(--font-heading);
-    font-size: 0.75rem;
+    font-size: 0.85rem;
 }
 
 .article-body .code-output pre {
+    font-size: 0.85rem;
     max-height: 24rem;
     margin: 0;
     padding: 0;
@@ -510,16 +938,17 @@ pre code {
     align-items: center;
     background: none;
     border: none;
-    padding: 0;
+    margin-right: -0.4rem;
+    padding: 0.4rem;
     cursor: pointer;
     color: var(--text-bright);
-    opacity: 0.35;
+    opacity: 0.6;
     transition: opacity 0.15s;
 }
 
 .code-copy-btn:hover,
 .code-copy-btn.copied {
-    opacity: 0.9;
+    opacity: 1;
 }
 
 /* Pygments .highlight inside .code-block — wrapper handles border/bg */
@@ -529,9 +958,15 @@ pre code {
     padding: 1em;
     overflow-x: auto;
     margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
 }
 
+/* As wide as its longest line, so a highlighted line keeps its colour when the block scrolls sideways */
 .code-block .highlight pre {
+    width: max-content;
+    min-width: 100%;
+    overflow: visible;
     background: none;
     border: none;
     padding: 0;
@@ -546,7 +981,7 @@ pre code {
     margin: 0 -1em;
     padding: 0 1em 0 calc(1em - 3px);
     background: var(--highlight);
-    border-left: 3px solid var(--accent-teal);
+    border-left: 3px solid var(--accent-red);
 }
 
 /* === Line numbers (Pygments linenos="table") === */
@@ -555,6 +990,7 @@ pre code {
     width: 100%;
     border-collapse: collapse;
     margin: 0;
+    font-size: inherit;
 }
 
 .article-body .highlighttable td {
@@ -591,12 +1027,28 @@ pre code {
     width: 100%;
 }
 
+/* On phones, code uses the full width of the screen, without line numbers */
+@media (max-width: 640px) {
+    .article-body > .code-block {
+        margin-inline: -1.25rem;
+        clip-path: none;
+    }
+
+    .code-block .highlight {
+        font-size: 0.82rem;
+    }
+
+    .article-body .highlighttable td.linenos {
+        display: none;
+    }
+}
+
 /* === Pygments token colours (CP2077-aligned) === */
 .highlight .k,
 .highlight .kn,
 .highlight .kd,
 .highlight .kc {
-    color: var(--accent-teal);
+    color: var(--accent-pink);
 } /* keywords */
 .highlight .s,
 .highlight .s1,
@@ -623,49 +1075,83 @@ pre code {
 } /* operators, punctuation */
 .highlight .mi,
 .highlight .mf {
-    color: var(--accent-pink);
+    color: var(--accent-teal);
 } /* numbers */
 .highlight .nn {
-    color: var(--accent-teal);
+    color: var(--accent-pink);
 } /* module names */
 
 /* === Home page === */
-.ascii-banner {
-    /* Not --font-heading: the vendored JetBrains Mono is latin-only, so its block glyphs (U+2580–259F) would
-       come from a fallback with other metrics and overflow the pre */
-    font-family: "Courier New", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-    color: var(--accent-teal);
-    font-size: 1rem;
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
-    background: none;
-    border: none;
-    padding: 0;
+/* The banner and the photo share a row, on a phone too */
+.home {
+    display: grid;
+    padding-top: 5rem; /* room for the ship */
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1.5rem;
 }
 
+.home > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.home > .ascii-banner:has(+ .home-avatar) {
+    grid-column: 1;
+}
+
+.home > .home-avatar {
+    grid-column: 2;
+}
+
+.home > .article-body > h1:first-child {
+    margin-top: 0.6em;
+}
+
+.ascii-banner {
+    /* Not --font-mono: the vendored JetBrains Mono is latin-only, so its block glyphs (U+2580–259F) would
+       come from a fallback with other metrics and overflow the pre */
+    font-family: "Courier New", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0 0 2rem;
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--text-bright);
+    text-shadow: 3px 3px 0 var(--accent-red);
+}
+
+/* The shadow follows the cut corners of the photo */
 .home-avatar {
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    filter: drop-shadow(6px 7px 0 var(--accent-red));
 }
 
 .home-avatar .avatar {
-    width: 120px;
-    height: 120px;
-    border: 1px solid var(--accent-teal);
+    width: 210px;
+    height: auto;
     display: block;
+    clip-path: var(--cut);
+}
+
+@media (max-width: 640px) {
+    .home {
+        column-gap: 1rem;
+        padding-top: 4.5rem;
+    }
+
+    .ascii-banner {
+        font-size: 0.8rem;
+    }
+
+    .home-avatar .avatar {
+        width: 124px;
+    }
 }
 
 /* === Listings === */
-.listing h1 {
-    margin-top: 0;
-}
-
-.listing h2 {
-    font-size: 1rem;
-    color: var(--text);
-    margin-top: 1.5em;
-    margin-bottom: 0.5em;
-}
-
 .article-list {
     list-style: none;
     padding: 0;
@@ -675,16 +1161,23 @@ pre code {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding: 0.4em 0;
+    gap: 0 1rem;
+    margin-inline: -0.7em;
+    padding: 0.8em 0.7em;
     border-bottom: 1px solid var(--border);
+    background: rgb(17 12 38 / 0.82); /* the sky is behind the first rows */
+}
+
+.article-list a {
+    color: var(--text-bright);
+    font-size: 1.12rem;
+    font-weight: 600;
 }
 
 .article-list time {
-    font-family: var(--font-heading);
-    font-size: 0.8rem;
-    color: var(--text);
+    font-size: 1rem;
+    color: var(--text-dim);
     white-space: nowrap;
-    margin-left: 1rem;
 }
 
 /* Slide deck index: a description line under each deck */
@@ -695,8 +1188,23 @@ pre code {
 .deck-description {
     flex-basis: 100%;
     margin: 0.2em 0 0;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: var(--text);
+}
+
+.article-list li:hover {
+    background: var(--text-bright);
+}
+
+.article-list li:hover > * {
+    color: var(--bg);
+    text-decoration: none;
+}
+
+@media (max-width: 640px) {
+    .article-list li {
+        flex-direction: column;
+    }
 }
 
 /* === Article prev/next nav === */
@@ -704,10 +1212,9 @@ pre code {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
     padding: 1rem 0;
     margin-top: 2rem;
+    font-weight: 600;
 }
 
 .article-nav-prev,
@@ -719,26 +1226,43 @@ pre code {
     text-align: right;
 }
 
+@media (max-width: 640px) {
+    .article-nav {
+        flex-direction: column;
+    }
+}
+
 /* === Recent posts (home page) === */
 .recent-posts {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 0;
-    margin-bottom: 2rem;
+    margin: 1.5rem 0 2rem;
 }
 
 .recent-posts h2 {
     margin-top: 0;
+    font-size: 1.3rem;
 }
 
 .recent-posts ul {
     list-style: none;
-    padding: 0;
-    margin: 0;
 }
 
 .recent-posts li {
-    margin-bottom: 0.4rem;
+    margin-bottom: 7px;
+}
+
+.recent-posts a {
+    display: block;
+    padding: 0.75rem 1.2rem;
+    background: var(--surface-raised);
+    color: var(--text-bright);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.recent-posts a:hover {
+    background: var(--text-bright);
+    color: var(--bg);
+    text-decoration: none;
 }
 
 /* === Social icons === */
@@ -760,7 +1284,7 @@ pre code {
 }
 
 .social-icon:hover {
-    color: var(--accent-teal);
+    color: var(--accent-amber);
     text-decoration: none;
 }
 
@@ -768,44 +1292,30 @@ pre code {
     display: block;
 }
 
-/* === Mobile nav === */
-.nav-toggle-input {
-    display: none;
+/* === Footer === */
+/* A space station turns above the text. The picture is loaded when the footer comes near the window */
+.site-footer {
+    --station: max(100vw, 62rem); /* the width of the picture, which is 8:3 */
+    margin-top: 3rem;
+    padding: calc(var(--station) * 0.25 + 1rem) 1.5rem 1rem;
+    background:
+        linear-gradient(var(--bg), rgb(17 12 38 / 0) 25%, rgb(17 12 38 / 0) 55%, rgb(17 12 38 / 0.85) 78%, var(--bg))
+            50% 0 / 100% calc(var(--station) * 0.375) no-repeat,
+        url(images/station.webp) 50% 0 / var(--station) auto no-repeat,
+        url(images/station.webp) 50% 0 / var(--station) auto no-repeat;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--text-bright);
+    content-visibility: auto;
+    contain-intrinsic-height: auto 28rem;
 }
 
-.nav-toggle-label {
-    display: none;
-    cursor: pointer;
-    color: var(--text);
-    line-height: 1;
-    align-items: center;
-}
-
-.nav-toggle-label:hover {
-    color: var(--accent-teal);
-}
-
-@media (max-width: 640px) {
-    .site-nav {
-        flex-wrap: wrap;
-    }
-
-    .nav-links {
-        display: none;
-        order: 10;
-        width: 100%;
-        flex-direction: column;
-        gap: 0.75rem;
-        padding: 0.75rem 0;
-        border-top: 1px solid var(--border);
-    }
-
-    .nav-toggle-input:checked ~ .nav-links {
-        display: flex;
-    }
-
-    .nav-toggle-label {
-        display: flex;
+@media (prefers-reduced-motion: no-preference) {
+    .site-footer {
+        background-image:
+            linear-gradient(var(--bg), rgb(17 12 38 / 0) 25%, rgb(17 12 38 / 0) 55%, rgb(17 12 38 / 0.85) 78%, var(--bg)),
+            image-set(url(images/station.avif) type("image/avif"), url(images/station.webp) type("image/webp")),
+            url(images/station.webp);
     }
 }
 
@@ -814,18 +1324,8 @@ pre code {
     margin-top: 0.5rem;
 }
 
-/* === Footer === */
-.site-footer {
-    border-top: 1px solid var(--border);
-    padding: 1rem 1.5rem;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--text);
-    font-family: var(--font-heading);
-}
-
 .site-footer a {
-    color: var(--accent-teal);
+    color: var(--text-bright);
 }
 
 .kofi {
@@ -834,15 +1334,14 @@ pre code {
 
 .site-footer .kofi-button {
     display: inline-block;
-    padding: 0.4rem 0.9rem;
-    border: 1px solid var(--accent-amber);
-    border-radius: var(--radius-sm);
-    color: var(--accent-amber);
+    padding: 0.7rem 1.7rem;
+    background: var(--accent-red);
+    color: var(--bg);
+    clip-path: var(--cut-small);
 }
 
 .site-footer .kofi-button:hover {
     background: var(--accent-amber);
-    color: var(--bg);
     text-decoration: none;
 }
 
@@ -853,32 +1352,36 @@ pre code {
     gap: 0.5rem;
 }
 
+@media (max-width: 640px) {
+    .site-footer {
+        padding-bottom: 2rem;
+    }
+
+    .social-icon {
+        padding: 0.6rem;
+    }
+}
+
 /* === Callouts === */
-/* Same frame and header strip as .code-block and .html-embed; --callout colours the title */
+/* Same cut corners as .code-block and .html-embed; --callout colours the top edge and the title */
 .callout {
     --callout: var(--accent-teal);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    position: relative;
     margin: 1.5rem 0;
-    padding: 0;
-    overflow: hidden;
+    padding-top: 9px;
+    background: linear-gradient(var(--callout), var(--callout)) 0 0 / 100% 9px no-repeat, var(--surface);
+    clip-path: var(--cut);
 }
 
 .callout-title {
-    padding: 0.35rem 0.75rem;
+    padding: 0.8rem 1.2rem 0;
     font-family: var(--font-heading);
-    font-size: 0.75rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    background: color-mix(in srgb, var(--surface) 50%, var(--border));
-    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
     color: var(--callout);
 }
 
 .callout-body {
-    padding: 0.75rem 1rem;
+    padding: 0.5rem 1.2rem 1.2rem;
 }
 
 .callout-body p:first-child {
@@ -889,12 +1392,36 @@ pre code {
 }
 
 .callout-warning {
-    --callout: var(--accent-yellow);
+    --callout: var(--accent-amber);
 }
 
 .callout-danger,
 .callout-caution {
-    --callout: var(--accent-pink);
+    --callout: #ff6a55; /* the red, light enough for text */
+}
+
+/* A kana stamp: "caution" and "danger" */
+:is(.callout-warning, .callout-danger, .callout-caution) .callout-title {
+    padding-right: 8rem;
+}
+
+:is(.callout-warning, .callout-danger, .callout-caution)::after {
+    position: absolute;
+    right: 1.4rem;
+    top: 1.15rem;
+    color: var(--callout);
+    font: 400 1.35rem/1 var(--font-title);
+    transform: skewX(-9deg);
+}
+
+.callout-warning::after {
+    content: "ちゅうい";
+    content: "ちゅうい" / "";
+}
+
+:is(.callout-danger, .callout-caution)::after {
+    content: "きけん";
+    content: "きけん" / "";
 }
 
 .callout-tip,
@@ -915,11 +1442,6 @@ pre code {
     display: flex;
     align-items: center;
     gap: 0.6em;
-}
-
-/* A closed callout is just its header strip */
-.callout-collapsible details:not([open]) > summary.callout-title {
-    border-bottom: 0;
 }
 
 /* Remove the default disclosure triangle in all browsers */
@@ -943,27 +1465,30 @@ pre code {
     margin-top: 1px; /* optical alignment */
 }
 
+/* A closed callout is just its title */
+.callout-collapsible details:not([open]) > .callout-title {
+    padding-bottom: 0.8rem;
+}
+
 .callout-collapsible details[open] .callout-fold {
     transform: rotate(45deg); /* points down (expanded) */
 }
 
 /* === Highlights === */
 mark {
-    background: color-mix(in srgb, var(--accent-yellow) 35%, transparent);
-    color: inherit;
-    border-radius: 2px;
-    padding: 0 2px;
+    background: var(--accent-amber);
+    color: var(--bg);
+    padding: 0.05em 0.35em;
 }
 
 /* === HTML embeds (```html embed): a sketch pad for little tools === */
-/* Framed like .code-block; the graph paper is what marks it as a tool. */
+/* Cut like .code-block; the cream strip with race stripes and the graph paper mark it as a tool. */
 .html-embed {
-    --pad-line: color-mix(in srgb, var(--accent-teal) 8%, transparent);
+    --pad-line: color-mix(in srgb, var(--accent-teal) 6%, transparent);
     --pad-edge: var(--border-strong);
     --pad-error: var(--accent-pink);
     margin: 1.5rem 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    clip-path: var(--cut);
     background-color: var(--surface);
     /* graph paper */
     background-image:
@@ -971,28 +1496,19 @@ mark {
         linear-gradient(90deg, var(--pad-line) 1px, transparent 1px);
     background-size: 22px 22px;
     background-position: -1px -1px;
-    overflow: hidden;
 }
 
 .html-embed-bar {
     display: flex;
     align-items: center;
-    padding: 0.35rem 0.75rem;
-    background: color-mix(in srgb, var(--surface) 50%, var(--border));
-    border-bottom: 1px solid var(--border);
+    padding: 0.45rem 1rem;
+    background: var(--livery) calc(100% - 1.6rem) 50% / 3.6rem 1rem no-repeat, var(--text-bright);
 }
 
 .html-embed-label {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
     font-family: var(--font-heading);
-    font-size: 0.75rem;
-    color: var(--accent-amber);
-}
-
-.html-embed-label::before {
-    content: "✎";
+    font-size: 0.85rem;
+    color: var(--bg);
 }
 
 .html-embed-body {
@@ -1005,6 +1521,13 @@ mark {
  * zero so any class or id selector in the embed's own <style> wins without a fight.
  */
 .html-embed-body :where(h2, h3, h4):first-child {
+    margin-top: 0;
+}
+
+/* The body has its own padding */
+.html-embed-body > :where(:first-child, style:first-child + *),
+.html-embed-body > :where(form, div) > :where(:first-child),
+.html-embed-body :where(fieldset.segmented:first-child) > :where(legend) {
     margin-top: 0;
 }
 
@@ -1108,14 +1631,13 @@ mark {
     min-height: 2.75rem;
     min-width: 8rem;
     margin: 1rem 0.5rem 1rem 0;
-    padding: 0.5rem 1.25rem;
+    padding: 0.5rem 1.8rem;
     font-family: var(--font-heading);
     font-size: 0.95rem;
-    font-weight: bold;
     color: var(--bg);
-    background: var(--accent-teal);
-    border: 2px solid var(--accent-teal);
-    border-radius: var(--radius-sm);
+    background: var(--accent-red);
+    border: 0;
+    clip-path: var(--cut-small);
     cursor: pointer;
     touch-action: manipulation; /* no double-tap zoom delay */
 }
@@ -1130,8 +1652,8 @@ mark {
 }
 
 .html-embed-body :where(button, input[type="button"], input[type="submit"], input[type="reset"]):focus-visible {
-    outline: 2px solid var(--text-bright);
-    outline-offset: 2px;
+    outline: 3px solid var(--bg); /* inside the button, because the clip path hides anything outside */
+    outline-offset: -5px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1144,7 +1666,7 @@ mark {
 .html-embed-body :where(output, .result) {
     font-family: var(--font-heading);
     font-size: 1.3rem;
-    font-weight: bold;
+    font-weight: 400;
     color: var(--accent-amber);
 }
 
@@ -1345,8 +1867,8 @@ mark {
 .html-embed-body :where(fieldset.segmented) > :where(label:has(:checked)) {
     z-index: 1;
     color: var(--bg);
-    background: var(--accent-teal);
-    border-color: var(--accent-teal);
+    background: var(--text-bright);
+    border-color: var(--text-bright);
 }
 
 .html-embed-body :where(fieldset.segmented) > :where(label:has(:focus-visible)) {
@@ -1473,7 +1995,7 @@ mark {
         );
     font-family: var(--font-heading);
     font-size: 1.4rem;
-    font-weight: bold;
+    font-weight: 400;
     color: var(--text-bright);
 }
 
@@ -1509,7 +2031,7 @@ mark {
     width: calc(var(--value, 0) * (100% - 5rem) / 100);
     height: 1.1rem;
     background: var(--accent-teal);
-    border-radius: 0 4px 4px 0;
+    clip-path: var(--lean);
 }
 
 /* .stats: a row of figures. Each child is a <div> with a <strong> value and a caption */
@@ -1524,8 +2046,7 @@ mark {
     margin: 0;
     padding: 0.75rem 1rem;
     background: var(--bg);
-    border: 1px solid var(--pad-edge);
-    border-radius: var(--radius-sm);
+    border-top: 5px solid var(--accent-red);
     font-size: 0.85rem;
 }
 
@@ -1534,7 +2055,7 @@ mark {
     font-family: var(--font-heading);
     font-size: 1.6rem;
     line-height: 1.2;
-    color: var(--text-bright);
+    color: var(--accent-amber);
 }
 
 @media (max-width: 640px) {

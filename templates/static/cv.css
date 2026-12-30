@@ -1,4 +1,4 @@
-/* Paulblish CV — light print variant of the Cyberpunk Brutalist theme */
+/* Paulblish CV — light print variant of the site */
 @font-face { font-family:"Inter"; font-weight:400; src:url(fonts/inter-latin-400-normal.woff2); }
 @font-face { font-family:"Inter Ext"; font-weight:400; src:url(fonts/inter-latin-ext-400-normal.woff2); }
 @font-face { font-family:"Inter"; font-weight:400; font-style:italic; src:url(fonts/inter-latin-400-italic.woff2); }
@@ -63,11 +63,11 @@
 
 /* Web page only: the PDF is rendered with print media, so nothing below reaches it */
 @media screen {
-  /* style.css caps <main> at 720px, narrower than A4 */
+  /* style.css caps <main> at --main-width, narrower than A4 */
   main:has(> .cv-page) { max-width:calc(210mm + 3rem); }
   .cv-download { text-align:right; margin-bottom:0.75rem; font-family:var(--font-heading); font-size:0.8rem; }
-  .cv-download a { display:inline-block; padding:0.3rem 0.9rem; border:1px solid var(--accent-teal); border-radius:var(--radius-sm); color:var(--accent-teal); }
-  .cv-download a:hover { background:var(--accent-teal); color:var(--bg); text-decoration:none; }
+  .cv-download a { display:inline-block; padding:0.6rem 1.3rem; background:var(--accent-red); color:var(--bg); clip-path:var(--cut-small); }
+  .cv-download a:hover { background:var(--accent-amber); text-decoration:none; }
   .cv-sheet { width:210mm; max-width:100%; min-height:297mm; margin:0 auto; padding:13mm 14mm; background:var(--bg); box-shadow:0 4px 24px rgb(0 0 0 / 0.6); }
   /* Undo style.css rules the scoped rules above don't override */
   .cv h2, .cv h3 { line-height:inherit; }
