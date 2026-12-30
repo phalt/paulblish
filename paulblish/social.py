@@ -28,23 +28,29 @@ MARGIN = 80
 TEXT_WIDTH = WIDTH - 2 * MARGIN
 
 # Title sizes, largest first: the first one that fits the title on MAX_TITLE_LINES lines is used
-TITLE_SIZES = (76, 64, 54)
+TITLE_SIZES = (80, 66, 54)
 MAX_TITLE_LINES = 3
-TITLE_LEADING = 1.2
-SUMMARY_SIZE = 32
-SUMMARY_LEADING = 46
+TITLE_LEADING = 1.12
+SUMMARY_SIZE = 31
+SUMMARY_LEADING = 42
 MAX_SUMMARY_LINES = 3
 SUMMARY_LENGTH = 200  # characters: about what MAX_SUMMARY_LINES hold
-CONTENT_TOP = 160
-CONTENT_BOTTOM = 505
-TAGS_WIDTH = 560
-META_SIZE = 26
+CONTENT_BOTTOM = 508  # the last line of the summary; the title and the summary are placed upwards from here
+TAGS_WIDTH = 340  # the date and the domain are to the right of them
+META_SIZE = 24
 
-TITLE_FONT = "jetbrains-mono-latin-700-normal"
-META_FONT = "jetbrains-mono-latin-600-normal"
-BODY_FONT = "inter-latin-400-normal"
+TITLE_FONT = "dela-gothic-one-latin-400-normal"
+META_FONT = "zen-dots-latin-400-normal"
+BODY_FONT = "saira-latin-400-normal"
 # Latin fonts first: the ext files share their family names and only fill in what these lack
-FONTS = (TITLE_FONT, META_FONT, BODY_FONT, "inter-latin-ext-400-normal", "inter-latin-ext-600-normal")
+FONTS = (
+    TITLE_FONT,
+    META_FONT,
+    BODY_FONT,
+    "dela-gothic-one-latin-ext-400-normal",
+    "zen-dots-latin-ext-400-normal",
+    "saira-latin-ext-400-normal",
+)
 
 
 @cache
@@ -122,15 +128,14 @@ def card_svg(
         if len(wrap(title, TITLE_FONT, size, MAX_TITLE_LINES + 1)) <= MAX_TITLE_LINES:
             break
 
-    y = CONTENT_TOP + size
-    placed_title = []
-    for line in title_lines:
-        placed_title.append({"text": line, "y": round(y)})
-        y += size * TITLE_LEADING
-
-    y = placed_title[-1]["y"] + 68 if placed_title else CONTENT_TOP + SUMMARY_SIZE
-    room = max(0, int((CONTENT_BOTTOM - y) // SUMMARY_LEADING) + 1)
-    summary_lines = wrap(text, BODY_FONT, SUMMARY_SIZE, min(MAX_SUMMARY_LINES, room)) if room else []
+    # A long title leaves less room for the summary, so that the ship at the top stays clear
+    summary_lines = wrap(text, BODY_FONT, SUMMARY_SIZE, MAX_SUMMARY_LINES + 1 - max(1, len(title_lines)))
+    summary_top = CONTENT_BOTTOM - (len(summary_lines) - 1) * SUMMARY_LEADING
+    title_bottom = summary_top - 62 if summary_lines else CONTENT_BOTTOM
+    placed_title = [
+        {"text": line, "y": round(title_bottom - (len(title_lines) - 1 - i) * size * TITLE_LEADING)}
+        for i, line in enumerate(title_lines)
+    ]
 
     # Whole tags only, as many as fit
     shown = ""
@@ -146,12 +151,12 @@ def card_svg(
         kicker=wrap(kicker, META_FONT, META_SIZE, 1),
         title_lines=placed_title,
         title_size=size,
-        summary_lines=[{"text": line, "y": y + i * SUMMARY_LEADING} for i, line in enumerate(summary_lines)],
+        summary_lines=[{"text": line, "y": summary_top + i * SUMMARY_LEADING} for i, line in enumerate(summary_lines)],
         summary_size=SUMMARY_SIZE,
         meta_size=META_SIZE,
         tags=shown,
         date=date,
-        domain=wrap(site.cname or urlsplit(site.base_url).netloc, META_FONT, META_SIZE, 1, width=440),
+        domain=wrap(site.cname or urlsplit(site.base_url).netloc, META_FONT, META_SIZE, 1, width=400),
     )
 
 
@@ -164,6 +169,7 @@ def render_card(svg: str) -> bytes:
         svg_string=svg,
         font_data=[_font(name)[0] for name in FONTS],
         skip_system_fonts=not needs_system_fonts,
+        resources_dir=str(DEFAULT_TEMPLATES),  # for social_card.webp, the picture behind the text
     )
 
 

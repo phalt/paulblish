@@ -3,7 +3,7 @@
 [![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A CLI tool that converts an Obsidian vault (or any directory of markdown files) into a static HTML site with a cyberpunk aesthetic, ready for deployment to GitHub Pages.
+A CLI tool that converts an Obsidian vault (or any directory of markdown files) into a static HTML site with a 1980s space anime look, ready for deployment to GitHub Pages.
 
 ## What is this?
 
@@ -312,7 +312,7 @@ image: https://example.com/a.png # or a URL
 
 All other pages (home, listings, tags, CVs, slide decks) share one site card, `/social.png`, with the site title and description. Set `image` in `Home.md` to replace it.
 
-To change the design, copy `templates/social_card.svg` to your own `--templates` directory and edit it. Social sites do not accept SVG share images, so the build saves the card as a PNG.
+To change the design, copy `templates/social_card.svg` to your own `--templates` directory and edit it. Social sites do not accept SVG share images, so the build saves the card as a PNG. `social_card.webp` is the picture behind the text; to use your own picture, put it in the SVG as a `data:` URI.
 
 After the first upgrade, run a full build (without `--incremental`), so that every page links to its new card.
 

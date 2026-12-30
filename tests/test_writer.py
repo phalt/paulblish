@@ -242,10 +242,10 @@ class TestStaticAssets:
         static = tmp_path / "static"
         css = next(static.glob("style.*.css")).read_text()
         urls = re.findall(r"url\(([^)]+)\)", css)
-        assert {"fonts/inter-latin-400-normal.woff2", "fonts/jetbrains-mono-latin-700-normal.woff2"} <= set(urls)
+        assert {"fonts/saira-latin-400-normal.woff2", "images/sky.avif", "images/station.webp"} <= set(urls)
         for url in urls:
             assert (static / url).is_file(), url
-        assert '"Inter", "Inter Ext"' in css
+        assert '"Saira", "Saira Ext"' in css
 
     def test_ascii_banner_avoids_latin_only_webfont(self):
         css = (Path(__file__).parent.parent / "templates" / "static" / "style.css").read_text()

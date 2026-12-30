@@ -65,12 +65,11 @@ class TestWidgetCss:
         assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", tools)
 
     def test_boxes_share_one_frame(self):
-        # Code blocks, tools, callouts and plain <pre> are all drawn with the same border
+        # Code blocks, tools and callouts are panels with the same cut corners
         css = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
-        for selector in (".code-block", ".html-embed", ".callout", "pre"):
+        for selector in (".code-block", ".html-embed", ".callout"):
             body = re.search(rf"(?:^|\}})\s*{re.escape(selector)} \{{([^}}]*)\}}", css).group(1)
-            assert "border: 1px solid var(--border);" in body, selector
-            assert "border-radius: var(--radius);" in body, selector
+            assert "clip-path: var(--cut);" in body, selector
 
     def test_horizontal_rules_are_styled(self):
         assert re.search(r"^hr \{", CSS, flags=re.M)

@@ -4,15 +4,29 @@ import re
 import struct
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from io import BytesIO
 from pathlib import Path
 
 import pytest
 from click.testing import CliRunner
+from fontTools.ttLib import TTFont
 
 from paulblish.cli import main
 from paulblish.models import Article, SiteConfig
 from paulblish.scanner import _resolve_image
-from paulblish.social import BODY_FONT, TEXT_WIDTH, TITLE_FONT, _text_width, card_svg, render_card, summary, wrap
+from paulblish.social import (
+    BODY_FONT,
+    FONTS,
+    TEXT_WIDTH,
+    TITLE_FONT,
+    _font,
+    _text_width,
+    card_svg,
+    render_card,
+    summary,
+    wrap,
+)
+from paulblish.templating import DEFAULT_TEMPLATES
 
 SITE = SiteConfig(title="Blog", base_url="https://example.com", description="About things.", author="Tester")
 BASE = "https://example.com"
@@ -79,13 +93,13 @@ class TestCard:
     def test_content_is_escaped(self):
         svg = card_svg("A <b> & c", "Sum & more", "Blog", SITE, tags=["python", "web"], date="01 January 2026")
         texts = _texts(svg)
-        for expected in ("A <b> & c", "Sum & more", "Blog", "#python #web", "01 January 2026", "example.com"):
+        for expected in ("A <b> & c", "Sum & more", "Blog", "#python #web", "01 January 2026 · example.com"):
             assert expected in texts
 
     def test_long_title_shrinks_and_everything_stays_inside(self):
         svg = card_svg("Long title words " * 20, "Summary " * 100, "Blog", SITE)
         assert 'font-size="54"' in svg
-        assert max(float(y) for y in re.findall(r'<text x="80" y="([\d.]+)"', svg)) <= 562
+        assert max(float(y) for y in re.findall(r'<text x="80" y="([\d.]+)"', svg)) <= 572
         assert any(text.startswith("Summary") for text in _texts(svg))
 
     def test_tags_that_do_not_fit_are_dropped_whole(self):
@@ -99,6 +113,14 @@ class TestCard:
         assert png == render_card(svg)
         # The title is really drawn: another one gives other pixels
         assert png != render_card(card_svg("Other", "Text", "Blog", SITE))
+
+    def test_every_font_and_the_picture_are_found(self):
+        svg = card_svg("Title", "Text", "Blog", SITE, tags=["tag"])
+        # resvg only warns about these: it draws no text, or no picture
+        names = {TTFont(BytesIO(_font(name)[0]))["name"].getDebugName(1) for name in FONTS}
+        assert set(re.findall(r'font-family="([^"]+)"', svg)) <= names
+        for href in re.findall(r'href="([^"]+)"', svg):
+            assert (DEFAULT_TEMPLATES / href).is_file()
 
     def test_characters_outside_the_vendored_fonts(self):
         assert _png_size(render_card(card_svg("日本語 🚀", "", "Blog", SITE))) == (1200, 630)

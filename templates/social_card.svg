@@ -1,20 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  {# The share image of an article (see paulblish/social.py). Colours are the dark palette of style.css. #}
-  <rect width="1200" height="630" fill="#0a0b0e"/>
-  <rect x="28.5" y="28.5" width="1143" height="573" rx="6" fill="#13151a" stroke="#353a44"/>
-  <rect x="28" y="60" width="8" height="66" fill="#5fb39a"/>
-  <g font-family="JetBrains Mono" font-weight="600" font-size="{{ meta_size }}">
-    <text x="80" y="102" fill="#5fb39a">{{ kicker | join | e }}</text>
-    <text x="1120" y="102" fill="#6b717c" text-anchor="end">{{ date | e }}</text>
-    <text x="80" y="562" fill="#cfa94e">{{ tags | e }}</text>
-    <text x="1120" y="562" fill="#6b717c" text-anchor="end">{{ domain | join | e }}</text>
+  {# The share image of an article (see paulblish/social.py). Colours are the palette of style.css, and
+     social_card.webp is the sky, the planet and the ship of the site's pages. #}
+  <defs>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.3" stop-color="#110c26" stop-opacity="0"/>
+      <stop offset="0.62" stop-color="#110c26" stop-opacity="0.72"/>
+      <stop offset="0.85" stop-color="#110c26"/>
+    </linearGradient>
+  </defs>
+  <image href="social_card.webp" width="1200" height="630"/>
+  <rect width="1200" height="630" fill="url(#shade)"/>
+  <g transform="translate(80 58)">
+    <path fill="#f2452f" d="M8 0h26l-8 26H0z"/>
+    <path fill="#ffc23c" d="M38 0h26l-8 26H30z"/>
+    <path fill="#5fe0d2" d="M68 0h26l-8 26H60z"/>
   </g>
-  <g font-family="JetBrains Mono" font-weight="700" font-size="{{ title_size }}" fill="#e6e8ea">
+  <g font-family="Zen Dots" font-size="{{ meta_size }}" fill="#fff4e0">
+    <text x="192" y="80">{{ kicker | join | e }}</text>
+    <text x="80" y="572" fill="#ffc23c">{{ tags | e }}</text>
+    <text x="1120" y="572" text-anchor="end">{{ [date, domain | join] | select | join(" · ") | e }}</text>
+  </g>
+  <g font-family="Dela Gothic One" font-size="{{ title_size }}" stroke-linejoin="round">
     {% for line in title_lines %}
-    <text x="80" y="{{ line.y }}">{{ line.text | e }}</text>
+    <text x="85" y="{{ line.y + 6 }}" fill="#110c26" stroke="#110c26" stroke-width="16">{{ line.text | e }}</text>
+    {% endfor %}
+    {% for line in title_lines %}
+    <text x="80" y="{{ line.y }}" fill="#fff4e0" stroke="#fff4e0" stroke-width="14">{{ line.text | e }}</text>
+    {% endfor %}
+    {% for line in title_lines %}
+    <text x="80" y="{{ line.y }}" fill="#f2452f">{{ line.text | e }}</text>
     {% endfor %}
   </g>
-  <g font-family="Inter" font-size="{{ summary_size }}" fill="#b4b9c1">
+  {# "Saira Thin" is the name inside the vendored files of Saira Regular #}
+  <g font-family="Saira Thin" font-size="{{ summary_size }}" fill="#fff4e0">
     {% for line in summary_lines %}
     <text x="80" y="{{ line.y }}">{{ line.text | e }}</text>
     {% endfor %}

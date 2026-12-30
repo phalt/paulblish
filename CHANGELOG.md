@@ -21,6 +21,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Inter and JetBrains Mono are vendored in `templates/static/fonts/` (from Fontsource, SIL Open Font License). The CV and the site theme (`style.css`) both load them, so the site no longer falls back to system fonts when they aren't installed.
 - `weasyprint` is a core dependency. It needs pango: `brew install pango` on macOS, `libpango-1.0-0 libpangoft2-1.0-0` on Debian or Ubuntu.
 
+### Changed
+
+- New theme, Night Flight: a painted 1980s anime sky with a slowly turning planet, a ship with a flickering engine, a space station in the footer, race-team lettering and cut-corner panels. It covers articles, listings, tools, comments, callouts and social cards. The pictures don't move for readers who ask for reduced motion. The names of the colour variables have not changed, so tools in your articles take the new colours. After the upgrade, run a full build (without `--incremental`).
+- New vendored fonts: Dela Gothic One, Zen Dots and Saira (from Fontsource, SIL Open Font License). Inter and JetBrains Mono stay for the CV and for code.
+
 ## [Unreleased]
 
 ### Added
