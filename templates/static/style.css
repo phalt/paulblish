@@ -375,6 +375,7 @@ body::before {
 /* === Page titles: red with a thick cream outline === */
 .article-meta h1,
 :is(.listing, .not-found) h1,
+.home-title,
 .home > .article-body > h1:first-child {
     color: var(--accent-red);
     -webkit-text-stroke: 0.17em var(--text-bright);
@@ -1082,7 +1083,7 @@ pre code {
 } /* module names */
 
 /* === Home page === */
-/* The banner and the photo share a row, on a phone too */
+/* The title and the photo share a row, on a phone too */
 .home {
     display: grid;
     padding-top: 5rem; /* room for the ship */
@@ -1096,7 +1097,7 @@ pre code {
     min-width: 0;
 }
 
-.home > .ascii-banner:has(+ .home-avatar) {
+.home > .home-title:has(+ .home-avatar) {
     grid-column: 1;
 }
 
@@ -1108,19 +1109,13 @@ pre code {
     margin-top: 0.6em;
 }
 
-.ascii-banner {
-    /* Not --font-mono: the vendored JetBrains Mono is latin-only, so its block glyphs (U+2580–259F) would
-       come from a fallback with other metrics and overflow the pre */
-    font-family: "Courier New", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-    font-size: 1rem;
-    font-weight: bold;
-    line-height: 1.2;
+/* The site title, set like the title of an article. "Software", the longest word on Paul's site, is 5.6em
+   wide and fills the space that the photo leaves. */
+.home-title {
+    --photo-space: 18.9rem; /* the photo, the gap and the page margins */
+    font: 400 min(4.5rem, (100vw - var(--photo-space)) / 5.85) / 1.06 var(--font-title);
     margin: 0 0 2rem;
-    border: none;
-    background: none;
-    padding: 0;
-    color: var(--text-bright);
-    text-shadow: 3px 3px 0 var(--accent-red);
+    overflow-wrap: break-word;
 }
 
 /* The shadow follows the cut corners of the photo */
@@ -1142,8 +1137,8 @@ pre code {
         padding-top: 4.5rem;
     }
 
-    .ascii-banner {
-        font-size: 0.8rem;
+    .home-title {
+        --photo-space: 10.9rem;
     }
 
     .home-avatar .avatar {

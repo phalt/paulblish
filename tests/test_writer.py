@@ -162,8 +162,7 @@ class TestHomeOutput:
         articles = [_make_article("home", is_home=True)]
         write(articles, tmp_path, site=SITE)
         content = (tmp_path / "index.html").read_text()
-        assert "ascii-banner" in content
-        assert 'aria-hidden="true"' in content
+        assert f'<p class="home-title">{SITE.title}</p>' in content
 
     def test_home_avatar_when_configured(self, tmp_path):
         site_with_avatar = SiteConfig(
@@ -246,12 +245,6 @@ class TestStaticAssets:
         for url in urls:
             assert (static / url).is_file(), url
         assert '"Saira", "Saira Ext"' in css
-
-    def test_ascii_banner_avoids_latin_only_webfont(self):
-        css = (Path(__file__).parent.parent / "templates" / "static" / "style.css").read_text()
-        rule = re.search(r"\.ascii-banner \{(.*?)\}", css, re.S).group(1)
-        font_family = re.search(r"font-family:([^;]+);", rule).group(1)
-        assert "JetBrains Mono" not in font_family and "--font-heading" not in font_family
 
 
 class TestCname:

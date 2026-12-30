@@ -4,20 +4,7 @@
 
 {% block content %}
 <div class="home">
-  <pre class="ascii-banner" aria-hidden="true">
-▄▖    ▜          
-▙▌▀▌▌▌▐          
-▌ █▌▙▌▐▖         
-                 
-     ▘▗          
-▌▌▌▛▘▌▜▘█▌▛▘     
-▚▚▘▌ ▌▐▖▙▖▄▌     
-                 
-▄▖  ▐▘▗          
-▚ ▛▌▜▘▜▘▌▌▌▀▌▛▘█▌
-▄▌▙▌▐ ▐▖▚▚▘█▌▌ ▙▖
-                 
-  </pre>
+  <p class="home-title">{{ site.title }}</p>
 
   {% if site.avatar %}
   <div class="home-avatar">

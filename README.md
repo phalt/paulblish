@@ -200,7 +200,7 @@ A file named `Home.md` (case-insensitive) at the root of your source directory b
 
 The home page renders with:
 
-- An ASCII art "Hello" banner (`<pre class="ascii-banner" aria-hidden="true">`)
+- The site title in large lettering
 - An optional avatar image (configured via `site.avatar` in `site.toml`)
 - The body content of `Home.md`
 
