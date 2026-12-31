@@ -1155,6 +1155,7 @@ A collection of high-value improvements and two larger features (light/dark mode
 - [x] **8.20** Social cards: a generated share image for every article, or the article's own `image`.
 - [x] **8.21** Highlighted lines: `hl_lines="1 3-4"` on a fenced code block highlights those lines.
 - [x] **8.22** Night Flight theme: a new look for all pages and social cards, in CSS, fonts and pictures only (see §6.1).
+- [x] **8.23** Bitmap favicon: `/favicon.ico` and `/apple-touch-icon.png`, drawn from `emoji_favicon`.
 
 **Milestone:** All pages include social sharing meta tags, are discoverable by crawlers, have a working 404, support light/dark theming, large vaults can be rebuilt incrementally in a fraction of the full build time, and the site displays the author's social presence via icons in the nav and footer.
 
@@ -1742,3 +1743,22 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 **Tests:** `TestHighlightedLines` in `tests/test_code_blocks.py`.
 
 **Documentation:** README "Highlighted Lines" section, `CHANGELOG.md`.
+
+---
+
+#### 8.23 — Bitmap Favicon
+
+**What:** The build draws `/favicon.ico` (16, 32 and 48px) and `/apple-touch-icon.png` (180px) from `emoji_favicon`. Bluesky's profile links and the iOS Home Screen need a bitmap file, not an SVG in a `data:` URL.
+
+**Requirements:**
+
+- `paulblish/favicon.py` owns the feature. It draws with resvg and the emoji font of the machine, so the picture differs between macOS and Linux.
+- The ICO is transparent. The touch icon has a background in the site's `--bg` colour.
+- Pages and decks link to both files. Every build writes them, incremental builds too.
+- If no font can draw the emoji, the build gives a warning and pages keep the SVG `data:` icon.
+- Files with the same names in `public/` replace them.
+- No new Python dependencies.
+
+**Tests:** `tests/test_favicon.py`.
+
+**Documentation:** README "Fields" table, `CHANGELOG.md`.
