@@ -61,6 +61,8 @@ class SiteConfig:
     slides_url: str = ""
     # Set by the build: absolute URL of the share image of every page that has none of its own
     social_image: str = ""
+    # Set by the build when /favicon.ico and /apple-touch-icon.png are drawn from emoji_favicon
+    bitmap_favicon: bool = False
 
 
 @dataclass

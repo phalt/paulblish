@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- Bitmap site icons. The build draws `/favicon.ico` and `/apple-touch-icon.png` from `emoji_favicon`, so the site has icon files for Bluesky profile links and the iOS Home Screen. After the upgrade, run a full build (without `--incremental`), so that every page links to them.
 - Social cards. Every article gets its own share image (`og:image`) with its title, a summary, tags and date, so shared links no longer show the `avatar`. The design is an SVG template, `templates/social_card.svg`, saved as a PNG because social sites do not accept SVG. Set `image` in the frontmatter to use your own image, SVG included. All other pages share one site card, or the `image` of `Home.md`. Adds the dependency `resvg-py`, which needs no system libraries.
 - Comments on highlighted text. Set `comments` to your AT Protocol DID, and readers can select text in an article, sign in with Bluesky or another AT Protocol account, and start a thread. Comments are records in the readers' own accounts (`software.paulwrites.annotation`, see `lexicons/`), so there is no server. Threads show in the right margin, or behind a numbered dot on narrow screens. The site owner can hide comments.
 - Top-level `.js` files in `templates/static/` get a content hash in their name, like stylesheets.

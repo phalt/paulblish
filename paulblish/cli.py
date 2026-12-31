@@ -10,6 +10,7 @@ from paulblish.assets import collect_assets, copy_assets
 from paulblish.comments import has_comments_templates
 from paulblish.config import load_config
 from paulblish.cv.build import CV_LAYOUT, NotACVError, cv_from_article, load_cv, pdf_output_path, render_cv, write_pdf
+from paulblish.favicon import build_favicon
 from paulblish.linker import build_path_map
 from paulblish.llms import LLMS_OUTPUT, generate_llms, scan_llms, write_llms
 from paulblish.manifest import (
@@ -236,6 +237,9 @@ def build(
         pages, output_dir, source_dir, config, asset_refs, templates_dir=templates_dir, changed=articles_to_write
     )
 
+    # Icons, also before the templates that link to them
+    favicon_written, favicon_warnings = build_favicon(output_dir, config)
+
     # Render slide decks; files they reference join the article assets in /assets/
     registry = AssetRegistry(asset_refs)
     deck_warnings: list[str] = []
@@ -253,7 +257,7 @@ def build(
     llms_text, llms_warnings = generate_llms(llms, pages, config, path_map) if llms else ("", [])
 
     asset_warnings = copy_assets(asset_refs + registry.new_refs, output_dir)
-    asset_warnings += deck_warnings + cv_warnings + llms_warnings + social_warnings
+    asset_warnings += deck_warnings + cv_warnings + llms_warnings + social_warnings + favicon_warnings
     for warning in asset_warnings:
         console.print(f"  {WARNING} [yellow]{escape(warning)}[/]")
 
@@ -269,7 +273,7 @@ def build(
         cvs=cvs,
         cvs_to_write=cvs_to_write,
     )
-    for path in [*written, *social_written]:
+    for path in [*written, *social_written, *favicon_written]:
         console.print(f"  {WRITTEN} [dim]{escape(str(path.relative_to(output_dir.parent)))}[/]")
 
     if llms:

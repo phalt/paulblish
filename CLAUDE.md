@@ -51,7 +51,7 @@ After completing each phase action, check it off in `spec.md` (change `- [ ]` to
 
 ## Architecture
 
-Build pipeline sequence: validate source -> validate config -> load config -> scan (articles + decks) -> report scan -> build path map -> render -> collect assets -> social images -> render decks -> copy assets -> template -> generate listings -> generate CNAME -> write -> report.
+Build pipeline sequence: validate source -> validate config -> load config -> scan (articles + decks) -> report scan -> build path map -> render -> collect assets -> social images -> favicon -> render decks -> copy assets -> template -> generate listings -> generate CNAME -> write -> report.
 
 Key modules:
 
@@ -70,6 +70,8 @@ Key modules:
 - `plugins/toc.py` — ids for h1-h3 and `Article.toc` (see spec 8.18), shown by `templates/_toc.html`
 - `social.py` — share images (see spec 8.20): draws `templates/social_card.svg` per article, saved as PNG with resvg; the
   frontmatter `image` replaces it. Runs before templating and before decks, which read `site.social_image`.
+- `favicon.py` — `/favicon.ico` and `/apple-touch-icon.png` from `emoji_favicon` (see spec 8.23), drawn before
+  templating and decks
 - `templates/static/images/` — the pictures of the theme (see spec 6.1). Each animated AVIF needs a WebP of its first frame
   in the same size, and only plays outside `prefers-reduced-motion: reduce`.
 - `comments.py` — OAuth client metadata for comments (see spec 8.19). The feature itself is `templates/static/comments.js`;
