@@ -1,11 +1,14 @@
 """Tests for emoji favicon support."""
 
+import re
 import struct
 from datetime import datetime
+from io import BytesIO
 from pathlib import Path
 
 import pytest
 from click.testing import CliRunner
+from PIL import Image
 
 from paulblish import favicon
 from paulblish.cli import main
@@ -86,12 +89,6 @@ def _png(size: int) -> bytes:
 
 
 @pytest.fixture
-def emoji_font(monkeypatch):
-    """Draw without fonts: CI machines may have no emoji font."""
-    monkeypatch.setattr(favicon, "_draw", lambda emoji, size, tile=False: _png(size) + emoji.encode())
-
-
-@pytest.fixture
 def vault(tmp_path):
     source = tmp_path / "vault"
     (source / "slides").mkdir(parents=True)
@@ -126,35 +123,61 @@ class TestBitmapFavicon:
         assert png.startswith(b"\x89PNG")
         assert struct.unpack_from(">II", png, 16) == (32, 32)
 
-    @pytest.mark.usefixtures("emoji_font")
+    @pytest.mark.parametrize("emoji", ["🚀", "👨🏻‍💻", "❤️", "🇬🇧"])
+    def test_emoji_is_drawn_in_colour_as_one_picture(self, emoji):
+        # A missing emoji is a black box, and a sequence without its ligature runs over the edges
+        with Image.open(BytesIO(favicon._draw(emoji, 180))) as image:
+            pixels = image.convert("RGBA")
+        red, green, blue, alpha = pixels.split()
+        assert max(red.getextrema()[1], green.getextrema()[1], blue.getextrema()[1]) > 150
+        left, top, right, bottom = alpha.getbbox()
+        assert right - left > 90 and bottom - top > 90
+        assert (left + right) / 2 == pytest.approx(90, abs=6)
+
+    def test_fonts_of_the_machine_are_not_used(self, monkeypatch):
+        seen = {}
+        monkeypatch.setattr(favicon.resvg_py, "svg_to_bytes", lambda **options: seen.update(options) or [])
+        favicon._draw("🚀", 32)
+        assert seen["skip_system_fonts"] is True
+        assert len(seen["font_data"]) == 1
+
+    def test_a_new_icon_gets_a_new_url(self, tmp_path):
+        versions = set()
+        for emoji in "🚀🦊":
+            site = SiteConfig(title="T", base_url="", description="D", author="A", emoji_favicon=emoji)
+            build_favicon(tmp_path, site)
+            versions.add(site.bitmap_favicon)
+        assert len(versions) == 2
+
     def test_pages_and_decks_link_to_the_files(self, vault):
         output, _ = _build(vault)
         assert (output / "favicon.ico").read_bytes().startswith(b"\0\0\1\0\3\0")
         assert struct.unpack_from(">II", (output / "apple-touch-icon.png").read_bytes(), 16) == (180, 180)
         for page in ("index.html", "slides/talk/index.html"):
             html = (output / page).read_text()
-            assert '<link rel="icon" href="https://example.com/blog/favicon.ico"' in html
-            assert '<link rel="apple-touch-icon" href="https://example.com/blog/apple-touch-icon.png">' in html
+            assert re.search(r'<link rel="icon" href="https://example.com/blog/favicon.ico\?v=\w{8}"', html)
+            assert re.search(
+                r'<link rel="apple-touch-icon" href="https://example.com/blog/apple-touch-icon.png\?v=\w{8}">', html
+            )
             assert "data:image/svg+xml,<svg" not in html
 
-    @pytest.mark.usefixtures("emoji_font")
     def test_incremental_build_writes_the_files(self, vault):
         output, _ = _build(vault)
         (output / "favicon.ico").unlink()
         _build(vault, "--incremental")
         assert (output / "favicon.ico").is_file()
 
-    @pytest.mark.usefixtures("emoji_font")
     def test_public_file_wins(self, vault):
         (vault / "public").mkdir()
         (vault / "public" / "favicon.ico").write_bytes(b"mine")
         output, _ = _build(vault)
         assert (output / "favicon.ico").read_bytes() == b"mine"
 
-    def test_warning_and_svg_icon_when_no_font_has_the_emoji(self, vault, monkeypatch):
-        monkeypatch.setattr(favicon, "_draw", lambda emoji, size, tile=False: b"blank")
+    def test_warning_and_svg_icon_when_it_is_not_an_emoji(self, vault):
+        config = vault / "site.toml"
+        config.write_text(config.read_text().replace("🚀", "漢"))
         output, log = _build(vault)
-        assert "no font on this machine can draw 🚀" in log
+        assert "漢 is not an emoji" in log
         assert not (output / "favicon.ico").exists()
         assert "data:image/svg+xml,<svg" in (output / "index.html").read_text()
 

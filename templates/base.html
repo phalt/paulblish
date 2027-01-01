@@ -25,8 +25,8 @@
   <meta name="twitter:image"       content="{{ page_image | e }}">
   {% endif %}
   {% if site.bitmap_favicon %}
-  <link rel="icon" href="{{ site.base_url }}/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="{{ site.base_url }}/apple-touch-icon.png">
+  <link rel="icon" href="{{ site.base_url }}/favicon.ico?v={{ site.bitmap_favicon }}" sizes="48x48">
+  <link rel="apple-touch-icon" href="{{ site.base_url }}/apple-touch-icon.png?v={{ site.bitmap_favicon }}">
   {% elif site.emoji_favicon %}
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.emoji_favicon }}</text></svg>">
   {% endif %}
