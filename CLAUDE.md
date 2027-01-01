@@ -71,7 +71,7 @@ Key modules:
 - `social.py` — share images (see spec 8.20): draws `templates/social_card.svg` per article, saved as PNG with resvg; the
   frontmatter `image` replaces it. Runs before templating and before decks, which read `site.social_image`.
 - `favicon.py` — `/favicon.ico` and `/apple-touch-icon.png` from `emoji_favicon` (see spec 8.23), drawn before
-  templating and decks
+  templating and decks. Uses only `paulblish/fonts/noto-color-emoji.woff2`: on macOS resvg draws system emoji as "?" boxes
 - `templates/static/images/` — the pictures of the theme (see spec 6.1). Each animated AVIF needs a WebP of its first frame
   in the same size, and only plays outside `prefers-reduced-motion: reduce`.
 - `comments.py` — OAuth client metadata for comments (see spec 8.19). The feature itself is `templates/static/comments.js`;

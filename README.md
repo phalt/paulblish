@@ -161,7 +161,7 @@ kofi: ""     # optional
 | `email` | no | Email address — `mailto:` icon in nav and footer |
 | `kofi` | no | Ko-fi page ID (the part after `ko-fi.com/`) — coffee icon in nav and footer, plus a "Support me on Ko-fi" button in the footer. No Ko-fi JavaScript is loaded. |
 | `comments` | no | Your AT Protocol DID, e.g. `did:plc:…`. Turns on comments on highlighted text. See [Comments](#comments). |
-| `emoji_favicon` | no | An emoji for the site icon. The build draws `/favicon.ico` and `/apple-touch-icon.png` from it with the emoji font of your computer. To use your own files, put them in [`public/`](#public-files) with the same names. |
+| `emoji_favicon` | no | An emoji for the site icon. The build draws `/favicon.ico` and `/apple-touch-icon.png` from it with [Noto Color Emoji](https://fonts.google.com/noto/specimen/Noto+Color+Emoji), which is included (SIL Open Font License). To use your own files, put them in [`public/`](#public-files) with the same names. |
 | `slides_directory` | no | Folder of slide decks (default `slides`). Read from `Home.md` frontmatter even when you use `site.toml`. See [Slide Decks](#slide-decks). |
 | `slides_css` | no | Stylesheet path(s) added to every deck: one path, comma-separated, or a list. Read from `Home.md` frontmatter even when you use `site.toml`. |
 

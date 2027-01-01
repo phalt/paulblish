@@ -1752,10 +1752,10 @@ All three icons are inline SVGs with `width="20" height="20" viewBox="0 0 24 24"
 
 **Requirements:**
 
-- `paulblish/favicon.py` owns the feature. It draws with resvg and the emoji font of the machine, so the picture differs between macOS and Linux.
+- `paulblish/favicon.py` owns the feature. It draws with resvg and the vendored Noto Color Emoji font (`paulblish/fonts/`), so the picture is the same on every machine. System fonts are not used: on macOS, resvg picks the "Last Resort" font, which draws a black box with a question mark for every emoji.
 - The ICO is transparent. The touch icon has a background in the site's `--bg` colour.
-- Pages and decks link to both files. Every build writes them, incremental builds too.
-- If no font can draw the emoji, the build gives a warning and pages keep the SVG `data:` icon.
+- Pages and decks link to both files. Every build writes them, incremental builds too. The links have a version from the icon's content (`?v=`), because browsers keep icons for a long time.
+- If `emoji_favicon` is not an emoji in that font, the build gives a warning and pages keep the SVG `data:` icon.
 - Files with the same names in `public/` replace them.
 - No new Python dependencies.
 
